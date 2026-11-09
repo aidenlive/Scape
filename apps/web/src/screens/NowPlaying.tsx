@@ -12,6 +12,7 @@ import { queueItemFor } from '../lib/playback';
 import { Visualizer, VISUALIZER_MODES, type VisualizerMode } from '../visualizer/Visualizer';
 import { ShareExportDialog } from '../visualizer/ShareExport';
 import { haptic } from '../lib/platform';
+import { coverVar } from '../lib/tokens';
 
 export function NowPlaying({ open, onClose }: { open: boolean; onClose: () => void }) {
   const p = usePlayer();
@@ -39,7 +40,7 @@ export function NowPlaying({ open, onClose }: { open: boolean; onClose: () => vo
 
   return createPortal(
     <div className="nowplaying" role="dialog" aria-modal="true" aria-label="Now playing">
-      <div className="np-bg" aria-hidden="true" style={{ ['--np-color' as string]: proj?.color ?? '#2A2824' }} />
+      <div className="np-bg" aria-hidden="true" style={{ ['--np-color' as string]: coverVar(proj?.color) }} />
       <header className="np-head">
         <button className="icon-btn" onClick={onClose} aria-label="Close now playing"><Icon name="chevron-down" /></button>
         <div className="col grow" style={{ gap: 0, alignItems: 'center', minWidth: 0 }}>

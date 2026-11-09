@@ -63,9 +63,9 @@ export function Waveform({
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.clearRect(0, 0, width, height);
     const css = getComputedStyle(c);
-    const rest = css.getPropertyValue('--wave-rest').trim() || 'rgba(255,255,255,0.3)';
-    const played = accentPlayed ? css.getPropertyValue('--accent').trim() : css.getPropertyValue('--wave-played').trim() || '#fff';
-    const accent = css.getPropertyValue('--accent').trim() || '#f63';
+    const rest = css.getPropertyValue('--wave-rest').trim();
+    const played = accentPlayed ? css.getPropertyValue('--accent').trim() : css.getPropertyValue('--wave-played').trim();
+    const accent = css.getPropertyValue('--accent').trim();
     const gap = v === 'bars' ? 3 : 2;
     const barW = v === 'bars' ? 2 : 1;
     const n = Math.max(1, Math.floor(width / gap));
@@ -182,9 +182,10 @@ export function Waveform({
         <button
           key={m.id} className="wave-marker" title={m.label} aria-label={`Note at ${formatTime(m.at)}${m.label ? ': ' + m.label : ''}`}
           onPointerDown={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); onMarker?.(m); }}
+          data-active={m.active || undefined}
           style={{
-            position: 'absolute', bottom: -9, left: `calc(${(m.at / duration) * 100}% - 5px)`, width: 10, height: 10, borderRadius: '50%',
-            background: m.color ?? 'var(--accent)', boxShadow: m.active ? '0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent)' : '0 0 0 2px var(--bg)',
+            position: 'absolute', bottom: -20, left: `calc(${(m.at / duration) * 100}% - 16px)`,
+            ['--marker' as string]: m.color ?? 'var(--accent)',
           }}
         />
       ))}

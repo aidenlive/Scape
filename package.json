@@ -15,5 +15,10 @@
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
     "native:sync": "pnpm --filter @aidenlive/scape-native sync"
+  },
+  "devDependencies": {
+    "marked": "^16.4.2",
+    "playwright": "^1.65.0",
+    "yaml": "^2.9.1"
   }
 }

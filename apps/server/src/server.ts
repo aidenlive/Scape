@@ -22,7 +22,7 @@ import { exportRoutes } from './routes/export.ts';
 import { stemRoutes, startStemWorker, detectStems } from './stems.ts';
 
 declare module 'fastify' {
-  interface FastifyInstance { scape: Ctx }
+  interface FastifyInstance { scape: Ctx; scapeRoutes: { method: string; url: string }[] }
 }
 
 const CSP = [
@@ -54,6 +54,11 @@ export async function buildServer(cfg: Config, opts: { logger?: boolean; backgro
     trustProxy: cfg.trustProxy,
   });
   app.decorate('scape', ctx);
+  const routes: { method: string; url: string }[] = [];
+  app.decorate('scapeRoutes', routes);
+  app.addHook('onRoute', (r) => {
+    for (const m of [r.method].flat()) if (m !== 'HEAD' && m !== 'OPTIONS') routes.push({ method: m.toLowerCase(), url: r.url });
+  });
 
   // CORS for native shells (Capacitor / Tauri origins) and configured web origins.
   app.addHook('onRequest', async (req, reply) => {

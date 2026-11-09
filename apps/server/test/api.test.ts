@@ -9,6 +9,7 @@ import type { FastifyInstance } from 'fastify';
 import { loadConfig } from '../src/config.ts';
 import { buildServer } from '../src/server.ts';
 import { CHUNK_SIZE } from '../src/crypto.ts';
+import { OPERATIONS } from '@aidenlive/scape-core';
 
 let app: FastifyInstance;
 let dir: string;
@@ -207,4 +208,13 @@ test('end-to-end: library, encryption, streaming, sharing, collaboration, export
   assert.equal(app.scape.storage.get(up.blobId), undefined, 'blob purged');
   const ids = await json('GET', '/api/sync/ids', bob.token);
   assert.equal(ids.body.ids.tracks, undefined, 'bob loses access after purge');
+});
+
+test('every registered API route is in the contract, and every contract route is registered', () => {
+  const live = new Set(app.scapeRoutes.filter((r) => r.url.startsWith('/api/')).map((r) => `${r.method} ${r.url}`));
+  const contract = new Set(OPERATIONS.map((o) => `${o.method} ${o.path}`));
+  const missing = [...live].filter((r) => !contract.has(r));
+  const extra = [...contract].filter((r) => !live.has(r));
+  assert.deepEqual(missing, [], 'routes missing from packages/core/src/routes.ts');
+  assert.deepEqual(extra, [], 'contract routes the server does not register');
 });

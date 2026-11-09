@@ -1,0 +1,22 @@
+{
+  "id": "scape",
+  "name": "Scape",
+  "purpose": "A self-hosted home for unreleased music: upload, version, listen, annotate, separate stems and share privately, on the web, iOS, iPadOS, Android and macOS.",
+  "version": "1.0.0",
+  "status": "draft",
+  "organization": "aidenlive",
+  "role": "music-workspace",
+  "tier": "open",
+  "landing": "https://station.center/modules/scape",
+  "sponsor": "",
+  "shape": "monorepo",
+  "schema": "packages/core",
+  "openapi": "api/openapi.yaml",
+  "screenshot": "docs/screenshot.png",
+  "kept": [
+    "design/systems/neue/2.0.0/DESIGN.md",
+    "design/systems/neue/2.0.0/SHA256SUMS"
+  ],
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/aidenlive/Scape"
+}

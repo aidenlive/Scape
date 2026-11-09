@@ -1,0 +1,222 @@
+{
+  "$comment": "Scape's brand over Neue 2.0.0. Every product colour role lives here, never as a raw value in code. Values are Neue roles unless under `product`.",
+  "fonts": {
+    "ui": "'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+    "display": "'Instrument Serif', 'Iowan Old Style', 'Palatino', Georgia, serif",
+    "mono": "'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace"
+  },
+  "typography": {
+    "headline-display": {
+      "fontFamily": "display",
+      "fontWeight": 400,
+      "letterSpacing": "-0.02em"
+    },
+    "headline-lg": {
+      "fontFamily": "display",
+      "fontWeight": 400,
+      "letterSpacing": "-0.02em"
+    },
+    "headline-md": {
+      "fontFamily": "display",
+      "fontWeight": 400,
+      "letterSpacing": "-0.01em"
+    }
+  },
+  "colors": {
+    "light": {
+      "primary": "#C23D15",
+      "primary-hover": "#AD3511",
+      "primary-active": "#982E0E",
+      "on-primary": "#FFFFFF",
+      "background": "#F4F0E8",
+      "surface": "#FBF9F4",
+      "surface-2": "#EBE6DC",
+      "surface-3": "rgba(25, 23, 20, 0.085)",
+      "inverse-surface": "#191714",
+      "on-inverse-surface": "#F4F0E8",
+      "on-surface": "#191714",
+      "on-surface-2": "#5B554D",
+      "on-surface-3": "#6B655C",
+      "outline": "rgba(25, 23, 20, 0.1)",
+      "outline-soft": "rgba(25, 23, 20, 0.06)",
+      "outline-strong": "#857E73",
+      "focus": "#C23D15",
+      "scrim": "rgba(25, 23, 20, 0.05)",
+      "scrim-strong": "rgba(25, 23, 20, 0.085)",
+      "overlay": "rgba(25, 23, 20, 0.35)",
+      "error": "#C2381F",
+      "on-error": "#FFFFFF",
+      "success": "#2A713F",
+      "warning": "#855C00"
+    },
+    "dark": {
+      "primary": "#FF6A3D",
+      "primary-hover": "#FF7F57",
+      "primary-active": "#E85A2F",
+      "on-primary": "#0D0C0A",
+      "background": "#0D0C0A",
+      "surface": "#161512",
+      "surface-2": "#080706",
+      "surface-3": "rgba(239, 233, 221, 0.09)",
+      "inverse-surface": "#EFE9DD",
+      "on-inverse-surface": "#0D0C0A",
+      "on-surface": "#EFE9DD",
+      "on-surface-2": "#A69F93",
+      "on-surface-3": "#857E74",
+      "outline": "rgba(239, 233, 221, 0.085)",
+      "outline-soft": "rgba(239, 233, 221, 0.05)",
+      "outline-strong": "#6E685F",
+      "focus": "#FF6A3D",
+      "scrim": "rgba(239, 233, 221, 0.055)",
+      "scrim-strong": "rgba(239, 233, 221, 0.09)",
+      "overlay": "rgba(5, 4, 3, 0.6)",
+      "error": "#FF7A6B",
+      "on-error": "#1A0A06",
+      "success": "#8BD49A",
+      "warning": "#F2C14E"
+    }
+  },
+  "contrast": {
+    "light": {
+      "on-surface-2": "#36322C",
+      "on-surface-3": "#47423B",
+      "outline": "rgba(25, 23, 20, 0.25)",
+      "outline-strong": "#5E584F",
+      "product-wave-rest": "rgba(25, 23, 20, 0.4)"
+    },
+    "dark": {
+      "on-surface-2": "#CFC8BB",
+      "on-surface-3": "#B3AC9F",
+      "outline": "rgba(239, 233, 221, 0.2)",
+      "outline-strong": "#9C958A",
+      "product-wave-rest": "rgba(239, 233, 221, 0.45)"
+    }
+  },
+  "elevation": {
+    "light": {
+      "float": "0 1px 0 rgba(25, 23, 20, 0.05), 0 8px 24px rgba(25, 23, 20, 0.08)",
+      "modal": "0 24px 64px rgba(25, 23, 20, 0.18)"
+    },
+    "dark": {
+      "float": "0 1px 0 rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35)",
+      "modal": "0 24px 64px rgba(0, 0, 0, 0.55)"
+    }
+  },
+  "product": {
+    "$comment": "Roles Neue has no name for: the waveform, glass chrome, the user-selectable accents, cover colours, the generated-cover artwork and Studio lane colours.",
+    "light": {
+      "surface-float": "#FFFFFF",
+      "glass": "rgba(251, 249, 244, 0.82)",
+      "wave-rest": "rgba(25, 23, 20, 0.22)",
+      "wave-played": "#191714",
+      "art-ring": "rgba(255, 255, 255, 0.06)",
+      "accent-ember": "#C23D15",
+      "accent-signal": "#5E7A00",
+      "accent-tide": "#1F62B8",
+      "accent-bloom": "#B23A7A",
+      "accent-bone": "#1A1814",
+      "on-warning": "#1A1406",
+      "video-surface": "#000000"
+    },
+    "dark": {
+      "surface-float": "#1C1B17",
+      "glass": "rgba(22, 21, 18, 0.78)",
+      "wave-rest": "rgba(239, 233, 221, 0.26)",
+      "wave-played": "#EFE9DD",
+      "art-ring": "rgba(255, 255, 255, 0.06)",
+      "accent-ember": "#FF6A3D",
+      "accent-signal": "#D7F25C",
+      "accent-tide": "#6FB8FF",
+      "accent-bloom": "#F28DC0",
+      "accent-bone": "#EFE9DD",
+      "on-warning": "#1A1406",
+      "video-surface": "#000000"
+    },
+    "both": {
+      "cover-1": "#2A2824",
+      "cover-2": "#3B2F2A",
+      "cover-3": "#24323A",
+      "cover-4": "#2E3A2A",
+      "cover-5": "#3A2A36",
+      "cover-6": "#38331F",
+      "cover-7": "#1F2C36",
+      "cover-8": "#40302A",
+      "cover-9": "#2A2A3A",
+      "cover-10": "#5A2E22",
+      "cover-11": "#22423F",
+      "art-line": "rgba(239, 233, 221, 0.85)",
+      "art-sun": "#FF6A3D",
+      "art-ink": "#EFE9DD",
+      "lane-1": "#FF8A65",
+      "lane-2": "#6FB8FF",
+      "lane-3": "#D7F25C",
+      "lane-4": "#F28DC0",
+      "lane-5": "#B9A3FF",
+      "lane-6": "#7FD6B4",
+      "lane-7": "#F2C14E",
+      "lane-8": "#EFE9DD"
+    }
+  },
+  "sizes": {
+    "$comment": "Scape's interface scale, multiplied by the user's text-size setting.",
+    "fs-0": "11px",
+    "fs-1": "12.5px",
+    "fs-2": "14px",
+    "fs-3": "15.5px",
+    "fs-4": "18px",
+    "fs-5": "24px",
+    "fs-display-s": "32px",
+    "fs-display-m": "clamp(36px, 5vw, 52px)",
+    "fs-display-l": "clamp(44px, 7vw, 84px)",
+    "sidebar-w": "248px",
+    "player-h": "76px",
+    "dock-h": "64px",
+    "hit": "40px",
+    "hit-compact": "34px"
+  },
+  "aliases": {
+    "$comment": "App vocabulary → token. The app's CSS uses these names; they resolve to the generated tokens.",
+    "bg": "color-background",
+    "bg-raised": "color-surface",
+    "bg-overlay": "color-product-surface-float",
+    "bg-sunken": "color-surface-2",
+    "bg-hover": "color-scrim",
+    "bg-active": "color-scrim-strong",
+    "line": "color-outline",
+    "line-strong": "color-outline-strong",
+    "text": "color-on-surface",
+    "text-2": "color-on-surface-2",
+    "text-3": "color-on-surface-3",
+    "text-inverse": "color-on-primary",
+    "wave-rest": "color-product-wave-rest",
+    "wave-played": "color-product-wave-played",
+    "danger": "color-error",
+    "success": "color-success",
+    "warning": "color-warning",
+    "glass": "color-product-glass",
+    "scrim": "color-overlay",
+    "shadow-1": "elevation-float",
+    "shadow-2": "elevation-modal",
+    "sp-1": "spacing-s-1",
+    "sp-2": "spacing-s-2",
+    "sp-3": "spacing-s-3",
+    "sp-4": "spacing-s-4",
+    "sp-5": "spacing-s-5",
+    "sp-6": "spacing-s-6",
+    "sp-8": "spacing-s-7",
+    "sp-10": "spacing-s-8",
+    "sp-12": "spacing-s-9",
+    "sp-16": "spacing-s-10",
+    "r-1": "rounded-xs",
+    "r-2": "rounded-sm",
+    "r-3": "rounded-md",
+    "r-4": "rounded-lg",
+    "r-pill": "rounded-full",
+    "ease-out": "motion-ease-out",
+    "ease-spring": "motion-ease-spring",
+    "ease-in-out": "motion-ease-in-out",
+    "t-fast": "motion-duration-fast",
+    "t-med": "motion-duration-normal",
+    "t-slow": "motion-duration-slow"
+  }
+}

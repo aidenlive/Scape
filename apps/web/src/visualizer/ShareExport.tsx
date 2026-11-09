@@ -1,3 +1,4 @@
+import { coverColor, tokenColor } from '../lib/tokens';
 import { useEffect, useRef, useState } from 'react';
 import { formatTime } from '@aidenlive/scape-core';
 import { Dialog, Segmented } from '../components/ui';
@@ -77,7 +78,7 @@ export function ShareExportDialog({ open, onClose, trackId, versionId }: { open:
   useEffect(() => () => { if (result) URL.revokeObjectURL(result.url); }, [result]);
 
   const scene = (): Scene => ({
-    art: art.current, color: project?.color ?? '#2A2824', title: track?.title ?? '', artist: project?.artist || store.userName(project?.ownerId),
+    art: art.current, color: coverColor(project?.color), title: track?.title ?? '', artist: project?.artist || store.userName(project?.ownerId),
     label: version?.label ?? '', mode, pal: readPalette(document.documentElement),
   });
 
@@ -301,7 +302,7 @@ function compose(g: CanvasRenderingContext2D, format: Format, s: Scene, st: VizS
     const rest = createVizState();
     for (let i = 0; i < rest.bands.length; i++) rest.bands[i] = 0.3 + 0.4 * Math.exp(-i / 18);
     rest.bass = 0.5;
-    drawFrame(g, w, h, 'horizon', rest, { ...pal, bg: s.color, ink: '#EFE9DD' }, 0, { clear: false, area: { x: artBox.x, y: artBox.y, w: artBox.size, h: artBox.size } });
+    drawFrame(g, w, h, 'horizon', rest, { ...pal, bg: s.color, ink: tokenColor('product-art-ink') }, 0, { clear: false, area: { x: artBox.x, y: artBox.y, w: artBox.size, h: artBox.size } });
   }
   g.restore();
 

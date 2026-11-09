@@ -6,6 +6,7 @@ import { createPortal } from 'react-dom';
 import { Icon, type IconName } from './Icon';
 import { useToasts, dismiss } from '../lib/toast';
 import { useImage } from '../lib/offline';
+import { coverVar, familyFor } from '../lib/tokens';
 
 // ------------------------------------------------------------------ dialog
 export function Dialog({
@@ -280,8 +281,8 @@ export function Tabs<T extends string>({ value, tabs, onChange, label }: { value
 export function Artwork({ blobId, seed, color, size, className = '', round, src, alt = '' }: { blobId?: string | null; seed: string; color?: string; size?: number | string; className?: string; round?: boolean; src?: string | null; alt?: string }) {
   const url = useImage(blobId, src ?? null);
   return (
-    <div className={`art${round ? ' round' : ''} ${className}`} style={{ width: size, ['--art-bg' as string]: color ?? '#2A2824' }}>
-      {url ? <img src={url} alt={alt} loading="lazy" decoding="async" draggable={false} /> : <GeneratedArt seed={seed} color={color ?? '#2A2824'} />}
+    <div className={`art${round ? ' round' : ''} ${className}`} style={{ width: size, ['--art-bg' as string]: coverVar(color) }}>
+      {url ? <img src={url} alt={alt} loading="lazy" decoding="async" draggable={false} /> : <GeneratedArt seed={seed} color={coverVar(color)} />}
     </div>
   );
 }
@@ -309,23 +310,21 @@ function GeneratedArt({ seed, color }: { seed: string; color: string }) {
   return (
     <svg className="art-gen" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <rect width="100" height="100" fill={color} />
-      <circle cx={sun.x} cy={sun.y} r={sun.r} fill="var(--accent)" opacity="0.9" />
+      <circle cx={sun.x} cy={sun.y} r={sun.r} fill="var(--color-product-art-sun)" opacity="0.9" />
       {paths.map((d, i) => (
-        <path key={i} d={d} fill="none" stroke="rgba(239,233,221,0.85)" strokeWidth={0.55 + (i / lines) * 0.5} opacity={0.35 + (i / lines) * 0.6} />
+        <path key={i} d={d} fill="none" stroke="var(--color-product-art-line)" strokeWidth={0.55 + (i / lines) * 0.5} opacity={0.35 + (i / lines) * 0.6} />
       ))}
     </svg>
   );
 }
 
-const AVATAR_COLORS = ['#FF8A65', '#D7F25C', '#6FB8FF', '#F28DC0', '#B9A3FF', '#7FD6B4', '#F2C14E'];
 
 export function Avatar({ name, blobId, size }: { name: string; blobId?: string | null; size?: 'sm' }) {
   const url = useImage(blobId);
   const initials = name.split(/\s+/).map((p) => p[0]).join('').slice(0, 2).toUpperCase() || '?';
-  let h = 0;
-  for (const c of name) h = (h * 31 + c.charCodeAt(0)) | 0;
+  const fam = familyFor(name);
   return (
-    <span className={`avatar${size ? ' ' + size : ''}`} style={{ background: AVATAR_COLORS[Math.abs(h) % AVATAR_COLORS.length] }} aria-hidden="true">
+    <span className={`avatar${size ? ' ' + size : ''}`} style={{ background: `var(--color-cat-${fam}-surface)`, color: `var(--color-cat-${fam})` }} aria-hidden="true">
       {url ? <img src={url} alt="" /> : initials}
     </span>
   );

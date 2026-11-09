@@ -10,7 +10,6 @@ export interface Config {
   tmpDir: string;
   dbPath: string;
   masterKey: Buffer;
-  publicUrl: string | null;
   registration: 'open' | 'invite' | 'closed';
   maxUploadBytes: number;
   ffmpeg: string;
@@ -69,7 +68,6 @@ export function loadConfig(overrides: Partial<Config> = {}): Config {
     tmpDir,
     dbPath: join(dataDir, 'scape.db'),
     masterKey: overrides.masterKey ?? loadMasterKey(dataDir),
-    publicUrl: env('SCAPE_PUBLIC_URL') ?? null,
     registration: reg === 'invite' || reg === 'closed' ? reg : 'open',
     maxUploadBytes: Number(env('SCAPE_MAX_UPLOAD_MB', '4096')) * 1024 * 1024,
     ffmpeg: env('SCAPE_FFMPEG', 'ffmpeg')!,

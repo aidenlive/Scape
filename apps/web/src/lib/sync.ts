@@ -141,12 +141,16 @@ async function apply(res: SyncPullResult) {
 /** Drop local records the server no longer shows us (left a project, purged elsewhere). */
 export async function reconcile() {
   try {
+    // Records written after this moment may be missing from the snapshot.
+    const asked = Date.now();
     const res = await api.get<{ ids: Record<string, string[]> }>('/api/sync/ids');
     const db = localDB();
     const pendingIds = new Set(((await db.getAll('outbox')) as OutboxEntry[]).map((e) => `${e.op.table}:${e.op.record.id}`));
     for (const t of SYNC_TABLES) {
       const visible = new Set(res.ids[t] ?? []);
-      for (const id of [...store.table(t).keys()]) {
+      for (const [id, rec] of [...store.table(t).entries()]) {
+        const r = rec as { rev?: number; updatedAt?: number };
+        if (!r.rev || (r.updatedAt ?? 0) >= asked - 5000) continue;
         if (!visible.has(id) && !pendingIds.has(`${t}:${id}`)) {
           await db.delete(t, id);
           store.remove(t, id);

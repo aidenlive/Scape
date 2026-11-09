@@ -9,12 +9,15 @@ function base(now = Date.now()): BaseRecord {
   return { id: uuid(), createdAt: now, updatedAt: now, deletedAt: null, rev: 0 };
 }
 
-const PROJECT_COLORS = ['#3B2F2A', '#24323A', '#2E3A2A', '#3A2A36', '#38331F', '#1F2C36', '#40302A', '#2A2A3A'];
+/** Cover colours are design tokens (`--color-product-cover-N`), stored by name. */
+export const COVER_COLORS = ['cover-1', 'cover-2', 'cover-3', 'cover-4', 'cover-5', 'cover-6', 'cover-7', 'cover-8', 'cover-9', 'cover-10', 'cover-11'] as const;
+export const DEFAULT_COVER = 'cover-1';
+const SEEDED_COVERS = COVER_COLORS.slice(1, 9);
 
 export function pickColor(seed: string): string {
   let h = 0;
   for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) | 0;
-  return PROJECT_COLORS[Math.abs(h) % PROJECT_COLORS.length];
+  return SEEDED_COVERS[Math.abs(h) % SEEDED_COVERS.length];
 }
 
 export function newFolder(ownerId: string, name: string, parentId: string | null = null): Folder {

@@ -43,7 +43,9 @@ export interface StudioSession {
 
 export interface ClipAudio { sampleRate: number; channels: Float32Array[] }
 
-const COLORS = ['#FF8A65', '#6FB8FF', '#D7F25C', '#F28DC0', '#B9A3FF', '#7FD6B4', '#F2C14E', '#EFE9DD'];
+/** Lane colours are design tokens (`--color-product-lane-N`), stored by name. */
+const COLORS = ['lane-1', 'lane-2', 'lane-3', 'lane-4', 'lane-5', 'lane-6', 'lane-7', 'lane-8'];
+export const laneVar = (name: string) => `var(--color-product-${/^lane-\d$/.test(name) ? name : 'lane-1'})`;
 
 export function newLane(index: number, name?: string): Lane {
   return { id: uuid(), name: name ?? `Track ${index + 1}`, gain: 1, pan: 0, mute: false, solo: false, armed: false, color: COLORS[index % COLORS.length] };

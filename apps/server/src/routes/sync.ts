@@ -24,10 +24,10 @@ const LIMITS: Record<string, number> = { notes: 100_000, description: 10_000, bo
 
 const DEFAULTS: { [K in SyncTable]?: Partial<SyncRecordMap[K]> } = {
   folders: { parentId: null, name: 'Untitled folder', position: 0 },
-  projects: { folderId: null, title: 'Untitled project', artist: '', description: '', artworkBlobId: null, color: '#2A2824', releaseDate: null, pinned: false, position: 0 },
+  projects: { folderId: null, title: 'Untitled project', artist: '', description: '', artworkBlobId: null, color: 'cover-1', releaseDate: null, pinned: false, position: 0 },
   tracks: { title: 'Untitled', position: 0, bpm: null, musicalKey: null, tags: [], notes: '', currentVersionId: null, starred: false, artworkBlobId: null },
   versions: { label: 'v1', blobId: null, filename: '', mime: 'application/octet-stream', size: 0, peaks: [], trimStart: 0, trimEnd: null, notes: '', source: 'upload', parentVersionId: null },
-  collections: { kind: 'collection', title: 'Untitled collection', description: '', artworkBlobId: null, color: '#2A2824', position: 0 },
+  collections: { kind: 'collection', title: 'Untitled collection', description: '', artworkBlobId: null, color: 'cover-1', position: 0 },
   collectionItems: { versionId: null, position: 0 },
   comments: { versionId: null, at: null, atEnd: null, resolved: false, shareLinkId: null },
 };

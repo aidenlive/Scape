@@ -5,6 +5,8 @@ Scape is three layers sharing one domain model (`packages/core`):
 - **Server** (`apps/server`) — Fastify on Node 22, `node:sqlite`, an encrypted chunked blob store, ffmpeg for media, and an in-process Demucs worker.
 - **Client** (`apps/web`) — a React app that is the UI on every platform. It keeps the whole library in IndexedDB and talks to the server only to sync and to stream audio.
 - **Shells** (`apps/native`) — Capacitor (iOS, iPadOS, Android) and Tauri (macOS) wrap the same build and add OS integration.
+- **Agent surfaces** (`apps/cli`) — the `scape` command line and an MCP server over stdio, both clients of the same HTTP API.
+- **Public surface** (`public/`) — a static site with no server: landing page, design kit, system graph, documentation built from `docs/`, and `llm.txt`.
 
 ## Data model
 
@@ -111,3 +113,34 @@ Editors may invite commenters and listeners. Only authors edit their notes; edit
 ## Authentication
 
 Email + password (scrypt, N=2¹⁵) issuing random bearer tokens stored hashed in `sessions`. Login, registration, password changes and share unlocks are rate-limited per IP. Changing a password signs out every other session. The web app is served with a strict Content-Security-Policy; there are no cookies, so CSRF does not apply.
+
+## Contracts
+
+`packages/core` is the schema package and the source of truth.
+
+| Contract | Source | Consumers |
+|---|---|---|
+| Domain records | `models.ts` | Server storage, sync, every client, the CLI |
+| HTTP routes | `routes.ts` (method, path, auth, body and response schema names) | `api/openapi.yaml`, the API reference page, `public/llm.txt`, and a server test that fails when a registered route is missing from the table or the reverse |
+| JSON schemas | `schemas.ts` | `api/openapi.yaml` components |
+| Permissions | `permissions.ts` | Server authorisation, client affordances |
+| Settings | `settings.ts` | Server storage, client preferences |
+
+## Design tokens
+
+The interface follows **Neue 2.0.0**, pinned as a kept copy in `design/systems/neue/2.0.0/` with a `SHA256SUMS`. Scape's brand (fonts, the ember primary, warm surfaces, product roles such as the waveform and cover colours) is recorded in `public/design/overrides.json`. `tools/design/build.mjs` resolves the two into `public/design/tokens.{json,css}`, `public/design/DESIGN.md` and the app's `apps/web/src/styles/tokens.css`, and fails when a text pair drops below 4.5:1 or a control boundary below 3:1 in either theme. Code never holds a raw colour: cover, lane and accent colours are stored by token name and resolved with `apps/web/src/lib/tokens.ts`; the lint step enforces it.
+
+## Public surface
+
+`tools/site/build.mjs` writes `public/` and the root `index.html` from hand-written sources (`public/index.html` and `public/system/index.html` keep marked regions the generator fills) and from `docs/`, the root Markdown files, the OpenAPI document, the token file and the CLI's tool catalogue. Output is deterministic and every path is relative, so the folder opens from disk. `--check` fails on drift.
+
+## Testing strategy
+
+| Layer | What | Where |
+|---|---|---|
+| Unit | Time and pitch maths, peaks, filename heuristics, fuzzy search, settings merge, permissions | `packages/core/src/core.test.ts` |
+| Server end-to-end | Real HTTP through Fastify: registration, resumable upload, at-rest encryption, Range streaming, AIFF → FLAC renditions, sync permissions, password share links, guest notes and plays, analytics, invitations, ZIP export, purge; the route-contract test | `apps/server/test/api.test.ts` |
+| Agent surfaces | The CLI and an MCP session against a spawned server | `apps/cli/test/` |
+| Browser | The main flows and layout rules in Chrome at two widths and two themes | `tests/e2e/run.mjs` |
+| Generated files | Drift checks for tokens, OpenAPI, the site and versions | `make validate` |
+
