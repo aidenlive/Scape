@@ -1,0 +1,19 @@
+{
+  "name": "scape",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Scape — the open-source home for music in progress.",
+  "license": "AGPL-3.0-or-later",
+  "packageManager": "pnpm@10.18.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter @scape/server --filter @scape/web dev",
+    "build": "pnpm --filter @scape/core build && pnpm --filter @scape/web build && pnpm --filter @scape/server build",
+    "start": "pnpm --filter @scape/server start",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "native:sync": "pnpm --filter @scape/native sync"
+  }
+}
