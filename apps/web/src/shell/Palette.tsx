@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { formatTime, fuzzyScore } from '@scape/core';
+import { formatTime, fuzzyScore } from '@aidenlive/scape-core';
 import { createPortal } from 'react-dom';
 import { Icon, type IconName } from '../components/Icon';
 import { Artwork } from '../components/ui';

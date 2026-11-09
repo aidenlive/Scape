@@ -1,5 +1,5 @@
 import { EventEmitter } from 'node:events';
-import { mergeSettings, uuid, type NotificationKind, type Notification } from '@scape/core';
+import { mergeSettings, uuid, type NotificationKind, type Notification } from '@aidenlive/scape-core';
 import type { Config } from './config.ts';
 import type { DB } from './db.ts';
 import type { Storage } from './storage.ts';

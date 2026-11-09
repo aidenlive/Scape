@@ -1,4 +1,4 @@
-import { uuid } from '@scape/core';
+import { uuid } from '@aidenlive/scape-core';
 import { localDB } from '../lib/db';
 
 /** Studio data model, persisted in IndexedDB ('studio' + 'studioClips'). */

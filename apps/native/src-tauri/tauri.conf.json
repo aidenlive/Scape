@@ -6,7 +6,7 @@
   "build": {
     "frontendDist": "../../web/dist",
     "devUrl": "http://localhost:5173",
-    "beforeDevCommand": "pnpm --filter @scape/web dev",
+    "beforeDevCommand": "pnpm --filter @aidenlive/scape-web dev",
     "beforeBuildCommand": ""
   },
   "app": {

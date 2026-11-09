@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent, type KeyboardEvent as RKeyboardEvent, type RefObject } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ACCEPT_AUDIO, formatTime, uuid } from '@scape/core';
+import { ACCEPT_AUDIO, formatTime, uuid } from '@aidenlive/scape-core';
 import { Icon } from '../components/Icon';
 import { Dialog, Empty, MenuButton, Range, announce, useConfirm } from '../components/ui';
 import { engine as player } from '../audio/engine';

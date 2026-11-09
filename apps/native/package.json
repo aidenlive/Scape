@@ -1,12 +1,12 @@
 {
-  "name": "@scape/native",
+  "name": "@aidenlive/scape-native",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "license": "AGPL-3.0-or-later",
   "description": "Native shells for Scape: Capacitor (iOS, iPadOS, Android) and Tauri (macOS).",
   "scripts": {
-    "build:web": "pnpm --filter @scape/web build",
+    "build:web": "pnpm --filter @aidenlive/scape-web build",
     "sync": "pnpm build:web && cap sync",
     "ios": "pnpm sync && cap open ios",
     "ios:run": "pnpm sync && cap run ios",

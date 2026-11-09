@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { formatTime, type AnalyticsSummary } from '@scape/core';
+import { formatTime, type AnalyticsSummary } from '@aidenlive/scape-core';
 import { Page } from '../App';
 import { Icon, type IconName } from '../components/Icon';
 import { Empty, Segmented, Tabs } from '../components/ui';

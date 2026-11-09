@@ -157,8 +157,8 @@ Stem separation uses [Demucs](https://github.com/facebookresearch/demucs) (MIT),
 
 ```sh
 docker build -f docker/Dockerfile -t scape .
-docker build -f docker/Dockerfile.stems -t scape:stems .
-docker run -d -p 8080:8080 -v scape-data:/data scape:stems
+docker build -f docker/Dockerfile.stems -t ghcr.io/aidenlive/scape:stems .
+docker run -d -p 8080:8080 -v scape-data:/data ghcr.io/aidenlive/scape:stems
 # or: docker compose -f docker/docker-compose.yml build scape && \
 #     docker compose -f docker/docker-compose.yml --profile stems up -d scape-stems
 ```

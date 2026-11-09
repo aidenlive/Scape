@@ -2,7 +2,7 @@ import type { FastifyInstance, FastifyRequest } from 'fastify';
 import {
   can, extOf, uuid, type ShareLink, type ShareCreateRequest, type ShareUpdateRequest, type ShareView, type PublicTrack,
   type Track, type Version, type Comment,
-} from '@scape/core';
+} from '@aidenlive/scape-core';
 import type { Ctx } from '../context.ts';
 import { hashPassword, randomToken, readToken, signToken, verifyPassword } from '../crypto.ts';
 import { HttpError, bad, forbidden, notFound, rateLimit, requireUser, str } from '../http.ts';

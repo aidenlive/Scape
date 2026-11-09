@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NavLink, useNavigate, useLocation } from 'react-router-dom';
-import { compareBy } from '@scape/core';
+import { compareBy } from '@aidenlive/scape-core';
 import { Icon, Mark, type IconName } from '../components/Icon';
 import { Avatar, MenuButton, useConfirm } from '../components/ui';
 import { store, useSession, useStore } from '../lib/store';

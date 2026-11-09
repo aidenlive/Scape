@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { ratioToSemitones, semitonesToRatio, uuid } from '@scape/core';
+import { ratioToSemitones, semitonesToRatio, uuid } from '@aidenlive/scape-core';
 import workletUrl from './pitch-processor.js?url';
 
 /**

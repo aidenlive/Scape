@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { can, formatTime, ROLE_LABELS, type Member, type Role } from '@scape/core';
+import { can, formatTime, ROLE_LABELS, type Member, type Role } from '@aidenlive/scape-core';
 import { Page } from '../App';
 import { Icon } from '../components/Icon';
 import { Artwork, Avatar, Dialog, Empty, MenuButton, Switch, Tabs, useConfirm } from '../components/ui';

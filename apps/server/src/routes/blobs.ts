@@ -1,7 +1,7 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { rm } from 'node:fs/promises';
 import { join } from 'node:path';
-import { extOf, mimeForFilename, needsPlaybackRendition, uuid, type AudioInfo, type UploadResponse, type StreamUrlResponse } from '@scape/core';
+import { extOf, mimeForFilename, needsPlaybackRendition, uuid, type AudioInfo, type UploadResponse, type StreamUrlResponse } from '@aidenlive/scape-core';
 import type { Ctx } from '../context.ts';
 import { CHUNK_SIZE, readToken, signToken } from '../crypto.ts';
 import type { BlobRow } from '../storage.ts';

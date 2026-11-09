@@ -1,5 +1,5 @@
 import type { FastifyInstance } from 'fastify';
-import { can, type AnalyticsSummary, type Track, type Version } from '@scape/core';
+import { can, type AnalyticsSummary, type Track, type Version } from '@aidenlive/scape-core';
 import type { Ctx } from '../context.ts';
 import { bad, forbidden, requireUser, str } from '../http.ts';
 

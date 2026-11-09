@@ -28,10 +28,10 @@ jobs:
         run: pnpm typecheck
 
       - name: Core tests
-        run: pnpm --filter @scape/core test
+        run: pnpm --filter @aidenlive/scape-core test
 
       - name: Server tests
-        run: pnpm --filter @scape/server test
+        run: pnpm --filter @aidenlive/scape-server test
 
       - name: Build
         run: pnpm build

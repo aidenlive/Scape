@@ -1,6 +1,6 @@
 import { useState, type DragEvent, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { can, describeAudio, formatTime, type Project, type Track } from '@scape/core';
+import { can, describeAudio, formatTime, type Project, type Track } from '@aidenlive/scape-core';
 import { engine, usePlayer } from '../audio/engine';
 import { currentVersion, projectTracks, roleFor, store, trackArtwork, trackVersions, useStore } from '../lib/store';
 import { addToCollection, createCollection, duplicateProject, trash, updateProject, updateTrack, write } from '../lib/mutate';

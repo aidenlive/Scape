@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { formatTime } from '@scape/core';
+import { formatTime } from '@aidenlive/scape-core';
 import { Dialog, Segmented } from '../components/ui';
 import { Icon } from '../components/Icon';
 import { engine } from '../audio/engine';

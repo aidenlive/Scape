@@ -1,5 +1,5 @@
 import type { FastifyInstance } from 'fastify';
-import { can, type SyncTable } from '@scape/core';
+import { can, type SyncTable } from '@aidenlive/scape-core';
 import type { Ctx } from '../context.ts';
 import { bad, forbidden, notFound, requireUser } from '../http.ts';
 

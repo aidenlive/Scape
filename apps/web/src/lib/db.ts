@@ -1,5 +1,5 @@
 import { openDB, type IDBPDatabase } from 'idb';
-import { SYNC_TABLES, type SyncOp } from '@scape/core';
+import { SYNC_TABLES, type SyncOp } from '@aidenlive/scape-core';
 
 /**
  * Local database (IndexedDB). One database per server + account so switching

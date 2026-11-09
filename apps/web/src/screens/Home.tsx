@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { formatTime } from '@scape/core';
+import { formatTime } from '@aidenlive/scape-core';
 import { Page } from '../App';
 import { Icon } from '../components/Icon';
 import { Artwork, Empty } from '../components/ui';

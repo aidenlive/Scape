@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ROLE_LABELS, type Member } from '@scape/core';
+import { ROLE_LABELS, type Member } from '@aidenlive/scape-core';
 import { Page } from '../App';
 import { Empty } from '../components/ui';
 import { ProjectCard } from '../components/library';

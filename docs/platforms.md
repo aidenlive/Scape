@@ -27,7 +27,7 @@ Requires macOS with Xcode 16+.
 
 ```sh
 pnpm i
-pnpm --filter @scape/native ios          # builds web, cap sync, opens Xcode
+pnpm --filter @aidenlive/scape-native ios          # builds web, cap sync, opens Xcode
 ```
 
 Then select a team under *Signing & Capabilities* and run. The project uses Swift Package Manager (no CocoaPods). If you ever need to regenerate it: `cd apps/native && npx cap add ios --packagemanager SPM` and re-apply the `Info.plist` keys listed below.
@@ -39,8 +39,8 @@ Configured in `ios/App/App/Info.plist`: `UIBackgroundModes` → `audio`; `NSMicr
 Requires the Android SDK (API 36) and JDK 21, or Android Studio.
 
 ```sh
-pnpm --filter @scape/native android         # open in Android Studio
-pnpm --filter @scape/native android:build   # ./gradlew assembleDebug
+pnpm --filter @aidenlive/scape-native android         # open in Android Studio
+pnpm --filter @aidenlive/scape-native android:build   # ./gradlew assembleDebug
 ```
 
 `AndroidManifest.xml` adds `RECORD_AUDIO`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `POST_NOTIFICATIONS`, `WAKE_LOCK`, share/view intent filters for `audio/*`, `adjustResize`, and the `MediaPlaybackService`. Edge-to-edge is handled by Capacitor's `SystemBars` (`insetsHandling: native`, `viewport-fit=cover`), so the web app's `env(safe-area-inset-*)` padding applies.
@@ -62,8 +62,8 @@ media?.addListener('action', ({ action }) => { /* play | pause | next | previous
 Requires macOS 12+, Rust (stable) and Xcode command-line tools.
 
 ```sh
-pnpm --filter @scape/native mac:dev      # dev window against Vite on :5173
-pnpm --filter @scape/native mac:build    # universal .app + .dmg in src-tauri/target
+pnpm --filter @aidenlive/scape-native mac:dev      # dev window against Vite on :5173
+pnpm --filter @aidenlive/scape-native mac:build    # universal .app + .dmg in src-tauri/target
 ```
 
 For a universal build first run `rustup target add aarch64-apple-darwin x86_64-apple-darwin`. Signing and notarisation use the standard Tauri variables (`APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD`, `APPLE_TEAM_ID`).
@@ -72,7 +72,7 @@ The window uses an overlay title bar (`titleBarStyle: Overlay`, hidden title). E
 
 Opened files reach the web app through two commands defined in `src-tauri/src/lib.rs`: `pending_open_files` (files received before the UI loaded) and `read_file`, which only serves paths the user explicitly opened with Scape; new opens are announced with the `scape://open-files` event. `apps/web/src/lib/inbox.ts` (`installNativeFileOpen`) consumes both.
 
-Icons are generated from `apps/native/resources/icon-1024.png` with `pnpm --filter @scape/native icons`.
+Icons are generated from `apps/native/resources/icon-1024.png` with `pnpm --filter @aidenlive/scape-native icons`.
 
 ## Known limitations
 

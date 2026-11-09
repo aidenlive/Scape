@@ -1,5 +1,5 @@
 import type { FastifyReply, FastifyRequest } from 'fastify';
-import type { User } from '@scape/core';
+import type { User } from '@aidenlive/scape-core';
 import { sha256 } from './crypto.ts';
 import type { Ctx } from './context.ts';
 

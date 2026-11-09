@@ -1,7 +1,7 @@
 import { useMemo, useSyncExternalStore } from 'react';
 import {
   DEFAULT_SETTINGS, SYNC_TABLES, type PublicUser, type Settings, type SyncRecordMap, type SyncTable, type User,
-} from '@scape/core';
+} from '@aidenlive/scape-core';
 
 /**
  * In-memory mirror of the local database. Writes go through `mutate.ts`,

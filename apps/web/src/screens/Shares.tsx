@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import type { ShareLink } from '@scape/core';
+import type { ShareLink } from '@aidenlive/scape-core';
 import { Page } from '../App';
 import { Icon } from '../components/Icon';
 import { Artwork, Empty, MenuButton, Segmented, useConfirm } from '../components/ui';

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { compareBy, folderPath, formatTime, type SortKey, type Project } from '@scape/core';
+import { compareBy, folderPath, formatTime, type SortKey, type Project } from '@aidenlive/scape-core';
 import { Page } from '../App';
 import { Icon } from '../components/Icon';
 import { Artwork, Empty, MenuButton, Segmented, useConfirm, type MenuItem } from '../components/ui';

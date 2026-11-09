@@ -1,5 +1,5 @@
 {
-  "name": "@scape/web",
+  "name": "@aidenlive/scape-web",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -15,7 +15,7 @@
     "@fontsource-variable/inter": "^5.2.8",
     "@fontsource-variable/jetbrains-mono": "^5.2.8",
     "@fontsource/instrument-serif": "^5.2.8",
-    "@scape/core": "workspace:*",
+    "@aidenlive/scape-core": "workspace:*",
     "idb": "^8.0.3",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

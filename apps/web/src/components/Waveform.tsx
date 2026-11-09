@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { formatTime, resamplePeaks } from '@scape/core';
+import { formatTime, resamplePeaks } from '@aidenlive/scape-core';
 import { engine, onPosition } from '../audio/engine';
 import { useSettings } from '../lib/store';
 

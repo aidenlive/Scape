@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
-import { formatTime } from '@scape/core';
+import { formatTime } from '@aidenlive/scape-core';
 import { engine, usePlayer, usePosition } from '../audio/engine';
 import { Icon } from '../components/Icon';
 import { Artwork, Range, Segmented, MenuButton } from '../components/ui';

@@ -1,4 +1,4 @@
-import type { Role, Project, Track, Version } from '@scape/core';
+import type { Role, Project, Track, Version } from '@aidenlive/scape-core';
 import type { DB } from './db.ts';
 
 export class Access {

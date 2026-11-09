@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { ServerInfo } from '@scape/core';
+import type { ServerInfo } from '@aidenlive/scape-core';
 import { Mark, Icon } from '../components/Icon';
 import { fetchServerInfo, register, signIn } from '../lib/session';
 import { serverUrl, setServerUrl } from '../lib/api';

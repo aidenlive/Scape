@@ -99,9 +99,9 @@ pnpm test           # core unit tests + server end-to-end tests (needs ffmpeg)
 | Platform | Shell | Command |
 | --- | --- | --- |
 | Web / PWA | browser | `pnpm build` — served by the server |
-| iOS & iPadOS | Capacitor | `pnpm --filter @scape/native ios` (macOS + Xcode) |
-| Android | Capacitor | `pnpm --filter @scape/native android` (Android Studio / SDK) |
-| macOS | Tauri | `pnpm --filter @scape/native mac:build` (macOS + Rust) |
+| iOS & iPadOS | Capacitor | `pnpm --filter @aidenlive/scape-native ios` (macOS + Xcode) |
+| Android | Capacitor | `pnpm --filter @aidenlive/scape-native android` (Android Studio / SDK) |
+| macOS | Tauri | `pnpm --filter @aidenlive/scape-native mac:build` (macOS + Rust) |
 
 Native apps ask for your server's address at sign-in. See [docs/platforms.md](docs/platforms.md) for signing, permissions and known limitations.
 

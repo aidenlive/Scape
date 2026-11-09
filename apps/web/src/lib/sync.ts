@@ -1,6 +1,6 @@
 import {
   SYNC_TABLES, type SyncOp, type SyncPullResult, type SyncPushResult, type SyncTable, type Notification,
-} from '@scape/core';
+} from '@aidenlive/scape-core';
 import { api, absolute, getToken, ApiRequestError } from './api';
 import { localDB, type OutboxEntry } from './db';
 import { store } from './store';

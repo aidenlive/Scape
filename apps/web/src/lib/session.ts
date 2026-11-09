@@ -1,4 +1,4 @@
-import { ACCENTS, mergeSettings, type AuthResponse, type MeResponse, type ServerInfo, type Settings, type User } from '@scape/core';
+import { ACCENTS, mergeSettings, type AuthResponse, type MeResponse, type ServerInfo, type Settings, type User } from '@aidenlive/scape-core';
 import { api, getToken, serverUrl, setToken, ApiRequestError } from './api';
 import { closeLocal, deleteLocal, openLocal } from './db';
 import { loadOfflineIndex } from './offline';

@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useParams } from 'react-router-dom';
-import { ACCENTS, DEFAULT_SETTINGS, DEFAULT_SHORTCUTS, formatBytes, type SessionInfo, type Settings, type User } from '@scape/core';
+import { ACCENTS, DEFAULT_SETTINGS, DEFAULT_SHORTCUTS, formatBytes, type SessionInfo, type Settings, type User } from '@aidenlive/scape-core';
 import { Page } from '../App';
 import { Icon } from '../components/Icon';
 import { Avatar, Range, Segmented, Switch, useConfirm } from '../components/ui';

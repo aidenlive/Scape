@@ -1,4 +1,4 @@
-import { formatBytes } from '@scape/core';
+import { formatBytes } from '@aidenlive/scape-core';
 import { Icon } from '../components/Icon';
 import { cancelUpload, useUploads } from '../lib/uploads';
 import { useSession } from '../lib/store';
