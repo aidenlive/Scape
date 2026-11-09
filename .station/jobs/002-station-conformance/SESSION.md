@@ -1,6 +1,6 @@
 # 002 · Station 1.2.1 conformance
 
-Status: ACTIVE · Owner: aidenlive · Opened 2026-11-09
+Status: DONE · Owner: aidenlive · Opened 2026-11-09
 
 ## Objective
 
@@ -14,10 +14,13 @@ Make Scape conform to Station 1.2.1 and its delivery checklist: every 52 reposit
 - Guides, decision records 0001–0011, dev logins with check, seeded accounts.
 - Checks: lockfile, version, lint, logins. Browser checks and screenshots.
 - `scape` CLI and MCP server.
+- Site generator (`tools/site/build.mjs`): landing regions, docs with API page, design kit, system graph, `llm.txt`, root `index.html`; all relative, self-hosted fonts, drift-checked.
+- Makefile (validate in Station order, up/down, seed, site, site-serve, e2e, shots, dist); CI runs `make validate`, the build and `make e2e`.
+- Fixed during checks: self-referencing font aliases that unset the UI fonts; note markers, crumb links and note times below the 30px hit area.
 
 ## Active
 
-- Site generator, Makefile, CI, release output.
+Nothing.
 
 ## Blockers
 
@@ -32,12 +35,16 @@ None.
 
 ## Files changed
 
-See the pull request for branch `station-1.2.1`.
+Branch `station-1.2.1`; summary in `.archives/audit-reports/002-station-conformance.md`.
 
 ## Verification
 
-Recorded when the job closes.
+- `make validate`: green.
+- `make build && make e2e`: all checks pass; screenshots retaken with `make shots`.
+- Fresh checkout (tracked files from `git archive` into an empty directory, `pnpm install --frozen-lockfile`): `make validate`, `make build`, `make e2e` green.
+- `make dist`: `dist/scape-1.0.0.zip` and `.sha256`.
+- Not verifiable here: native builds, real Demucs separation, Docker build (see `.station/STATUS.md`).
 
 ## Next actions
 
-Finish the site, run `make validate`, `make e2e`, `make dist` and a fresh-checkout test, then merge and tag `v1.0.0`.
+Merge, tag `v1.0.0`. Then the open items in `.station/STATUS.md`.
