@@ -1,0 +1,15 @@
+{
+  "system": "neue",
+  "release": "2.0.0",
+  "source": "design/systems/neue/2.0.0/DESIGN.md",
+  "brand": "scape",
+  "overrides": "overrides.json",
+  "themes": ["dark", "light"],
+  "defaultTheme": "dark",
+  "outputs": {
+    "design": "public/design/DESIGN.md",
+    "tokensJson": "public/design/tokens.json",
+    "tokensCss": "public/design/tokens.css",
+    "app": "apps/web/src/styles/tokens.css"
+  }
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<!-- Hand-written. Only the station:* regions are filled by tools/site/build.mjs (`make site`). -->
+<html lang="en">
+<head>
+<!-- station:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scape</title>
+<meta name="description" content="A self-hosted home for unreleased music: upload, version, listen, annotate, separate stems and share privately, on the web, iOS, iPadOS, Android and macOS.">
+<meta name="generator" content="tools/site/build.mjs · Scape 1.0.0">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="design/tokens.css">
+<link rel="stylesheet" href="assets/site.css">
+<!-- /station:head -->
+</head>
+<body>
+<!-- station:header -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="28" height="28">Scape</a>
+<nav class="site-nav" aria-label="Site"><a href="docs/index.html">Docs</a><a href="design/index.html">Design</a><a href="system/index.html">System</a><a href="llm.txt">llm.txt</a><a href="../index.html">Get Scape</a></nav>
+</div></header>
+<!-- /station:header -->
+<main id="main">
+<div class="wrap">
+<header class="hero">
+<div>
+<!-- station:version -->
+<p class="eyebrow">Version 1.0.0 · 2026-11-09 · AGPL-3.0-or-later · draft</p>
+<!-- /station:version -->
+<h1 class="display">Your unreleased music, on a server you own.</h1>
+<p class="lead">Scape is where a record lives before it is out: every bounce and version of every track, playable offline on the web, iPhone, iPad, Android and Mac. Leave notes on the waveform, pull stems apart, record over a mix, and send a link that expires, asks for a password and never lets anyone download unless you say so. It runs on your own machine, keeps the audio encrypted at rest, and is open source under the AGPL.</p>
+<div class="actions">
+<a class="btn btn-primary" href="docs/guides/local-development.html">Start</a>
+<a class="btn" href="docs/index.html">Docs</a>
+</div>
+</div>
+<figure class="hero-shot" style="margin:0">
+<img src="assets/screenshot.png" alt="Scape's Home screen: a project with its cover, recent tracks, the player bar with a waveform, and listening activity" width="1440" height="900">
+</figure>
+</header>
+</div>
+
+<section class="band" aria-labelledby="does"><div class="wrap">
+<h2 id="does">What it does</h2>
+<ul class="facts three">
+<li><strong>Keeps every version</strong><span>Drop in a new bounce with the same name and it becomes the next version. Switch versions at the same playhead to hear what changed. WAV, AIFF, FLAC and ALAC are stored as uploaded.</span></li>
+<li><strong>Plays anywhere, offline</strong><span>The whole library lives on the device and syncs when there is a connection. Pitch, tempo and varispeed are independent; loops, trims and resume points stay with the track.</span></li>
+<li><strong>Shares on your terms</strong><span>Links for a track, a project or a playlist, with a password, an expiry, a play limit, and downloads off by default. See who listened and for how long.</span></li>
+<li><strong>Takes songs apart</strong><span>Demucs separates vocals, drums, bass and the rest on your server. Mute and solo stems while you listen.</span></li>
+<li><strong>Records and edits</strong><span>A multitrack studio with count-in and metronome, clip editing and mixdown to a new version. Trims, fades and gain without touching the original.</span></li>
+<li><strong>Works with your collaborators</strong><span>Invite people to a project as editors, commenters or viewers. Notes are timestamped, threaded and resolvable.</span></li>
+</ul>
+</div></section>
+
+<section class="band" aria-labelledby="see"><div class="wrap">
+<h2 id="see">On every screen</h2>
+<div class="shots">
+<figure class="wide"><img src="assets/screenshots/track-light.png" alt="A track in the light theme: waveform with notes, versions and the note list" loading="lazy"><figcaption>A track, its versions and notes on the waveform.</figcaption></figure>
+<figure><img src="assets/screenshots/mobile-dark.png" alt="Scape on a phone in the dark theme" loading="lazy"><figcaption>The same library on a phone.</figcaption></figure>
+<figure><img src="assets/screenshots/share-mobile-light.png" alt="A private share page opened on a phone" loading="lazy"><figcaption>What someone sees when you send a link.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band" aria-labelledby="start"><div class="wrap split">
+<div>
+<h2 id="start">Start</h2>
+<p class="muted">Node.js 22.13+, pnpm 10 and ffmpeg. From a checkout:</p>
+<!-- station:start -->
+<pre><code>make setup &amp;&amp; make seed
+make dev            # http://localhost:5173 — admin@scape.station.center / demo-placeholder-password
+make build &amp;&amp; make up  # one server on http://localhost:8080</code></pre>
+<!-- /station:start -->
+<p class="muted">For a real server, see <a href="docs/guides/self-hosting.html">Self-hosting</a> (Docker images included). For the apps, <a href="docs/guides/platforms.html">Platforms</a>.</p>
+</div>
+<div>
+<h2 id="agents">For agents</h2>
+<ul class="facts">
+<li><strong>MCP server</strong><span><code>scape mcp</code> gives an agent the library: projects, tracks, notes, share links, analytics and exports. <a href="docs/guides/agents.html">CLI and MCP</a>.</span></li>
+<li><strong>HTTP API</strong><span>Every route the apps use, as OpenAPI 3.1. <a href="docs/api.html">HTTP API</a> · <a href="docs/openapi.yaml">openapi.yaml</a>.</span></li>
+<li><strong>llm.txt</strong><span>One file with every page, the repository rules, every tool and operation. <a href="llm.txt">llm.txt</a>.</span></li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" aria-labelledby="built"><div class="wrap">
+<h2 id="built">How it is built</h2>
+<p class="lead">One React client in native shells, a Fastify server on SQLite, chunked AES-256-GCM encryption for audio, and an outbox that makes every change work offline. <a href="system/index.html">See the system</a>, the <a href="design/index.html">design kit</a> and the <a href="docs/architecture.html">architecture</a>.</p>
+</div></section>
+
+<section class="band" aria-labelledby="sponsor"><div class="wrap">
+<h2 id="sponsor">Sponsor</h2>
+<div class="sponsor">
+<p><strong>This slot is open.</strong></p>
+<p class="muted">Sponsor Scape and your name, logo and one line appear here and in the README. Write to <a href="mailto:contact@station.center">contact@station.center</a>.</p>
+</div>
+</div></section>
+</main>
+<!-- station:footer -->
+<footer class="site-footer"><div class="wrap">
+<div class="footer-cols">
+<div><h2>Product</h2><ul><li><a href="index.html">Overview</a></li><li><a href="../index.html">Get Scape</a></li><li><a href="design/index.html">Design kit</a></li><li><a href="system/index.html">System</a></li></ul></div>
+<div><h2>Docs</h2><ul><li><a href="docs/index.html">Documentation</a></li><li><a href="docs/guides/local-development.html">Local development</a></li><li><a href="docs/guides/self-hosting.html">Self-hosting</a></li><li><a href="docs/api.html">HTTP API</a></li></ul></div>
+<div><h2>Agents</h2><ul><li><a href="llm.txt">llm.txt</a></li><li><a href="docs/project/agents.html">AGENTS.md</a></li><li><a href="docs/guides/agents.html">CLI and MCP</a></li><li><a href="docs/openapi.yaml">OpenAPI</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="docs/project/changelog.html">Changelog</a></li><li><a href="docs/project/roadmap.html">Roadmap</a></li><li><a href="docs/project/security.html">Security</a></li><li><a href="https://github.com/aidenlive/Scape">Source</a></li></ul></div>
+</div>
+<p class="footer-line">© 2026 · Scape · 1.0.0 · AGPL-3.0-or-later</p>
+</div></footer>
+<!-- /station:footer -->
+</body>
+</html>

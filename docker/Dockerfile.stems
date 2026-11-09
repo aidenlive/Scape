@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1.7
 # Scape with on-device AI stem separation (Demucs, CPU).
-#   docker build -f docker/Dockerfile -t scape .
-#   docker build -f docker/Dockerfile.stems -t scape:stems .
+#   docker build -f docker/Dockerfile -t ghcr.io/aidenlive/scape .
+#   docker build -f docker/Dockerfile.stems -t ghcr.io/aidenlive/scape:stems .
 # Model weights (~80–300 MB per model) download on first use into /data/.cache.
-ARG BASE=scape:latest
+ARG BASE=ghcr.io/aidenlive/scape:latest
 FROM ${BASE}
 USER root
 RUN apt-get update \

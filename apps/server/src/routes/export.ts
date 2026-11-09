@@ -1,6 +1,6 @@
 import type { FastifyInstance } from 'fastify';
 import { PassThrough } from 'node:stream';
-import { extOf, folderPath, formatTime, type Project, type Folder } from '@scape/core';
+import { extOf, folderPath, formatTime, type Project, type Folder } from '@aidenlive/scape-core';
 import type { Ctx } from '../context.ts';
 import { readToken, signToken } from '../crypto.ts';
 import { bad, contentDisposition, forbidden, requireUser } from '../http.ts';

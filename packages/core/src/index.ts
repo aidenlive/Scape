@@ -5,3 +5,5 @@ export * from './permissions.ts';
 export * from './settings.ts';
 export * from './library.ts';
 export * from './api.ts';
+export * from './routes.ts';
+export * from './schemas.ts';

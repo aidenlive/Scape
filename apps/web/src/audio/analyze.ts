@@ -1,4 +1,4 @@
-import { computePeaks, formatForFilename, type AudioInfo } from '@scape/core';
+import { computePeaks, formatForFilename, type AudioInfo } from '@aidenlive/scape-core';
 
 /**
  * Client-side analysis so imported audio shows a waveform and accurate

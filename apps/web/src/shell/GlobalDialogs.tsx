@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import type { ShareTargetType } from '@scape/core';
-import { DEFAULT_SHORTCUTS } from '@scape/core';
+import type { ShareTargetType } from '@aidenlive/scape-core';
+import { DEFAULT_SHORTCUTS } from '@aidenlive/scape-core';
 import { ShareDialog } from '../screens/ShareDialog';
 import { MoveTracksDialog } from '../components/library';
 import { Dialog } from '../components/ui';

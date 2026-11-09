@@ -22,7 +22,7 @@ SCAPE_DATA_DIR=/var/lib/scape pnpm start
 ### Docker
 
 ```sh
-docker build -f docker/Dockerfile -t scape .
+docker build -f docker/Dockerfile -t ghcr.io/aidenlive/scape .
 docker run -d --name scape -p 8080:8080 -v scape-data:/data scape
 # or
 docker compose -f docker/docker-compose.yml up -d
@@ -34,28 +34,7 @@ The first account registered becomes the administrator, regardless of the regist
 
 ## Configuration
 
-All configuration is through environment variables (read in `apps/server/src/config.ts`).
-
-| Variable | Default | Description |
-| --- | --- | --- |
-| `PORT` (or `SCAPE_PORT`) | `8080` | Listen port. `PORT` wins if both are set. |
-| `SCAPE_HOST` | `0.0.0.0` | Listen address. Use `127.0.0.1` behind a local reverse proxy. |
-| `SCAPE_DATA_DIR` | `./data` | Database, encrypted blobs, temp files and the generated master key. |
-| `SCAPE_SECRET` | *(generated)* | 64 hex characters (32 bytes): the master key. If unset, one is generated into `<data>/secret.key` (mode 0600). |
-| `SCAPE_REGISTRATION` | `open` | `open`, `invite` (requires an admin-issued invite code, or a pending project invitation for that email) or `closed`. |
-| `SCAPE_MAX_UPLOAD_MB` | `4096` | Maximum size of a single audio upload. Images are capped at 25 MB. |
-| `SCAPE_FFMPEG` | `ffmpeg` | Path to ffmpeg. |
-| `SCAPE_FFPROBE` | `ffprobe` | Path to ffprobe. |
-| `SCAPE_STEMS` | `auto` | `off` disables stem separation; anything else enables it when Demucs is importable. |
-| `SCAPE_STEMS_PYTHON` | `python3` | Python interpreter that has `demucs` and `torch` installed. |
-| `SCAPE_STEMS_DEVICE` | `cpu` | Passed to Demucs `-d` (`cpu`, `cuda`, `mps`). |
-| `SCAPE_STEMS_CONCURRENCY` | `1` | Simultaneous separation jobs. Each uses several GB of RAM. |
-| `SCAPE_WEB_DIR` | *(auto)* | Directory with the built web app. Auto-detects `../web/dist`, `apps/web/dist` or `./web` relative to the working directory. |
-| `SCAPE_CORS_ORIGINS` | Capacitor/Tauri origins | Comma-separated origins allowed to call the API cross-origin. The default covers the native apps (`capacitor://localhost`, `http(s)://localhost`, `tauri://localhost`, `http(s)://tauri.localhost`). Add your own if you host the web app on a different origin. |
-| `SCAPE_SESSION_DAYS` | `90` | Sign-in session lifetime. |
-| `SCAPE_TRUST_PROXY` | `false` | Set `true` behind a reverse proxy so rate limiting sees real client IPs. |
-| `SCAPE_LOG_LEVEL` | `info` | `fatal`, `error`, `warn`, `info`, `debug`, `trace`. |
-| `SCAPE_PUBLIC_URL` | — | Parsed but currently unused; reserved for absolute links in future emails. |
+Scape is configured with environment variables. Every variable, its default and whether to change it in production is listed once, in [Development logins and defaults](dev-logins.md#server-environment); `.env.example` at the repository root is a starting point.
 
 ## The master key — read this
 
@@ -156,9 +135,9 @@ Stem separation uses [Demucs](https://github.com/facebookresearch/demucs) (MIT),
 ### With Docker
 
 ```sh
-docker build -f docker/Dockerfile -t scape .
-docker build -f docker/Dockerfile.stems -t scape:stems .
-docker run -d -p 8080:8080 -v scape-data:/data scape:stems
+docker build -f docker/Dockerfile -t ghcr.io/aidenlive/scape .
+docker build -f docker/Dockerfile.stems -t ghcr.io/aidenlive/scape:stems .
+docker run -d -p 8080:8080 -v scape-data:/data ghcr.io/aidenlive/scape:stems
 # or: docker compose -f docker/docker-compose.yml build scape && \
 #     docker compose -f docker/docker-compose.yml --profile stems up -d scape-stems
 ```

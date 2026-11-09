@@ -1,5 +1,5 @@
 import type { FastifyInstance } from 'fastify';
-import { mergeSettings, uuid, type AuthResponse, type ServerInfo, type SessionInfo, SYNC_TABLES } from '@scape/core';
+import { mergeSettings, uuid, type AuthResponse, type ServerInfo, type SessionInfo, SYNC_TABLES } from '@aidenlive/scape-core';
 import type { Ctx } from '../context.ts';
 import { hashPassword, randomToken, sha256, verifyPassword } from '../crypto.ts';
 import { HttpError, bad, clientName, forbidden, notFound, rateLimit, requireUser, str, toUser, type UserRow } from '../http.ts';

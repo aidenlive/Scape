@@ -1,4 +1,4 @@
-import { ACCENTS, mergeSettings, type AuthResponse, type MeResponse, type ServerInfo, type Settings, type User } from '@scape/core';
+import { ACCENTS, mergeSettings, type AuthResponse, type MeResponse, type ServerInfo, type Settings, type User } from '@aidenlive/scape-core';
 import { api, getToken, serverUrl, setToken, ApiRequestError } from './api';
 import { closeLocal, deleteLocal, openLocal } from './db';
 import { loadOfflineIndex } from './offline';
@@ -164,8 +164,8 @@ export function applyAppearance(s: Settings) {
   root.dataset.contrast = a.contrast;
   root.dataset.density = a.density;
   root.dataset.motion = a.reduceMotion === 'system' ? (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduce' : 'full') : a.reduceMotion === 'on' ? 'reduce' : 'full';
-  root.style.setProperty('--accent', ACCENTS[a.accent][theme === 'light' ? 'light' : 'dark']);
+  root.style.setProperty('--accent', `var(--color-product-accent-${a.accent in ACCENTS ? a.accent : 'ember'})`);
   root.style.setProperty('--text-scale', String(Math.max(0.875, Math.min(1.5, a.textScale))));
   const meta = document.querySelector('meta[name="theme-color"]:not([media])') ?? (() => { const m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); return m; })();
-  meta.setAttribute('content', theme === 'light' ? '#F4F0E8' : '#0D0C0A');
+  meta.setAttribute('content', getComputedStyle(root).getPropertyValue('--color-background').trim());
 }

@@ -49,7 +49,7 @@ export interface Project extends BaseRecord {
   artist: string;
   description: string;
   artworkBlobId: Id | null;
-  /** Hex colour used when there is no artwork, and as an accent on the project page. */
+  /** Cover colour token name (`cover-1` … `cover-11`), used when there is no artwork. */
   color: string;
   /** Optional target / release date (epoch ms). */
   releaseDate: number | null;

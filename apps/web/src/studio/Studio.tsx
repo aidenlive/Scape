@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent, type KeyboardEvent as RKeyboardEvent, type RefObject } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ACCEPT_AUDIO, formatTime, uuid } from '@scape/core';
+import { ACCEPT_AUDIO, formatTime, uuid } from '@aidenlive/scape-core';
 import { Icon } from '../components/Icon';
 import { Dialog, Empty, MenuButton, Range, announce, useConfirm } from '../components/ui';
 import { engine as player } from '../audio/engine';
@@ -12,8 +12,7 @@ import { triggerDownload } from '../lib/playback';
 import { errorMessage, toast } from '../lib/toast';
 import {
   deleteSession, listSessions, loadSession, newLane, newSession, pruneAudio, putClipAudio, saveSession, sessionEnd,
-  type Clip, type Lane, type StudioSession,
-} from './model';
+  type Clip, type Lane, type StudioSession, laneVar } from './model';
 import { StudioEngine } from './studioEngine';
 import { decodeVersion } from './loadVersion';
 
@@ -524,7 +523,7 @@ function StudioEditor({ id }: { id: string }) {
               <div className="studio-lane" style={{ width }} onPointerDown={(e) => { if (e.target === e.currentTarget) { setSelected(null); seek(snapT((e.clientX - e.currentTarget.getBoundingClientRect().left) / pps, e.altKey)); } }}>
                 <BeatGrid width={width} pps={pps} beat={beat} beatsPerBar={s.timeSig[0]} />
                 {s.clips.filter((c) => c.laneId === lane.id).map((c) => (
-                  <ClipView key={c.id} clip={c} eng={eng} pps={pps} color={lane.color} selected={c.id === selected}
+                  <ClipView key={c.id} clip={c} eng={eng} pps={pps} color={laneVar(lane.color)} selected={c.id === selected}
                     dim={!(s.lanes.some((l) => l.solo) ? lane.solo : !lane.mute)}
                     onDown={onClipDown} onMove={onClipMove} onUp={onClipUp}
                     onKey={(e) => {
@@ -638,7 +637,7 @@ function LaneHeader({ lane, width, onChange, onArm, onImport, onRemove, onRename
   return (
     <div className="studio-lane-head" style={{ width }}>
       <div className="row" style={{ gap: 6 }}>
-        <span className="lane-swatch" style={{ background: lane.color }} aria-hidden="true" />
+        <span className="lane-swatch" style={{ background: laneVar(lane.color) }} aria-hidden="true" />
         <span className="grow ellipsis t-title" title={lane.name}>{lane.name}</span>
         <MenuButton label={`Lane options for ${lane.name}`} className="icon-btn sm" items={[
           { label: 'Import audio…', icon: 'upload', onSelect: onImport },

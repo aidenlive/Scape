@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { describeAudio, formatTime, uuid, type Comment, type PublicTrack, type ShareView, type ShareLockedResponse } from '@scape/core';
+import { describeAudio, formatTime, uuid, type Comment, type PublicTrack, type ShareView, type ShareLockedResponse } from '@aidenlive/scape-core';
 import { engine, usePlayer, usePosition, type QueueItem } from '../audio/engine';
 import { api, absolute, ApiRequestError } from '../lib/api';
 import { Icon, Mark } from '../components/Icon';
@@ -11,7 +11,7 @@ import { triggerDownload } from '../lib/playback';
 import { toast, errorMessage } from '../lib/toast';
 import { formatRelative } from '../lib/format';
 import { applyAppearance } from '../lib/session';
-import { mergeSettings } from '@scape/core';
+import { mergeSettings } from '@aidenlive/scape-core';
 
 function listenerKey(): string {
   try {

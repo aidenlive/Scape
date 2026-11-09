@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { ShareLink, ShareTargetType } from '@scape/core';
+import type { ShareLink, ShareTargetType } from '@aidenlive/scape-core';
 import { Dialog, Switch, Segmented } from '../components/ui';
 import { Icon } from '../components/Icon';
 import { api, serverUrl } from '../lib/api';

@@ -30,9 +30,9 @@ export function createVizState(): VizState {
 export function readPalette(el: Element): Palette {
   const css = getComputedStyle(el);
   return {
-    ink: css.getPropertyValue('--text').trim() || '#EFE9DD',
-    accent: css.getPropertyValue('--accent').trim() || '#FF6A3D',
-    bg: css.getPropertyValue('--bg').trim() || '#0D0C0A',
+    ink: css.getPropertyValue('--text').trim(),
+    accent: css.getPropertyValue('--accent').trim(),
+    bg: css.getPropertyValue('--bg').trim(),
   };
 }
 

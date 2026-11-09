@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { formatTime, parseTime } from '@scape/core';
+import { formatTime, parseTime } from '@aidenlive/scape-core';
 import { Icon } from '../components/Icon';
 import { Waveform } from '../components/Waveform';
 import { Empty, Range, Segmented, Switch, announce } from '../components/ui';

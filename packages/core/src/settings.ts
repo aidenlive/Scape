@@ -169,10 +169,11 @@ export function mergeSettings(stored: DeepPartial<Settings> | null | undefined):
   return out as unknown as Settings;
 }
 
-export const ACCENTS: Record<Settings['appearance']['accent'], { name: string; dark: string; light: string }> = {
-  ember: { name: 'Ember', dark: '#FF6A3D', light: '#D9461A' },
-  signal: { name: 'Signal', dark: '#D7F25C', light: '#5E7A00' },
-  tide: { name: 'Tide', dark: '#6FB8FF', light: '#1F62B8' },
-  bloom: { name: 'Bloom', dark: '#F28DC0', light: '#B23A7A' },
-  bone: { name: 'Bone', dark: '#EFE9DD', light: '#1A1814' },
+/** Selectable accents. Values are design tokens: `--color-product-accent-<key>`. */
+export const ACCENTS: Record<Settings['appearance']['accent'], { name: string }> = {
+  ember: { name: 'Ember' },
+  signal: { name: 'Signal' },
+  tide: { name: 'Tide' },
+  bloom: { name: 'Bloom' },
+  bone: { name: 'Bone' },
 };

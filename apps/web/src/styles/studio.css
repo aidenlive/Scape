@@ -35,7 +35,7 @@ select.studio-num { width: 82px; }
 .lane-toggle { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--text-2); border: 1px solid var(--line-strong); flex: none; transition: background var(--t-fast), color var(--t-fast); }
 .lane-toggle:hover { color: var(--text); background: var(--bg-hover); }
 .lane-toggle.on { background: var(--text); color: var(--bg); border-color: var(--text); }
-.lane-toggle.solo.on { background: var(--warning); border-color: var(--warning); color: #1a1406; }
+.lane-toggle.solo.on { background: var(--warning); border-color: var(--warning); color: var(--color-product-on-warning); }
 .lane-toggle.arm { color: var(--danger); }
 .lane-toggle.arm.on { background: var(--danger); border-color: var(--danger); color: var(--bg); }
 .studio-lane { position: relative; flex: none; cursor: text; }
@@ -85,7 +85,7 @@ select.studio-num { width: 82px; }
 .export-preview.story canvas { aspect-ratio: 9 / 16; width: auto; max-width: 100%; }
 .export-preview.square canvas { aspect-ratio: 1; width: auto; max-width: 100%; }
 .export-preview.wide canvas { aspect-ratio: 16 / 9; height: auto; max-height: 100%; }
-.export-video { max-width: 100%; max-height: 100%; border-radius: 8px; background: #000; }
+.export-video { max-width: 100%; max-height: 100%; border-radius: 8px; background: var(--color-product-video-surface); }
 .export-progress { position: absolute; left: 20px; right: 20px; bottom: 18px; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: var(--r-2); background: var(--glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 @media (max-width: 760px) { .export-body { grid-template-columns: 1fr; } .export-preview { height: 46dvh; } }
 

@@ -9,11 +9,16 @@
     "node": ">=22.13"
   },
   "scripts": {
-    "dev": "pnpm -r --parallel --filter @scape/server --filter @scape/web dev",
-    "build": "pnpm --filter @scape/core build && pnpm --filter @scape/web build && pnpm --filter @scape/server build",
-    "start": "pnpm --filter @scape/server start",
+    "dev": "pnpm -r --parallel --filter @aidenlive/scape-server --filter @aidenlive/scape-web dev",
+    "build": "pnpm --filter @aidenlive/scape-core build && pnpm --filter @aidenlive/scape-web build && pnpm --filter @aidenlive/scape-server build",
+    "start": "pnpm --filter @aidenlive/scape-server start",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
-    "native:sync": "pnpm --filter @scape/native sync"
+    "native:sync": "pnpm --filter @aidenlive/scape-native sync"
+  },
+  "devDependencies": {
+    "marked": "^16.4.2",
+    "playwright": "^1.65.0",
+    "yaml": "^2.9.1"
   }
 }

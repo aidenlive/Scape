@@ -1,5 +1,5 @@
 import type { FastifyInstance } from 'fastify';
-import { can, uuid, type Member, type InviteRequest } from '@scape/core';
+import { can, uuid, type Member, type InviteRequest } from '@aidenlive/scape-core';
 import type { Ctx } from '../context.ts';
 import { bad, forbidden, notFound, requireUser, str } from '../http.ts';
 

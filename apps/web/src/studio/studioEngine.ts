@@ -1,4 +1,4 @@
-import { computePeaks } from '@scape/core';
+import { computePeaks } from '@aidenlive/scape-core';
 import captureUrl from './capture-processor.js?url';
 import { audibleLanes, getClipAudio, type Clip, type ClipAudio, type Lane, type StudioSession } from './model';
 import { makeBuffer } from '../audio/wav';

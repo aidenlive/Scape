@@ -2,7 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import { spawn, type ChildProcess } from 'node:child_process';
 import { mkdir, readdir, rm } from 'node:fs/promises';
 import { join } from 'node:path';
-import { can, extOf, uuid, type StemJob, type StemModel, type Stem } from '@scape/core';
+import { can, extOf, uuid, type StemJob, type StemModel, type Stem } from '@aidenlive/scape-core';
 import type { Ctx } from './context.ts';
 import { HttpError, bad, forbidden, notFound, requireUser } from './http.ts';
 

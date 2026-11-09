@@ -2,7 +2,7 @@ import type { FastifyInstance, FastifyRequest } from 'fastify';
 import {
   can, extOf, uuid, type ShareLink, type ShareCreateRequest, type ShareUpdateRequest, type ShareView, type PublicTrack,
   type Track, type Version, type Comment,
-} from '@scape/core';
+} from '@aidenlive/scape-core';
 import type { Ctx } from '../context.ts';
 import { hashPassword, randomToken, readToken, signToken, verifyPassword } from '../crypto.ts';
 import { HttpError, bad, forbidden, notFound, rateLimit, requireUser, str } from '../http.ts';
@@ -117,7 +117,7 @@ export function shareRoutes(app: FastifyInstance, ctx: Ctx) {
   /** Resolve the tracks (and chosen versions) a link exposes. */
   function content(l: ShareLink): { tracks: { track: Track; versions: Version[] }[]; meta: { title: string; artist: string; description: string; artworkBlobId: string | null; color: string } } {
     let tracks: { track: Track; pin: string | null }[] = [];
-    let meta = { title: l.title, artist: '', description: '', artworkBlobId: null as string | null, color: '#2A2824' };
+    let meta = { title: l.title, artist: '', description: '', artworkBlobId: null as string | null, color: 'cover-1' };
     if (l.targetType === 'project') {
       const p = db.getRecord('projects', l.targetId);
       if (!p || p.deletedAt) throw notFound('This project is no longer available.');

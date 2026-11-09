@@ -1,0 +1,38 @@
+# Changelog
+
+All notable changes, by version. Dates are UTC.
+
+## [1.0.0] - 2026-11-09
+
+First release.
+
+### Library and listening
+- Projects, nested folders, collections and playlists, with manual order, sorting, pinning, trash with restore and a ⌘K search that works offline.
+- Upload files or whole folders; filenames that match an existing track become new versions. Uploads are resumable and play from the device before they finish.
+- Lossless storage of WAV, AIFF, FLAC, ALAC, WavPack and APE as well as lossy formats; a FLAC playback copy for formats a device can't decode and an optional 256 kbps Opus stream.
+- Player with independent pitch, tempo and varispeed, A–B loops, gapless queueing, resume position, Media Session controls and stem mixing.
+- Version switching at the same playhead position, non-destructive trim, timestamped and region notes on the waveform.
+
+### Making
+- Multitrack Studio: record with count-in and metronome, edit clips, mix down to a new version. Edit suite for trims, fades, gain and normalisation.
+- AI stem separation with Demucs, run on the server.
+- Visualizers and video exports for social posts.
+
+### Sharing and collaboration
+- Share links for projects, tracks and collections with passwords, expiry, play limits, downloads, version visibility, guest notes and required listener names.
+- Project members as editor, commenter or listener; invitations; live activity notifications.
+- Listening analytics per link, track and project.
+
+### Platforms and agents
+- One client for the web (installable PWA with share target and file handlers), iOS, iPadOS and Android (Capacitor) and macOS (Tauri). Native projects are configured, not yet built in CI.
+- `scape` command line and MCP server with nine tools.
+
+### Security and data
+- Per-file AES-256-GCM encryption at rest in seekable chunks; offline audio encrypted on the device with a non-extractable key.
+- ZIP export of a project or the whole library with originals, notes and a `scape.json` manifest.
+
+### Station 1.2.1
+- Manifest, project folder, decisions, guides, generated OpenAPI contract, Neue 2.0.0 design tokens with contrast checks, static public surface with `llm.txt`, and `make validate`.
+- Packages renamed to `@aidenlive/scape-*`; image `ghcr.io/aidenlive/scape`.
+- Removed the unused `SCAPE_PUBLIC_URL` setting.
+- New development dependencies: `yaml`, `marked`, `playwright` (ADR 0008).

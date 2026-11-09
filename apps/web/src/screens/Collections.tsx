@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import type { Collection } from '@scape/core';
+import type { Collection } from '@aidenlive/scape-core';
 import { Page } from '../App';
 import { Icon } from '../components/Icon';
 import { Artwork, Empty, MenuButton, useConfirm } from '../components/ui';

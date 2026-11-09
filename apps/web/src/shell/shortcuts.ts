@@ -3,7 +3,7 @@ import { engine } from '../audio/engine';
 import { store } from '../lib/store';
 import { platform } from '../lib/platform';
 import { announce } from '../components/ui';
-import { formatTime } from '@scape/core';
+import { formatTime } from '@aidenlive/scape-core';
 
 export const SHORTCUT_LABELS: Record<string, string> = {
   playPause: 'Play / pause', seekBack: 'Seek back', seekForward: 'Seek forward', previous: 'Previous track', next: 'Next track',

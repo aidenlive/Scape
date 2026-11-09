@@ -1,5 +1,5 @@
 import { useEffect, useSyncExternalStore } from 'react';
-import type { Notification } from '@scape/core';
+import type { Notification } from '@aidenlive/scape-core';
 import { api } from '../lib/api';
 import { onNotification } from '../lib/sync';
 import { store } from '../lib/store';

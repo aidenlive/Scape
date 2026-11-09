@@ -1,7 +1,7 @@
 import {
   newCollection, newCollectionItem, newComment, newFolder, newProject, newTrack, uuid,
   type SyncRecordMap, type SyncTable, type Project, type Track, type Collection, type Comment, type Folder, type Version,
-} from '@scape/core';
+} from '@aidenlive/scape-core';
 import { localDB } from './db';
 import { enqueue, push } from './sync';
 import { store, projectTracks, trackVersions } from './store';

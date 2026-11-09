@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import {
   isAudioFilename, mimeForFilename, nextVersionLabel, songKey, titleFromFilename, uuid, type Version, type VersionSource,
-} from '@scape/core';
+} from '@aidenlive/scape-core';
 import { analyzeFile } from '../audio/analyze';
 import { uploadFile } from './api';
 import { localDB, type PendingUpload } from './db';

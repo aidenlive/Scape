@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useParams } from 'react-router-dom';
-import { ACCENTS, DEFAULT_SETTINGS, DEFAULT_SHORTCUTS, formatBytes, type SessionInfo, type Settings, type User } from '@scape/core';
+import { ACCENTS, DEFAULT_SETTINGS, DEFAULT_SHORTCUTS, formatBytes, type SessionInfo, type Settings, type User } from '@aidenlive/scape-core';
 import { Page } from '../App';
 import { Icon } from '../components/Icon';
 import { Avatar, Range, Segmented, Switch, useConfirm } from '../components/ui';
@@ -133,7 +133,7 @@ function AppearanceSection() {
         <div className="row" role="radiogroup" aria-label="Accent colour">
           {(Object.keys(ACCENTS) as (keyof typeof ACCENTS)[]).map((k) => (
             <button key={k} role="radio" aria-checked={a.accent === k} aria-label={ACCENTS[k].name} title={ACCENTS[k].name} onClick={() => set({ accent: k })}
-              style={{ width: 28, height: 28, borderRadius: '50%', background: ACCENTS[k].dark, boxShadow: a.accent === k ? '0 0 0 2px var(--bg), 0 0 0 4px var(--text)' : 'inset 0 0 0 1px var(--line-strong)' }} />
+              style={{ width: 32, height: 32, borderRadius: '50%', background: `var(--color-product-accent-${k})`, boxShadow: a.accent === k ? '0 0 0 2px var(--bg), 0 0 0 4px var(--text)' : 'inset 0 0 0 1px var(--line-strong)' }} />
           ))}
         </div>
       </Row>

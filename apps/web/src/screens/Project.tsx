@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { can, formatTime, ROLE_LABELS, type Member, type Role } from '@scape/core';
+import { can, COVER_COLORS, formatTime, ROLE_LABELS, type Member, type Role } from '@aidenlive/scape-core';
+import { coverVar } from '../lib/tokens';
 import { Page } from '../App';
 import { Icon } from '../components/Icon';
 import { Artwork, Avatar, Dialog, Empty, MenuButton, Switch, Tabs, useConfirm } from '../components/ui';
@@ -134,7 +135,6 @@ function ProjectDetails({ projectId, editable }: { projectId: string; editable: 
   const [artist, setArtist] = useState(p.artist);
   const [desc, setDesc] = useState(p.description);
   useEffect(() => { setArtist(p.artist); setDesc(p.description); }, [p.id]); // eslint-disable-line react-hooks/exhaustive-deps
-  const COLORS = ['#3B2F2A', '#24323A', '#2E3A2A', '#3A2A36', '#38331F', '#1F2C36', '#40302A', '#2A2A3A', '#5A2E22', '#22423F'];
   return (
     <div className="details-grid">
       <div className="field">
@@ -152,9 +152,9 @@ function ProjectDetails({ projectId, editable }: { projectId: string; editable: 
       <div className="field" style={{ gridColumn: '1 / -1' }}>
         <span className="label">Cover colour</span>
         <div className="row wrap" role="radiogroup" aria-label="Cover colour">
-          {COLORS.map((c) => (
+          {COVER_COLORS.map((c) => (
             <button key={c} role="radio" aria-checked={p.color === c} aria-label={c} disabled={!editable} onClick={() => void updateProject(p.id, { color: c })}
-              style={{ width: 32, height: 32, borderRadius: '50%', background: c, boxShadow: p.color === c ? '0 0 0 2px var(--bg), 0 0 0 4px var(--text)' : 'inset 0 0 0 1px var(--line-strong)' }} />
+              style={{ width: 32, height: 32, borderRadius: '50%', background: coverVar(c), boxShadow: p.color === c ? '0 0 0 2px var(--bg), 0 0 0 4px var(--text)' : 'inset 0 0 0 1px var(--line-strong)' }} />
           ))}
           {p.artworkBlobId && editable && <button className="btn btn-sm btn-ghost" onClick={() => void updateProject(p.id, { artworkBlobId: null })}>Remove artwork</button>}
         </div>
