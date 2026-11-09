@@ -52,7 +52,6 @@ export async function buildServer(cfg: Config, opts: { logger?: boolean; backgro
     logger: opts.logger === false ? false : { level: cfg.logLevel },
     bodyLimit: 16 * 1024 * 1024,
     trustProxy: cfg.trustProxy,
-    disableRequestLogging: cfg.logLevel !== 'debug',
   });
   app.decorate('scape', ctx);
 

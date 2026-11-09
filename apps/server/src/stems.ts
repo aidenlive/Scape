@@ -158,7 +158,10 @@ async function process(ctx: Ctx, job: StemJob) {
       p.on('close', (code, signal) => {
         running.delete(job.id);
         if (signal) reject(new Error('canceled'));
-        else if (code !== 0) reject(new Error(tail.split('\n').filter(Boolean).slice(-3).join(' ').slice(0, 500) || `demucs exited with ${code}`));
+        else if (code !== 0) {
+          if (/urlopen error|URLError|HTTP Error 4|ConnectionError/.test(tail)) reject(new Error(`Couldn't download the ${job.model} model. The server needs internet access the first time a model is used (weights are cached in TORCH_HOME afterwards).`));
+          else reject(new Error(tail.split('\n').filter(Boolean).slice(-3).join(' ').slice(0, 500) || `demucs exited with ${code}`));
+        }
         else resolve();
       });
     });
