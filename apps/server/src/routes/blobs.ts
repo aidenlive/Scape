@@ -5,6 +5,7 @@ import { extOf, mimeForFilename, needsPlaybackRendition, uuid, type AudioInfo, t
 import type { Ctx } from '../context.ts';
 import { CHUNK_SIZE, readToken, signToken } from '../crypto.ts';
 import type { BlobRow } from '../storage.ts';
+import { embeddedArtwork } from '../artwork.ts';
 import { HttpError, bad, contentDisposition, forbidden, notFound, requireUser, str } from '../http.ts';
 
 const IMAGE_MAX = 25 * 1024 * 1024;
@@ -97,6 +98,7 @@ export function blobRoutes(app: FastifyInstance, ctx: Ctx) {
     const sha = await storage.hash(row);
     let audio: AudioInfo | null = null;
     let peaks: number[] | null = null;
+    let artworkBlobId: string | null = null;
     if (kind === 'audio') {
       if (media.available) {
         const tmp = await storage.toTempFile(row, '.' + (extOf(row.filename) || 'bin'));
@@ -104,6 +106,7 @@ export function blobRoutes(app: FastifyInstance, ctx: Ctx) {
           audio = await media.probe(tmp);
           if (!audio) throw new HttpError(415, 'unsupported_audio', 'This file does not contain audio Scape can read.');
           peaks = (hints.peaks?.length ? hints.peaks : null) ?? (await media.peaks(tmp));
+          artworkBlobId = await embeddedArtwork(ctx, row, tmp).catch(() => null);
           if (needsPlaybackRendition(audio.codec, audio.container)) {
             const out = join(ctx.cfg.tmpDir, `${row.id}-playback.flac`);
             try {
@@ -122,7 +125,7 @@ export function blobRoutes(app: FastifyInstance, ctx: Ctx) {
       }
     }
     db.run("UPDATE blobs SET sha256=?, status='ready', audio=?, peaks=? WHERE id=?", sha, audio ? JSON.stringify(audio) : null, peaks ? JSON.stringify(peaks) : null, row.id);
-    return { blobId: row.id, size: row.size, sha256: sha, mime: row.mime, audio, peaks };
+    return { blobId: row.id, size: row.size, sha256: sha, mime: row.mime, audio, peaks, artworkBlobId };
   }
 
   app.post('/api/stream-url', async (req): Promise<StreamUrlResponse> => {

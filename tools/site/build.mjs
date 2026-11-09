@@ -168,10 +168,8 @@ const shots = readdirSync(resolve(ROOT, 'docs/screenshots')).filter((f) => f.end
 copy('docs/screenshot.png', 'public/assets/screenshot.png');
 for (const f of shots) copy(`docs/screenshots/${f}`, `public/assets/screenshots/${f}`);
 const FONTS = [
-  ['apps/web/node_modules/@fontsource-variable/inter', 'inter-latin-wght-normal.woff2', 'inter'],
-  ['apps/web/node_modules/@fontsource/instrument-serif', 'instrument-serif-latin-400-normal.woff2', 'instrument-serif'],
-  ['apps/web/node_modules/@fontsource/instrument-serif', 'instrument-serif-latin-400-italic.woff2', null],
-  ['apps/web/node_modules/@fontsource-variable/jetbrains-mono', 'jetbrains-mono-latin-wght-normal.woff2', 'jetbrains-mono'],
+  ['apps/web/node_modules/@fontsource-variable/geist', 'geist-latin-wght-normal.woff2', 'geist'],
+  ['apps/web/node_modules/@fontsource-variable/geist-mono', 'geist-mono-latin-wght-normal.woff2', 'geist-mono'],
 ];
 for (const [pkg, file, lic] of FONTS) {
   if (!exists(`${pkg}/files/${file}`)) fail(`font missing: ${pkg}/files/${file} (run \`make setup\`)`);
@@ -390,6 +388,10 @@ ${swatches(theme, 'productColors', 'product-')}
 <section aria-labelledby="colours"><h2 id="colours">Colour</h2>
 ${pane('dark')}
 ${pane('light')}
+</section>
+<section aria-labelledby="palette"><h2 id="palette">Palette</h2>
+<p class="muted">OKLCH, on the 52 colour standard: neutrals carry the interface; ${esc(T.brandFamily)} is the one brand family; the rest are for status, data and identity. Components use the semantic roles above, never these shades.</p>
+${[...new Set(Object.keys(T.palette).map((k) => k.replace(/-\d+$/, '')))].map((f) => `<h3>${esc(f)}${f === T.brandFamily ? ' · brand' : ''}</h3><ul class="ramp">${Object.entries(T.palette).filter(([k]) => k.replace(/-\d+$/, '') === f).map(([k, v]) => `<li><i style="background:var(--${k})"></i><code>${esc(k.split('-').pop())}</code><span class="sr-only">${esc(v)}</span></li>`).join('')}</ul>`).join('\n')}
 </section>
 <section aria-labelledby="type"><h2 id="type">Type roles</h2>
 <p class="muted">Fonts: ${Object.entries(T.fonts).map(([k, v]) => `${esc(k)} <code>${esc(String(v).split(',')[0])}</code>`).join(' · ')}. Sizes scale with the app's text-size setting.</p>

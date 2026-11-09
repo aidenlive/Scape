@@ -20,6 +20,7 @@ import { notificationRoutes, corsHeaders } from './routes/notifications.ts';
 import { libraryRoutes, startMaintenance } from './routes/library.ts';
 import { exportRoutes } from './routes/export.ts';
 import { stemRoutes, startStemWorker, detectStems } from './stems.ts';
+import { backfillArtwork } from './artwork.ts';
 
 declare module 'fastify' {
   interface FastifyInstance { scape: Ctx; scapeRoutes: { method: string; url: string }[] }
@@ -134,6 +135,7 @@ export async function buildServer(cfg: Config, opts: { logger?: boolean; backgro
   if (opts.background !== false) {
     startMaintenance(ctx);
     startStemWorker(ctx);
+    app.addHook('onReady', async () => { void backfillArtwork(ctx, app.log); });
   }
   app.addHook('onClose', async () => db.sql.close());
   return app;

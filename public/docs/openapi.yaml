@@ -2938,6 +2938,10 @@ components:
             - "null"
           items:
             type: number
+        artworkBlobId:
+          type:
+            - string
+            - "null"
       required:
         - blobId
         - size
@@ -2945,6 +2949,7 @@ components:
         - mime
         - audio
         - peaks
+        - artworkBlobId
     StreamUrlRequest:
       type: object
       properties:

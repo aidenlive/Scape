@@ -38,19 +38,47 @@ function resolveRefs(value, scope, depth = 0) {
   });
 }
 
+// ------------------------------------------------------------ palette (52 colour standard)
+const STEPS = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
+const pal = ov.palette;
+const f3 = (n) => +n.toFixed(3);
+const palette = {};
+for (const [k, v] of Object.entries(strip(pal.neutral))) palette[`neutral-${k}`] = v;
+for (const [name, f] of Object.entries(pal.families)) {
+  for (const step of STEPS) {
+    const n = Number(step);
+    const l = n === 500 ? f.l : n < 500 ? f.l + (0.975 - f.l) * pal.lightness[step] : f.l - (f.l - 0.275) * pal.lightness[step];
+    const ll = l;
+    palette[`${name}-${step}`] = `oklch(${f3(ll)} ${f3(f.c * pal.chroma[step])} ${f.h})`;
+  }
+}
+const PALETTE_REF = /^\{palette\.([a-z]+-\d+)\}(?:\/([\d.]+))?$/;
+/** `{palette.x}` → the shade; `{palette.x}/a` → the shade at alpha a. */
+function paletteValue(v) {
+  const m = PALETTE_REF.exec(v);
+  if (!m) return v;
+  const base = palette[m[1]];
+  if (!base) { failures.push(`unknown palette shade ${m[1]}`); return v; }
+  return m[2] ? base.replace(/\)$/, ` / ${m[2]})`) : base;
+}
+/** The CSS form: a plain shade stays a reference to its palette token. */
+const cssValue = (v) => { const m = PALETTE_REF.exec(v); return m && !m[2] ? `var(--${m[1]})` : paletteValue(v); };
+const paletteMap = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, paletteValue(String(v))]));
+
 function themeColors(theme) {
   const base = { ...front.colors };
   if (theme === 'dark') Object.assign(base, ext.themes.dark);
-  Object.assign(base, strip(ov.colors[theme]));
+  Object.assign(base, paletteMap(strip(ov.colors[theme])));
   const scope = { colors: base, spacing: front.spacing };
   return Object.fromEntries(Object.entries(base).map(([k, v]) => [k, resolveRefs(String(v), scope)]));
 }
 
 const colors = { dark: themeColors('dark'), light: themeColors('light') };
-const product = {
+const productSrc = {
   dark: { ...strip(ov.product.both), ...strip(ov.product.dark) },
   light: { ...strip(ov.product.both), ...strip(ov.product.light) },
 };
+const product = { dark: paletteMap(productSrc.dark), light: paletteMap(productSrc.light) };
 const spacing = Object.fromEntries(Object.entries(front.spacing).map(([k, v]) => [k, resolveRefs(String(v), { spacing: front.spacing })]));
 const rounded = front.rounded;
 const fonts = strip(ov.fonts);
@@ -74,20 +102,29 @@ const zIndex = ext['z-index'];
 const fluid = ext['fluid-type'];
 const sizes = strip(ov.sizes);
 const aliases = strip(ov.aliases);
-const contrast = { dark: strip(ov.contrast.dark), light: strip(ov.contrast.light) };
+const contrastSrc = { dark: strip(ov.contrast.dark), light: strip(ov.contrast.light) };
+const contrast = { dark: paletteMap(contrastSrc.dark), light: paletteMap(contrastSrc.light) };
 
 // ------------------------------------------------------------ contrast
-function rgb(c) {
-  let m = /^#([0-9a-f]{6})$/i.exec(c);
-  if (m) return [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16));
-  m = /^#([0-9a-f]{3})$/i.exec(c);
-  if (m) return [...m[1]].map((h) => parseInt(h + h, 16));
-  return null; // translucent or oklch: not measured here
+/** Opaque oklch(L C H) → linear sRGB, clipped to the gamut the screen shows. Translucent colours are not measured. */
+function linear(c) {
+  const m = /^oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\)$/.exec(c);
+  if (!m) return null;
+  const [L, C, H] = m.slice(1).map(Number);
+  const a = C * Math.cos((H * Math.PI) / 180), b = C * Math.sin((H * Math.PI) / 180);
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const mm = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  return [
+    4.0767416621 * l - 3.3077115913 * mm + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * mm - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * mm + 1.707614701 * s,
+  ].map((x) => Math.min(1, Math.max(0, x)));
 }
 function lum(c) {
-  const v = rgb(c);
+  const v = linear(c);
   if (!v) return null;
-  const [r, g, b] = v.map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; });
+  const [r, g, b] = v;
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 function ratio(a, b) {
@@ -110,23 +147,36 @@ for (const theme of ['dark', 'light']) {
     measured.push({ theme, fg, bg, ratio: Math.round(r * 100) / 100, min });
     if (r < min) failures.push(`${theme}: ${fg} on ${bg} is ${r.toFixed(2)}:1, needs ${min}:1`);
   }
-  for (const a of ['ember', 'signal', 'tide', 'bloom', 'bone']) {
+  for (const a of ['lime', 'sky', 'violet', 'pink', 'mono']) {
     const r = ratio(product[theme][`accent-${a}`], colors[theme].background);
     if (r !== null && r < 3) failures.push(`${theme}: accent-${a} on background is ${r.toFixed(2)}:1, needs 3:1`);
+    const on = ratio(product[theme][`on-accent-${a}`], product[theme][`accent-${a}`]);
+    if (on === null || on < 4.5) failures.push(`${theme}: on-accent-${a} on accent-${a} is ${on?.toFixed(2)}:1, needs 4.5:1`);
   }
 }
+
+// ------------------------------------------------------------ OKLCH only
+const COLOR_OK = /^(oklch\([^)]*\)|transparent|currentColor|none|var\(--[a-z0-9-]+\))$/;
+const shadowOk = (v) => !/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i.test(v);
+for (const [where, set] of [['palette', { x: palette }], ['colors', colors], ['product', product], ['contrast', contrast]]) {
+  for (const [theme, vals] of Object.entries(set)) {
+    for (const [k, v] of Object.entries(vals)) if (!COLOR_OK.test(String(v).trim())) failures.push(`${where}.${theme}.${k} is ${v}; colours must be OKLCH`);
+  }
+}
+for (const theme of ['dark', 'light']) for (const [k, v] of Object.entries(elevation[theme])) if (!shadowOk(v)) failures.push(`elevation.${theme}.${k} uses a non-OKLCH colour`);
 
 // ------------------------------------------------------------ tokens.json
 const tokens = {
   system: `${front.name.toLowerCase()}@${front.release}`, brand: sys.brand, product: station.name, version: station.version,
   fonts, typography, spacing, rounded, motion, zIndex, fluidType: fluid, sizes,
-  colors, productColors: product, contrast, elevation, aliases, contrastChecks: measured,
+  palette, brandFamily: pal.brand, colors, productColors: product, contrast, elevation, aliases, contrastChecks: measured,
 };
 
 // ------------------------------------------------------------ tokens.css
 const lines = [];
 const decl = (name, value) => `  --${name}: ${value};`;
 lines.push(':root {');
+for (const [k, v] of Object.entries(palette)) lines.push(decl(k, v));
 for (const [k, v] of Object.entries(fonts)) lines.push(decl(`font-${k}`, v));
 lines.push('  --text-scale: 1;');
 for (const [k, v] of Object.entries(spacing)) lines.push(decl(`spacing-${k}`, v));
@@ -146,8 +196,9 @@ lines.push('}', '');
 
 const themeBlock = (theme) => {
   const out = [`  color-scheme: ${theme};`];
-  for (const [k, v] of Object.entries(colors[theme])) out.push(decl(`color-${k}`, v));
-  for (const [k, v] of Object.entries(product[theme])) out.push(decl(`color-product-${k}`, v));
+  const src = strip(ov.colors[theme]);
+  for (const [k, v] of Object.entries(colors[theme])) out.push(decl(`color-${k}`, src[k] ? cssValue(src[k]) : v));
+  for (const [k, v] of Object.entries(productSrc[theme])) out.push(decl(`color-product-${k}`, cssValue(String(v))));
   for (const [k, v] of Object.entries(elevation[theme])) out.push(decl(`elevation-${k}`, v));
   return out;
 };
@@ -156,7 +207,7 @@ lines.push("[data-theme='light'] {", ...themeBlock('light'), '}', '');
 lines.push('@media (prefers-color-scheme: light) {', '  :root:not([data-theme]) {', ...themeBlock('light').map((l) => '  ' + l), '  }', '}', '');
 for (const theme of ['dark', 'light']) {
   lines.push(`[data-contrast='high'][data-theme='${theme}'] {`);
-  for (const [k, v] of Object.entries(contrast[theme])) lines.push(decl(k.startsWith('product-') ? `color-${k}` : `color-${k}`, v));
+  for (const [k, v] of Object.entries(contrastSrc[theme])) lines.push(decl(`color-${k}`, cssValue(String(v))));
   lines.push('}', '');
 }
 lines.push("[data-density='compact'] { --hit: var(--hit-compact); }", '');
@@ -173,7 +224,7 @@ const css = lines.join('\n');
 const table = (rows, head) => [`| ${head.join(' | ')} |`, `|${head.map(() => '---').join('|')}|`, ...rows.map((r) => `| ${r.join(' | ')} |`)].join('\n');
 const resolvedFront = {
   version: front.version, name: station.name, base: `${front.name} ${front.release}`, release: station.version,
-  description: `${station.name} on ${front.name} ${front.release}: Neue's structure, spacing, radius, motion and components, with Scape's warm ink-and-bone palette, an ember primary, Instrument Serif display headings and Inter for the interface. Values below are the dark theme, Scape's default; the light theme is in tokens.json.`,
+  description: `${station.name} on ${front.name} ${front.release}: Neue's structure, spacing, radius, motion and components, with an OKLCH palette on the 52 colour standard (neutral foundation, lime as the one brand family) and Geist for interface and display type. Values below are the dark theme, Scape's default; the light theme is in tokens.json.`,
   colors: colors.dark, typography: Object.fromEntries(Object.entries(typography).map(([r, t]) => [r, { fontFamily: fonts[t.family].split(',')[0].replace(/'/g, ''), fontSize: t.size, fontWeight: t.weight, lineHeight: t.lineHeight, letterSpacing: t.letterSpacing }])),
   rounded, spacing,
 };
@@ -191,11 +242,11 @@ ${station.name} uses **${front.name} ${front.release}** as its design system and
 
 | Area | Neue | Scape |
 |---|---|---|
-| Interface type | DM Sans | Inter (variable) |
-| Display type | DM Sans 500 | Instrument Serif 400 for \`headline-display\`, \`headline-lg\`, \`headline-md\` |
-| Primary | Ink inversion | Ember, the one accent; listeners can pick another in Settings |
-| Default theme | Light | Dark, with light and high-contrast variants |
-| Surfaces | Neutral greys | Warm ink (dark) and paper (light) |
+| Interface type | DM Sans | Geist (variable); Geist Mono for timecodes and figures |
+| Display type | DM Sans 500 | Geist 600 with tight tracking for \`headline-display\`, \`headline-lg\`, \`headline-md\` |
+| Colour | Hex roles | OKLCH only: a neutral scale, fifteen generated families on one 11-step scale, roles that point at shades |
+| Primary | Ink inversion | Lime, the one brand family; listeners can pick sky, violet, pink or mono in Settings |
+| Default theme | Light | Dark (black), with light (near-white) and high-contrast variants |
 | Product roles | — | Waveform, glass chrome, cover colours, generated-cover artwork, Studio lanes |
 
 ## Colour overrides

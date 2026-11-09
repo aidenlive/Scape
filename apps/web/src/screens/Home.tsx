@@ -33,7 +33,7 @@ export function Home() {
       <Page>
         <div className="home-empty enter">
           <span className="eyebrow">{greeting()}, {me.name.split(' ')[0]}</span>
-          <h1 className="display display-l">Where music<br /><span className="italic">takes shape.</span></h1>
+          <h1 className="display display-l">Where music<br /><span className="soft">takes shape.</span></h1>
           <p className="muted" style={{ maxWidth: 520, fontSize: 'var(--fs-4)' }}>Drop in a demo, a bounce, a voice memo, or a whole folder of sessions. Scape keeps every version, lossless, and lets you share exactly what you mean to.</p>
           <div className="row wrap" style={{ marginTop: 12 }}>
             <button className="btn btn-primary btn-lg" onClick={() => document.getElementById('global-upload')?.click()}><Icon name="upload" />Upload music</button>
@@ -45,8 +45,8 @@ export function Home() {
   }
 
   return (
-    <Page eyebrow={`${greeting()}, ${me.name.split(' ')[0]}`} title={<>Your <span className="italic">work in progress</span></>}
-      actions={<><button className="btn" onClick={() => navigate('/studio?quick=1')}><Icon name="mic" size={18} />Record</button><button className="btn btn-primary" onClick={() => document.getElementById('global-upload')?.click()}><Icon name="upload" size={18} />Upload</button></>}
+    <Page eyebrow={`${greeting()}, ${me.name.split(' ')[0]}`} title={<>Your <span className="soft">work in progress</span></>}
+      actions={<><button className="btn" onClick={() => navigate('/studio?quick=1')}><Icon name="mic" size={18} />Record</button><button className="btn btn-primary only-narrow" onClick={() => document.getElementById('global-upload')?.click()}><Icon name="upload" size={18} />Upload</button></>}
     >
       {player.current && (
         <ContinueCard />

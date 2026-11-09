@@ -3,6 +3,7 @@ import {
   can, CLIENT_WRITABLE, wouldCycle, type SyncOp, type SyncPullResult, type SyncPushResult, type SyncTable,
   type SyncRecordMap, type User, type PublicUser, type Folder, type AudioInfo,
 } from '@aidenlive/scape-core';
+import { applyTrackArtwork } from '../artwork.ts';
 import type { Ctx } from '../context.ts';
 import { HttpError, bad, requireUser } from '../http.ts';
 
@@ -215,6 +216,8 @@ export function syncRoutes(app: FastifyInstance, ctx: Ctx) {
     if (op.table === 'versions') {
       setBlobRef(next.blobId as string | null, 'versions', next.id as string, scope.projectId, scope.ownerId);
       if (!prev) notifyVersion(user, next);
+      // A track with no cover takes the one embedded in its audio.
+      if (next.blobId && next.blobId !== prev?.blobId) applyTrackArtwork(ctx, next.trackId as string, ctx.storage.get(next.blobId as string)?.artwork_blob_id ?? null);
     }
     if (op.table === 'tracks' && prev && prev.projectId !== next.projectId) cascadeProject(next.id as string, next.projectId as string);
     if (op.table === 'comments' && !prev) notifyComment(user, next);

@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import { stat } from 'node:fs/promises';
 import { computePeaks, isLosslessCodec, type AudioInfo } from '@aidenlive/scape-core';
 
 export interface Media {
@@ -6,6 +7,8 @@ export interface Media {
   probe(file: string): Promise<AudioInfo | null>;
   peaks(file: string): Promise<number[] | null>;
   transcode(input: string, output: string, target: 'flac' | 'opus' | 'wav'): Promise<void>;
+  /** Extract embedded cover art (ID3 APIC, FLAC PICTURE, MP4 covr, …) as a JPEG. False when there is none. */
+  artwork(input: string, output: string): Promise<boolean>;
 }
 
 function run(cmd: string, args: string[], opts: { input?: Buffer; maxBuffer?: number } = {}): Promise<{ code: number; stdout: Buffer; stderr: string }> {
@@ -72,6 +75,16 @@ export async function createMedia(ffmpeg: string, ffprobe: string): Promise<Medi
       const buf = r.stdout;
       const samples = new Float32Array(buf.buffer, buf.byteOffset, Math.floor(buf.length / 4));
       return computePeaks([samples]);
+    },
+
+    async artwork(input, output) {
+      if (!available) return false;
+      const r = await run(ffmpeg, [
+        '-v', 'error', '-y', '-i', input, '-an', '-map', '0:v:0?', '-frames:v', '1',
+        '-vf', "scale='min(1600,iw)':'min(1600,ih)':force_original_aspect_ratio=decrease", '-q:v', '2', '-f', 'image2', '-c:v', 'mjpeg', output,
+      ]);
+      if (r.code !== 0) return false;
+      try { return (await stat(output)).size > 0; } catch { return false; }
     },
 
     async transcode(input, output, target) {

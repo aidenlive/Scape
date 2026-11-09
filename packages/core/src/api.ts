@@ -42,6 +42,8 @@ export interface UploadResponse {
   mime: string;
   audio: AudioInfo | null;
   peaks: number[] | null;
+  /** Cover art found inside the audio file, stored as an image blob. */
+  artworkBlobId: string | null;
 }
 
 export interface StreamUrlResponse {

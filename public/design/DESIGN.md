@@ -4,35 +4,35 @@ version: alpha
 name: Scape
 base: Neue 2.0.0
 release: 1.0.0
-description: "Scape on Neue 2.0.0: Neue's structure, spacing, radius, motion and components, with Scape's warm ink-and-bone palette, an ember primary, Instrument Serif display headings and Inter for the interface. Values below are the dark theme, Scape's default; the light theme is in tokens.json."
+description: "Scape on Neue 2.0.0: Neue's structure, spacing, radius, motion and components, with an OKLCH palette on the 52 colour standard (neutral foundation, lime as the one brand family) and Geist for interface and display type. Values below are the dark theme, Scape's default; the light theme is in tokens.json."
 colors:
-  primary: "#FF6A3D"
-  primary-hover: "#FF7F57"
-  primary-active: "#E85A2F"
-  on-primary: "#0D0C0A"
-  background: "#0D0C0A"
-  surface: "#161512"
-  surface-2: "#080706"
-  surface-3: rgba(239, 233, 221, 0.09)
-  inverse-surface: "#EFE9DD"
-  on-surface: "#EFE9DD"
-  on-surface-2: "#A69F93"
-  on-surface-3: "#857E74"
-  on-inverse-surface: "#0D0C0A"
-  outline: rgba(239, 233, 221, 0.085)
-  outline-soft: rgba(239, 233, 221, 0.05)
-  outline-strong: "#6E685F"
-  focus: "#FF6A3D"
+  primary: oklch(0.827 0.18 131)
+  primary-hover: oklch(0.887 0.14 131)
+  primary-active: oklch(0.77 0.2 131)
+  on-primary: oklch(0 0 0)
+  background: oklch(0 0 0)
+  surface: oklch(0.205 0 0)
+  surface-2: oklch(0 0 0)
+  surface-3: oklch(0.269 0 0)
+  inverse-surface: oklch(0.985 0 0)
+  on-surface: oklch(0.985 0 0)
+  on-surface-2: oklch(0.87 0 0)
+  on-surface-3: oklch(0.708 0 0)
+  on-inverse-surface: oklch(0 0 0)
+  outline: oklch(0.269 0 0)
+  outline-soft: oklch(0.205 0 0)
+  outline-strong: oklch(0.53 0 0)
+  focus: oklch(0.827 0.18 131)
   focus-field: oklch(0.72 0.13 258)
   focus-field-halo: oklch(0.72 0.13 258 / 0.28)
-  scrim: rgba(239, 233, 221, 0.055)
-  scrim-strong: rgba(239, 233, 221, 0.09)
-  overlay: rgba(5, 4, 3, 0.6)
-  error: "#FF7A6B"
-  on-error: "#1A0A06"
-  success: "#8BD49A"
-  warning: "#F2C14E"
-  info: oklch(0.76 0.13 250)
+  scrim: oklch(1 0 0 / 0.06)
+  scrim-strong: oklch(1 0 0 / 0.1)
+  overlay: oklch(0 0 0 / 0.7)
+  error: oklch(0.734 0.189 25)
+  on-error: oklch(0 0 0)
+  success: oklch(0.791 0.171 149)
+  warning: oklch(0.82 0.153 70)
+  info: oklch(0.719 0.171 259)
   error-surface: oklch(0.26 0.06 25)
   success-surface: oklch(0.26 0.05 150)
   warning-surface: oklch(0.26 0.05 75)
@@ -89,109 +89,109 @@ colors:
   series-6: oklch(0.60 0.110 195)
   series-7: oklch(0.52 0.140 335)
   series-8: oklch(0.62 0.130 115)
-  chart-grid: rgba(239, 233, 221, 0.085)
-  chart-axis: "#6E685F"
-  chart-label: "#857E74"
-  chart-track: rgba(239, 233, 221, 0.09)
+  chart-grid: oklch(0.269 0 0)
+  chart-axis: oklch(0.53 0 0)
+  chart-label: oklch(0.708 0 0)
+  chart-track: oklch(0.269 0 0)
 typography:
   headline-display:
-    fontFamily: Instrument Serif
+    fontFamily: Geist Variable
     fontSize: 56px
-    fontWeight: 400
+    fontWeight: 600
     lineHeight: 1.05
-    letterSpacing: -0.02em
+    letterSpacing: -0.035em
   headline-lg:
-    fontFamily: Instrument Serif
+    fontFamily: Geist Variable
     fontSize: 44px
-    fontWeight: 400
+    fontWeight: 600
     lineHeight: 1.1
-    letterSpacing: -0.02em
+    letterSpacing: -0.03em
   headline-md:
-    fontFamily: Instrument Serif
+    fontFamily: Geist Variable
     fontSize: 32px
-    fontWeight: 400
+    fontWeight: 600
     lineHeight: 1.15
-    letterSpacing: -0.01em
+    letterSpacing: -0.022em
   headline-sm:
-    fontFamily: Inter Variable
+    fontFamily: Geist Variable
     fontSize: 22px
-    fontWeight: 500
+    fontWeight: 600
     lineHeight: 1.25
     letterSpacing: -0.015em
   headline-xs:
-    fontFamily: Inter Variable
+    fontFamily: Geist Variable
     fontSize: 18px
     fontWeight: 500
     lineHeight: 1.3
     letterSpacing: -0.015em
   body-lg:
-    fontFamily: Inter Variable
+    fontFamily: Geist Variable
     fontSize: 18px
     fontWeight: 400
     lineHeight: 1.55
     letterSpacing: -0.015em
   body-md:
-    fontFamily: Inter Variable
+    fontFamily: Geist Variable
     fontSize: 17px
     fontWeight: 400
     lineHeight: 1.7
     letterSpacing: 0em
   body-sm:
-    fontFamily: Inter Variable
+    fontFamily: Geist Variable
     fontSize: 15px
     fontWeight: 400
     lineHeight: 1.55
     letterSpacing: 0em
   body-xs:
-    fontFamily: Inter Variable
+    fontFamily: Geist Variable
     fontSize: 14px
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: 0em
   label-lg:
-    fontFamily: Inter Variable
+    fontFamily: Geist Variable
     fontSize: 15px
     fontWeight: 500
     lineHeight: 1.2
     letterSpacing: 0em
   label-md:
-    fontFamily: Inter Variable
+    fontFamily: Geist Variable
     fontSize: 14px
     fontWeight: 500
     lineHeight: 1.2
     letterSpacing: 0em
   label-sm:
-    fontFamily: Inter Variable
+    fontFamily: Geist Variable
     fontSize: 13px
     fontWeight: 500
     lineHeight: 1.2
     letterSpacing: 0em
   nav-md:
-    fontFamily: Inter Variable
+    fontFamily: Geist Variable
     fontSize: 14px
     fontWeight: 400
     lineHeight: 1.2
     letterSpacing: 0em
   caption-md:
-    fontFamily: Inter Variable
+    fontFamily: Geist Variable
     fontSize: 12px
     fontWeight: 500
     lineHeight: 1.4
     letterSpacing: 0.06em
   mono-md:
-    fontFamily: JetBrains Mono Variable
+    fontFamily: Geist Mono Variable
     fontSize: 13px
     fontWeight: 400
     lineHeight: 1.65
     letterSpacing: 0em
   mono-sm:
-    fontFamily: JetBrains Mono Variable
+    fontFamily: Geist Mono Variable
     fontSize: 12px
     fontWeight: 500
     lineHeight: 1.4
     letterSpacing: 0.06em
   mono-xs:
-    fontFamily: JetBrains Mono Variable
+    fontFamily: Geist Mono Variable
     fontSize: 11px
     fontWeight: 500
     lineHeight: 1.4
@@ -291,80 +291,90 @@ Scape uses **Neue 2.0.0** as its design system and records its brand as override
 
 | Area | Neue | Scape |
 |---|---|---|
-| Interface type | DM Sans | Inter (variable) |
-| Display type | DM Sans 500 | Instrument Serif 400 for `headline-display`, `headline-lg`, `headline-md` |
-| Primary | Ink inversion | Ember, the one accent; listeners can pick another in Settings |
-| Default theme | Light | Dark, with light and high-contrast variants |
-| Surfaces | Neutral greys | Warm ink (dark) and paper (light) |
+| Interface type | DM Sans | Geist (variable); Geist Mono for timecodes and figures |
+| Display type | DM Sans 500 | Geist 600 with tight tracking for `headline-display`, `headline-lg`, `headline-md` |
+| Colour | Hex roles | OKLCH only: a neutral scale, fifteen generated families on one 11-step scale, roles that point at shades |
+| Primary | Ink inversion | Lime, the one brand family; listeners can pick sky, violet, pink or mono in Settings |
+| Default theme | Light | Dark (black), with light (near-white) and high-contrast variants |
 | Product roles | — | Waveform, glass chrome, cover colours, generated-cover artwork, Studio lanes |
 
 ## Colour overrides
 
 | Role | Dark | Light |
 |---|---|---|
-| `primary` | `#FF6A3D` | `#C23D15` |
-| `primary-hover` | `#FF7F57` | `#AD3511` |
-| `primary-active` | `#E85A2F` | `#982E0E` |
-| `on-primary` | `#0D0C0A` | `#FFFFFF` |
-| `background` | `#0D0C0A` | `#F4F0E8` |
-| `surface` | `#161512` | `#FBF9F4` |
-| `surface-2` | `#080706` | `#EBE6DC` |
-| `surface-3` | `rgba(239, 233, 221, 0.09)` | `rgba(25, 23, 20, 0.085)` |
-| `inverse-surface` | `#EFE9DD` | `#191714` |
-| `on-inverse-surface` | `#0D0C0A` | `#F4F0E8` |
-| `on-surface` | `#EFE9DD` | `#191714` |
-| `on-surface-2` | `#A69F93` | `#5B554D` |
-| `on-surface-3` | `#857E74` | `#6B655C` |
-| `outline` | `rgba(239, 233, 221, 0.085)` | `rgba(25, 23, 20, 0.1)` |
-| `outline-soft` | `rgba(239, 233, 221, 0.05)` | `rgba(25, 23, 20, 0.06)` |
-| `outline-strong` | `#6E685F` | `#857E73` |
-| `focus` | `#FF6A3D` | `#C23D15` |
-| `scrim` | `rgba(239, 233, 221, 0.055)` | `rgba(25, 23, 20, 0.05)` |
-| `scrim-strong` | `rgba(239, 233, 221, 0.09)` | `rgba(25, 23, 20, 0.085)` |
-| `overlay` | `rgba(5, 4, 3, 0.6)` | `rgba(25, 23, 20, 0.35)` |
-| `error` | `#FF7A6B` | `#C2381F` |
-| `on-error` | `#1A0A06` | `#FFFFFF` |
-| `success` | `#8BD49A` | `#2A713F` |
-| `warning` | `#F2C14E` | `#855C00` |
+| `primary` | `oklch(0.827 0.18 131)` | `oklch(0.552 0.16 131)` |
+| `primary-hover` | `oklch(0.887 0.14 131)` | `oklch(0.468 0.132 131)` |
+| `primary-active` | `oklch(0.77 0.2 131)` | `oklch(0.409 0.108 131)` |
+| `on-primary` | `oklch(0 0 0)` | `oklch(0 0 0)` |
+| `background` | `oklch(0 0 0)` | `oklch(0.985 0 0)` |
+| `surface` | `oklch(0.205 0 0)` | `oklch(1 0 0)` |
+| `surface-2` | `oklch(0 0 0)` | `oklch(0.967 0 0)` |
+| `surface-3` | `oklch(0.269 0 0)` | `oklch(0.922 0 0)` |
+| `inverse-surface` | `oklch(0.985 0 0)` | `oklch(0.205 0 0)` |
+| `on-inverse-surface` | `oklch(0 0 0)` | `oklch(0.985 0 0)` |
+| `on-surface` | `oklch(0.985 0 0)` | `oklch(0.205 0 0)` |
+| `on-surface-2` | `oklch(0.87 0 0)` | `oklch(0.44 0 0)` |
+| `on-surface-3` | `oklch(0.708 0 0)` | `oklch(0.53 0 0)` |
+| `outline` | `oklch(0.269 0 0)` | `oklch(0.922 0 0)` |
+| `outline-soft` | `oklch(0.205 0 0)` | `oklch(0.967 0 0)` |
+| `outline-strong` | `oklch(0.53 0 0)` | `oklch(0.53 0 0)` |
+| `focus` | `oklch(0.827 0.18 131)` | `oklch(0.552 0.16 131)` |
+| `scrim` | `oklch(1 0 0 / 0.06)` | `oklch(0 0 0 / 0.04)` |
+| `scrim-strong` | `oklch(1 0 0 / 0.1)` | `oklch(0 0 0 / 0.07)` |
+| `overlay` | `oklch(0 0 0 / 0.7)` | `oklch(0 0 0 / 0.4)` |
+| `error` | `oklch(0.734 0.189 25)` | `oklch(0.479 0.168 25)` |
+| `on-error` | `oklch(0 0 0)` | `oklch(1 0 0)` |
+| `success` | `oklch(0.791 0.171 149)` | `oklch(0.524 0.152 149)` |
+| `warning` | `oklch(0.82 0.153 70)` | `oklch(0.464 0.112 70)` |
+| `info` | `oklch(0.719 0.171 259)` | `oklch(0.468 0.152 259)` |
+| `chart-grid` | `oklch(0.269 0 0)` | `oklch(0.922 0 0)` |
+| `chart-axis` | `oklch(0.53 0 0)` | `oklch(0.53 0 0)` |
+| `chart-label` | `oklch(0.708 0 0)` | `oklch(0.53 0 0)` |
+| `chart-track` | `oklch(0.269 0 0)` | `oklch(0.967 0 0)` |
 
 ## Product roles
 
 | Role | Dark | Light |
 |---|---|---|
-| `product-cover-1` | `#2A2824` | `#2A2824` |
-| `product-cover-2` | `#3B2F2A` | `#3B2F2A` |
-| `product-cover-3` | `#24323A` | `#24323A` |
-| `product-cover-4` | `#2E3A2A` | `#2E3A2A` |
-| `product-cover-5` | `#3A2A36` | `#3A2A36` |
-| `product-cover-6` | `#38331F` | `#38331F` |
-| `product-cover-7` | `#1F2C36` | `#1F2C36` |
-| `product-cover-8` | `#40302A` | `#40302A` |
-| `product-cover-9` | `#2A2A3A` | `#2A2A3A` |
-| `product-cover-10` | `#5A2E22` | `#5A2E22` |
-| `product-cover-11` | `#22423F` | `#22423F` |
-| `product-art-line` | `rgba(239, 233, 221, 0.85)` | `rgba(239, 233, 221, 0.85)` |
-| `product-art-sun` | `#FF6A3D` | `#FF6A3D` |
-| `product-art-ink` | `#EFE9DD` | `#EFE9DD` |
-| `product-lane-1` | `#FF8A65` | `#FF8A65` |
-| `product-lane-2` | `#6FB8FF` | `#6FB8FF` |
-| `product-lane-3` | `#D7F25C` | `#D7F25C` |
-| `product-lane-4` | `#F28DC0` | `#F28DC0` |
-| `product-lane-5` | `#B9A3FF` | `#B9A3FF` |
-| `product-lane-6` | `#7FD6B4` | `#7FD6B4` |
-| `product-lane-7` | `#F2C14E` | `#F2C14E` |
-| `product-lane-8` | `#EFE9DD` | `#EFE9DD` |
-| `product-surface-float` | `#1C1B17` | `#FFFFFF` |
-| `product-glass` | `rgba(22, 21, 18, 0.78)` | `rgba(251, 249, 244, 0.82)` |
-| `product-wave-rest` | `rgba(239, 233, 221, 0.26)` | `rgba(25, 23, 20, 0.22)` |
-| `product-wave-played` | `#EFE9DD` | `#191714` |
-| `product-art-ring` | `rgba(255, 255, 255, 0.06)` | `rgba(255, 255, 255, 0.06)` |
-| `product-accent-ember` | `#FF6A3D` | `#C23D15` |
-| `product-accent-signal` | `#D7F25C` | `#5E7A00` |
-| `product-accent-tide` | `#6FB8FF` | `#1F62B8` |
-| `product-accent-bloom` | `#F28DC0` | `#B23A7A` |
-| `product-accent-bone` | `#EFE9DD` | `#1A1814` |
-| `product-on-warning` | `#1A1406` | `#1A1406` |
-| `product-video-surface` | `#000000` | `#000000` |
+| `product-cover-1` | `oklch(0.27 0 0)` | `oklch(0.27 0 0)` |
+| `product-cover-2` | `oklch(0.3 0.025 250)` | `oklch(0.3 0.025 250)` |
+| `product-cover-3` | `oklch(0.31 0.022 200)` | `oklch(0.31 0.022 200)` |
+| `product-cover-4` | `oklch(0.3 0.025 150)` | `oklch(0.3 0.025 150)` |
+| `product-cover-5` | `oklch(0.32 0.025 90)` | `oklch(0.32 0.025 90)` |
+| `product-cover-6` | `oklch(0.3 0.025 30)` | `oklch(0.3 0.025 30)` |
+| `product-cover-7` | `oklch(0.29 0.028 330)` | `oklch(0.29 0.028 330)` |
+| `product-cover-8` | `oklch(0.29 0.03 285)` | `oklch(0.29 0.03 285)` |
+| `product-cover-9` | `oklch(0.34 0.012 60)` | `oklch(0.34 0.012 60)` |
+| `product-cover-10` | `oklch(0.23 0.01 260)` | `oklch(0.23 0.01 260)` |
+| `product-cover-11` | `oklch(0.36 0 0)` | `oklch(0.36 0 0)` |
+| `product-art-line` | `oklch(1 0 0 / 0.78)` | `oklch(1 0 0 / 0.78)` |
+| `product-art-mark` | `oklch(1 0 0 / 0.92)` | `oklch(1 0 0 / 0.92)` |
+| `product-art-ink` | `oklch(0.985 0 0)` | `oklch(0.985 0 0)` |
+| `product-lane-1` | `oklch(0.763 0.135 237)` | `oklch(0.763 0.135 237)` |
+| `product-lane-2` | `oklch(0.827 0.18 131)` | `oklch(0.827 0.18 131)` |
+| `product-lane-3` | `oklch(0.712 0.198 293)` | `oklch(0.712 0.198 293)` |
+| `product-lane-4` | `oklch(0.748 0.189 354)` | `oklch(0.748 0.189 354)` |
+| `product-lane-5` | `oklch(0.82 0.153 70)` | `oklch(0.82 0.153 70)` |
+| `product-lane-6` | `oklch(0.777 0.108 182)` | `oklch(0.777 0.108 182)` |
+| `product-lane-7` | `oklch(0.777 0.171 48)` | `oklch(0.777 0.171 48)` |
+| `product-lane-8` | `oklch(0.87 0 0)` | `oklch(0.87 0 0)` |
+| `product-surface-float` | `oklch(0.205 0 0)` | `oklch(1 0 0)` |
+| `product-glass` | `oklch(0 0 0 / 0.78)` | `oklch(1 0 0 / 0.82)` |
+| `product-wave-rest` | `oklch(1 0 0 / 0.22)` | `oklch(0 0 0 / 0.18)` |
+| `product-wave-played` | `oklch(0.985 0 0)` | `oklch(0.205 0 0)` |
+| `product-art-ring` | `oklch(1 0 0 / 0.08)` | `oklch(1 0 0 / 0.08)` |
+| `product-accent-lime` | `oklch(0.827 0.18 131)` | `oklch(0.552 0.16 131)` |
+| `product-accent-sky` | `oklch(0.763 0.135 237)` | `oklch(0.502 0.12 237)` |
+| `product-accent-violet` | `oklch(0.712 0.198 293)` | `oklch(0.463 0.176 293)` |
+| `product-accent-pink` | `oklch(0.748 0.189 354)` | `oklch(0.491 0.168 354)` |
+| `product-accent-mono` | `oklch(0.985 0 0)` | `oklch(0.205 0 0)` |
+| `product-on-warning` | `oklch(0 0 0)` | `oklch(0 0 0)` |
+| `product-video-surface` | `oklch(0 0 0)` | `oklch(0 0 0)` |
+| `product-on-accent-lime` | `oklch(0 0 0)` | `oklch(0 0 0)` |
+| `product-on-accent-sky` | `oklch(0 0 0)` | `oklch(1 0 0)` |
+| `product-on-accent-violet` | `oklch(0 0 0)` | `oklch(1 0 0)` |
+| `product-on-accent-pink` | `oklch(0 0 0)` | `oklch(1 0 0)` |
+| `product-on-accent-mono` | `oklch(0 0 0)` | `oklch(1 0 0)` |
 
 ## Contrast
 
@@ -372,46 +382,46 @@ Measured on every build; the build fails below the minimum.
 
 | Theme | Pair | Ratio | Minimum |
 |---|---|---|---|
-| dark | `on-surface` on `background` | 16.17:1 | 4.5:1 |
-| dark | `on-surface` on `surface` | 15.1:1 | 4.5:1 |
-| dark | `on-surface` on `surface-2` | 16.65:1 | 4.5:1 |
-| dark | `on-surface-2` on `background` | 7.45:1 | 4.5:1 |
-| dark | `on-surface-2` on `surface` | 6.96:1 | 4.5:1 |
-| dark | `on-surface-2` on `surface-2` | 7.67:1 | 4.5:1 |
-| dark | `on-surface-3` on `background` | 4.87:1 | 4.5:1 |
-| dark | `on-surface-3` on `surface` | 4.55:1 | 4.5:1 |
-| dark | `on-surface-3` on `surface-2` | 5.02:1 | 4.5:1 |
-| dark | `on-primary` on `primary` | 6.87:1 | 4.5:1 |
-| dark | `on-inverse-surface` on `inverse-surface` | 16.17:1 | 4.5:1 |
-| dark | `on-error` on `error` | 7.57:1 | 4.5:1 |
-| dark | `error` on `background` | 7.68:1 | 4.5:1 |
-| dark | `success` on `background` | 11.16:1 | 4.5:1 |
-| dark | `warning` on `background` | 11.65:1 | 4.5:1 |
-| dark | `outline-strong` on `background` | 3.55:1 | 3:1 |
-| dark | `outline-strong` on `surface` | 3.31:1 | 3:1 |
-| dark | `outline-strong` on `surface-2` | 3.65:1 | 3:1 |
-| dark | `focus` on `background` | 6.87:1 | 3:1 |
-| dark | `primary` on `background` | 6.87:1 | 3:1 |
-| light | `on-surface` on `background` | 15.74:1 | 4.5:1 |
-| light | `on-surface` on `surface` | 17:1 | 4.5:1 |
-| light | `on-surface` on `surface-2` | 14.38:1 | 4.5:1 |
-| light | `on-surface-2` on `background` | 6.48:1 | 4.5:1 |
-| light | `on-surface-2` on `surface` | 7:1 | 4.5:1 |
-| light | `on-surface-2` on `surface-2` | 5.92:1 | 4.5:1 |
-| light | `on-surface-3` on `background` | 5.07:1 | 4.5:1 |
-| light | `on-surface-3` on `surface` | 5.48:1 | 4.5:1 |
-| light | `on-surface-3` on `surface-2` | 4.64:1 | 4.5:1 |
-| light | `on-primary` on `primary` | 5.29:1 | 4.5:1 |
-| light | `on-inverse-surface` on `inverse-surface` | 15.74:1 | 4.5:1 |
-| light | `on-error` on `error` | 5.41:1 | 4.5:1 |
-| light | `error` on `background` | 4.76:1 | 4.5:1 |
-| light | `success` on `background` | 5.23:1 | 4.5:1 |
-| light | `warning` on `background` | 5.24:1 | 4.5:1 |
-| light | `outline-strong` on `background` | 3.53:1 | 3:1 |
-| light | `outline-strong` on `surface` | 3.82:1 | 3:1 |
-| light | `outline-strong` on `surface-2` | 3.23:1 | 3:1 |
-| light | `focus` on `background` | 4.65:1 | 3:1 |
-| light | `primary` on `background` | 4.65:1 | 3:1 |
+| dark | `on-surface` on `background` | 20.11:1 | 4.5:1 |
+| dark | `on-surface` on `surface` | 17.16:1 | 4.5:1 |
+| dark | `on-surface` on `surface-2` | 20.11:1 | 4.5:1 |
+| dark | `on-surface-2` on `background` | 14.17:1 | 4.5:1 |
+| dark | `on-surface-2` on `surface` | 12.09:1 | 4.5:1 |
+| dark | `on-surface-2` on `surface-2` | 14.17:1 | 4.5:1 |
+| dark | `on-surface-3` on `background` | 8.1:1 | 4.5:1 |
+| dark | `on-surface-3` on `surface` | 6.91:1 | 4.5:1 |
+| dark | `on-surface-3` on `surface-2` | 8.1:1 | 4.5:1 |
+| dark | `on-primary` on `primary` | 12.91:1 | 4.5:1 |
+| dark | `on-inverse-surface` on `inverse-surface` | 20.11:1 | 4.5:1 |
+| dark | `on-error` on `error` | 7.76:1 | 4.5:1 |
+| dark | `error` on `background` | 7.76:1 | 4.5:1 |
+| dark | `success` on `background` | 11.61:1 | 4.5:1 |
+| dark | `warning` on `background` | 11.59:1 | 4.5:1 |
+| dark | `outline-strong` on `background` | 3.98:1 | 3:1 |
+| dark | `outline-strong` on `surface` | 3.39:1 | 3:1 |
+| dark | `outline-strong` on `surface-2` | 3.98:1 | 3:1 |
+| dark | `focus` on `background` | 12.91:1 | 3:1 |
+| dark | `primary` on `background` | 12.91:1 | 3:1 |
+| light | `on-surface` on `background` | 17.16:1 | 4.5:1 |
+| light | `on-surface` on `surface` | 17.91:1 | 4.5:1 |
+| light | `on-surface` on `surface-2` | 16.28:1 | 4.5:1 |
+| light | `on-surface-2` on `background` | 7.44:1 | 4.5:1 |
+| light | `on-surface-2` on `surface` | 7.77:1 | 4.5:1 |
+| light | `on-surface-2` on `surface-2` | 7.06:1 | 4.5:1 |
+| light | `on-surface-3` on `background` | 5.06:1 | 4.5:1 |
+| light | `on-surface-3` on `surface` | 5.28:1 | 4.5:1 |
+| light | `on-surface-3` on `surface-2` | 4.8:1 | 4.5:1 |
+| light | `on-primary` on `primary` | 4.6:1 | 4.5:1 |
+| light | `on-inverse-surface` on `inverse-surface` | 17.16:1 | 4.5:1 |
+| light | `on-error` on `error` | 7.17:1 | 4.5:1 |
+| light | `error` on `background` | 6.87:1 | 4.5:1 |
+| light | `success` on `background` | 4.83:1 | 4.5:1 |
+| light | `warning` on `background` | 6.86:1 | 4.5:1 |
+| light | `outline-strong` on `background` | 5.06:1 | 3:1 |
+| light | `outline-strong` on `surface` | 5.28:1 | 3:1 |
+| light | `outline-strong` on `surface-2` | 4.8:1 | 3:1 |
+| light | `focus` on `background` | 4.37:1 | 3:1 |
+| light | `primary` on `background` | 4.37:1 | 3:1 |
 
 ## Neue 2.0.0
 

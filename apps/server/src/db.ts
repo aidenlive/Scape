@@ -138,6 +138,10 @@ const MIGRATIONS: string[] = [
   CREATE INDEX notifications_user ON notifications(user_id, created_at);
   CREATE INDEX notifications_dedupe ON notifications(user_id, dedupe, created_at);
   `,
+  /* 2 — embedded cover art found in uploaded audio */ `
+  ALTER TABLE blobs ADD COLUMN artwork_blob_id TEXT;
+  ALTER TABLE blobs ADD COLUMN art_checked INTEGER NOT NULL DEFAULT 0;
+  `
 ];
 
 export class DB {

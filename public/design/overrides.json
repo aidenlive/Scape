@@ -1,160 +1,308 @@
 {
-  "$comment": "Scape's brand over Neue 2.0.0. Every product colour role lives here, never as a raw value in code. Values are Neue roles unless under `product`.",
+  "$comment": "Scape's brand over Neue 2.0.0, following the 52 colour standard: OKLCH only, a neutral foundation, one brand family (lime), semantic roles that point at palette shades. `{palette.x}` is a shade; `{palette.x}/a` is that shade at alpha a. Components use semantic tokens only.",
   "fonts": {
-    "ui": "'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-    "display": "'Instrument Serif', 'Iowan Old Style', 'Palatino', Georgia, serif",
-    "mono": "'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace"
+    "ui": "'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+    "display": "'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+    "mono": "'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace"
   },
   "typography": {
     "headline-display": {
       "fontFamily": "display",
-      "fontWeight": 400,
-      "letterSpacing": "-0.02em"
+      "fontWeight": 600,
+      "letterSpacing": "-0.035em"
     },
     "headline-lg": {
       "fontFamily": "display",
-      "fontWeight": 400,
-      "letterSpacing": "-0.02em"
+      "fontWeight": 600,
+      "letterSpacing": "-0.03em"
     },
     "headline-md": {
       "fontFamily": "display",
-      "fontWeight": 400,
-      "letterSpacing": "-0.01em"
+      "fontWeight": 600,
+      "letterSpacing": "-0.022em"
+    },
+    "headline-sm": {
+      "fontWeight": 600,
+      "letterSpacing": "-0.015em"
     }
+  },
+  "palette": {
+    "$comment": "Neutral is explicit. Every other family is generated from its 500 (l, c, h) on one 11-step scale: `lightness` is how far each step moves from 500 towards 0.975 (lighter) or 0.275 (darker); `chroma` scales the 500's chroma.",
+    "neutral": {
+      "0": "oklch(1 0 0)",
+      "50": "oklch(0.985 0 0)",
+      "100": "oklch(0.967 0 0)",
+      "200": "oklch(0.922 0 0)",
+      "300": "oklch(0.87 0 0)",
+      "400": "oklch(0.708 0 0)",
+      "500": "oklch(0.53 0 0)",
+      "600": "oklch(0.44 0 0)",
+      "700": "oklch(0.371 0 0)",
+      "800": "oklch(0.269 0 0)",
+      "900": "oklch(0.205 0 0)",
+      "950": "oklch(0 0 0)"
+    },
+    "lightness": {
+      "50": 1,
+      "100": 0.91,
+      "200": 0.78,
+      "300": 0.57,
+      "400": 0.28,
+      "600": 0.24,
+      "700": 0.44,
+      "800": 0.61,
+      "900": 0.73,
+      "950": 1
+    },
+    "chroma": {
+      "50": 0.12,
+      "100": 0.25,
+      "200": 0.45,
+      "300": 0.7,
+      "400": 0.9,
+      "500": 1,
+      "600": 0.92,
+      "700": 0.8,
+      "800": 0.66,
+      "900": 0.54,
+      "950": 0.42
+    },
+    "families": {
+      "blue": {
+        "l": 0.62,
+        "c": 0.19,
+        "h": 259
+      },
+      "sky": {
+        "l": 0.68,
+        "c": 0.15,
+        "h": 237
+      },
+      "cyan": {
+        "l": 0.72,
+        "c": 0.13,
+        "h": 215
+      },
+      "teal": {
+        "l": 0.7,
+        "c": 0.12,
+        "h": 182
+      },
+      "emerald": {
+        "l": 0.7,
+        "c": 0.15,
+        "h": 163
+      },
+      "green": {
+        "l": 0.72,
+        "c": 0.19,
+        "h": 149
+      },
+      "lime": {
+        "l": 0.77,
+        "c": 0.2,
+        "h": 131
+      },
+      "yellow": {
+        "l": 0.8,
+        "c": 0.16,
+        "h": 92
+      },
+      "amber": {
+        "l": 0.76,
+        "c": 0.17,
+        "h": 70
+      },
+      "orange": {
+        "l": 0.7,
+        "c": 0.19,
+        "h": 48
+      },
+      "red": {
+        "l": 0.64,
+        "c": 0.21,
+        "h": 25
+      },
+      "pink": {
+        "l": 0.66,
+        "c": 0.21,
+        "h": 354
+      },
+      "purple": {
+        "l": 0.63,
+        "c": 0.23,
+        "h": 304
+      },
+      "violet": {
+        "l": 0.61,
+        "c": 0.22,
+        "h": 293
+      },
+      "indigo": {
+        "l": 0.59,
+        "c": 0.2,
+        "h": 277
+      }
+    },
+    "brand": "lime"
   },
   "colors": {
     "light": {
-      "primary": "#C23D15",
-      "primary-hover": "#AD3511",
-      "primary-active": "#982E0E",
-      "on-primary": "#FFFFFF",
-      "background": "#F4F0E8",
-      "surface": "#FBF9F4",
-      "surface-2": "#EBE6DC",
-      "surface-3": "rgba(25, 23, 20, 0.085)",
-      "inverse-surface": "#191714",
-      "on-inverse-surface": "#F4F0E8",
-      "on-surface": "#191714",
-      "on-surface-2": "#5B554D",
-      "on-surface-3": "#6B655C",
-      "outline": "rgba(25, 23, 20, 0.1)",
-      "outline-soft": "rgba(25, 23, 20, 0.06)",
-      "outline-strong": "#857E73",
-      "focus": "#C23D15",
-      "scrim": "rgba(25, 23, 20, 0.05)",
-      "scrim-strong": "rgba(25, 23, 20, 0.085)",
-      "overlay": "rgba(25, 23, 20, 0.35)",
-      "error": "#C2381F",
-      "on-error": "#FFFFFF",
-      "success": "#2A713F",
-      "warning": "#855C00"
+      "primary": "{palette.lime-700}",
+      "primary-hover": "{palette.lime-800}",
+      "primary-active": "{palette.lime-900}",
+      "on-primary": "{palette.neutral-950}",
+      "background": "{palette.neutral-50}",
+      "surface": "{palette.neutral-0}",
+      "surface-2": "{palette.neutral-100}",
+      "surface-3": "{palette.neutral-200}",
+      "inverse-surface": "{palette.neutral-900}",
+      "on-inverse-surface": "{palette.neutral-50}",
+      "on-surface": "{palette.neutral-900}",
+      "on-surface-2": "{palette.neutral-600}",
+      "on-surface-3": "{palette.neutral-500}",
+      "outline": "{palette.neutral-200}",
+      "outline-soft": "{palette.neutral-100}",
+      "outline-strong": "{palette.neutral-500}",
+      "focus": "{palette.lime-700}",
+      "scrim": "{palette.neutral-950}/0.04",
+      "scrim-strong": "{palette.neutral-950}/0.07",
+      "overlay": "{palette.neutral-950}/0.4",
+      "error": "{palette.red-700}",
+      "on-error": "{palette.neutral-0}",
+      "success": "{palette.green-700}",
+      "warning": "{palette.amber-800}",
+      "info": "{palette.blue-700}",
+      "chart-grid": "{palette.neutral-200}",
+      "chart-axis": "{palette.neutral-500}",
+      "chart-label": "{palette.neutral-500}",
+      "chart-track": "{palette.neutral-100}"
     },
     "dark": {
-      "primary": "#FF6A3D",
-      "primary-hover": "#FF7F57",
-      "primary-active": "#E85A2F",
-      "on-primary": "#0D0C0A",
-      "background": "#0D0C0A",
-      "surface": "#161512",
-      "surface-2": "#080706",
-      "surface-3": "rgba(239, 233, 221, 0.09)",
-      "inverse-surface": "#EFE9DD",
-      "on-inverse-surface": "#0D0C0A",
-      "on-surface": "#EFE9DD",
-      "on-surface-2": "#A69F93",
-      "on-surface-3": "#857E74",
-      "outline": "rgba(239, 233, 221, 0.085)",
-      "outline-soft": "rgba(239, 233, 221, 0.05)",
-      "outline-strong": "#6E685F",
-      "focus": "#FF6A3D",
-      "scrim": "rgba(239, 233, 221, 0.055)",
-      "scrim-strong": "rgba(239, 233, 221, 0.09)",
-      "overlay": "rgba(5, 4, 3, 0.6)",
-      "error": "#FF7A6B",
-      "on-error": "#1A0A06",
-      "success": "#8BD49A",
-      "warning": "#F2C14E"
+      "primary": "{palette.lime-400}",
+      "primary-hover": "{palette.lime-300}",
+      "primary-active": "{palette.lime-500}",
+      "on-primary": "{palette.neutral-950}",
+      "background": "{palette.neutral-950}",
+      "surface": "{palette.neutral-900}",
+      "surface-2": "{palette.neutral-950}",
+      "surface-3": "{palette.neutral-800}",
+      "inverse-surface": "{palette.neutral-50}",
+      "on-inverse-surface": "{palette.neutral-950}",
+      "on-surface": "{palette.neutral-50}",
+      "on-surface-2": "{palette.neutral-300}",
+      "on-surface-3": "{palette.neutral-400}",
+      "outline": "{palette.neutral-800}",
+      "outline-soft": "{palette.neutral-900}",
+      "outline-strong": "{palette.neutral-500}",
+      "focus": "{palette.lime-400}",
+      "scrim": "{palette.neutral-0}/0.06",
+      "scrim-strong": "{palette.neutral-0}/0.1",
+      "overlay": "{palette.neutral-950}/0.7",
+      "error": "{palette.red-400}",
+      "on-error": "{palette.neutral-950}",
+      "success": "{palette.green-400}",
+      "warning": "{palette.amber-400}",
+      "info": "{palette.blue-400}",
+      "chart-grid": "{palette.neutral-800}",
+      "chart-axis": "{palette.neutral-500}",
+      "chart-label": "{palette.neutral-400}",
+      "chart-track": "{palette.neutral-800}"
     }
   },
   "contrast": {
     "light": {
-      "on-surface-2": "#36322C",
-      "on-surface-3": "#47423B",
-      "outline": "rgba(25, 23, 20, 0.25)",
-      "outline-strong": "#5E584F",
-      "product-wave-rest": "rgba(25, 23, 20, 0.4)"
+      "on-surface-2": "{palette.neutral-800}",
+      "on-surface-3": "{palette.neutral-700}",
+      "outline": "{palette.neutral-400}",
+      "outline-strong": "{palette.neutral-700}",
+      "product-wave-rest": "{palette.neutral-950}/0.4"
     },
     "dark": {
-      "on-surface-2": "#CFC8BB",
-      "on-surface-3": "#B3AC9F",
-      "outline": "rgba(239, 233, 221, 0.2)",
-      "outline-strong": "#9C958A",
-      "product-wave-rest": "rgba(239, 233, 221, 0.45)"
+      "on-surface-2": "{palette.neutral-100}",
+      "on-surface-3": "{palette.neutral-200}",
+      "outline": "{palette.neutral-600}",
+      "outline-strong": "{palette.neutral-300}",
+      "product-wave-rest": "{palette.neutral-0}/0.45"
     }
   },
   "elevation": {
     "light": {
-      "float": "0 1px 0 rgba(25, 23, 20, 0.05), 0 8px 24px rgba(25, 23, 20, 0.08)",
-      "modal": "0 24px 64px rgba(25, 23, 20, 0.18)"
+      "raised": "0 1px 2px oklch(0 0 0 / 0.06)",
+      "float": "0 1px 2px oklch(0 0 0 / 0.04), 0 8px 24px oklch(0 0 0 / 0.07)",
+      "popover": "0 8px 28px oklch(0 0 0 / 0.12)",
+      "modal": "0 24px 64px oklch(0 0 0 / 0.16)"
     },
     "dark": {
-      "float": "0 1px 0 rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35)",
-      "modal": "0 24px 64px rgba(0, 0, 0, 0.55)"
+      "raised": "0 1px 2px oklch(0 0 0 / 0.5)",
+      "float": "0 0 0 1px oklch(1 0 0 / 0.04), 0 8px 24px oklch(0 0 0 / 0.5)",
+      "popover": "0 0 0 1px oklch(1 0 0 / 0.06), 0 12px 32px oklch(0 0 0 / 0.6)",
+      "modal": "0 0 0 1px oklch(1 0 0 / 0.06), 0 24px 64px oklch(0 0 0 / 0.7)"
     }
   },
   "product": {
-    "$comment": "Roles Neue has no name for: the waveform, glass chrome, the user-selectable accents, cover colours, the generated-cover artwork and Studio lane colours.",
+    "$comment": "Roles Neue has no name for: waveform, glass chrome, the selectable accents (one family each), cover tones and generated-cover artwork (illustration, low chroma), and Studio lanes (identity, like data series).",
     "light": {
-      "surface-float": "#FFFFFF",
-      "glass": "rgba(251, 249, 244, 0.82)",
-      "wave-rest": "rgba(25, 23, 20, 0.22)",
-      "wave-played": "#191714",
-      "art-ring": "rgba(255, 255, 255, 0.06)",
-      "accent-ember": "#C23D15",
-      "accent-signal": "#5E7A00",
-      "accent-tide": "#1F62B8",
-      "accent-bloom": "#B23A7A",
-      "accent-bone": "#1A1814",
-      "on-warning": "#1A1406",
-      "video-surface": "#000000"
+      "surface-float": "{palette.neutral-0}",
+      "glass": "{palette.neutral-0}/0.82",
+      "wave-rest": "{palette.neutral-950}/0.18",
+      "wave-played": "{palette.neutral-900}",
+      "art-ring": "{palette.neutral-0}/0.08",
+      "accent-lime": "{palette.lime-700}",
+      "accent-sky": "{palette.sky-700}",
+      "accent-violet": "{palette.violet-700}",
+      "accent-pink": "{palette.pink-700}",
+      "accent-mono": "{palette.neutral-900}",
+      "on-warning": "{palette.neutral-950}",
+      "video-surface": "{palette.neutral-950}",
+      "on-accent-lime": "{palette.neutral-950}",
+      "on-accent-sky": "{palette.neutral-0}",
+      "on-accent-violet": "{palette.neutral-0}",
+      "on-accent-pink": "{palette.neutral-0}",
+      "on-accent-mono": "{palette.neutral-0}"
     },
     "dark": {
-      "surface-float": "#1C1B17",
-      "glass": "rgba(22, 21, 18, 0.78)",
-      "wave-rest": "rgba(239, 233, 221, 0.26)",
-      "wave-played": "#EFE9DD",
-      "art-ring": "rgba(255, 255, 255, 0.06)",
-      "accent-ember": "#FF6A3D",
-      "accent-signal": "#D7F25C",
-      "accent-tide": "#6FB8FF",
-      "accent-bloom": "#F28DC0",
-      "accent-bone": "#EFE9DD",
-      "on-warning": "#1A1406",
-      "video-surface": "#000000"
+      "surface-float": "{palette.neutral-900}",
+      "glass": "{palette.neutral-950}/0.78",
+      "wave-rest": "{palette.neutral-0}/0.22",
+      "wave-played": "{palette.neutral-50}",
+      "art-ring": "{palette.neutral-0}/0.08",
+      "accent-lime": "{palette.lime-400}",
+      "accent-sky": "{palette.sky-400}",
+      "accent-violet": "{palette.violet-400}",
+      "accent-pink": "{palette.pink-400}",
+      "accent-mono": "{palette.neutral-50}",
+      "on-warning": "{palette.neutral-950}",
+      "video-surface": "{palette.neutral-950}",
+      "on-accent-lime": "{palette.neutral-950}",
+      "on-accent-sky": "{palette.neutral-950}",
+      "on-accent-violet": "{palette.neutral-950}",
+      "on-accent-pink": "{palette.neutral-950}",
+      "on-accent-mono": "{palette.neutral-950}"
     },
     "both": {
-      "cover-1": "#2A2824",
-      "cover-2": "#3B2F2A",
-      "cover-3": "#24323A",
-      "cover-4": "#2E3A2A",
-      "cover-5": "#3A2A36",
-      "cover-6": "#38331F",
-      "cover-7": "#1F2C36",
-      "cover-8": "#40302A",
-      "cover-9": "#2A2A3A",
-      "cover-10": "#5A2E22",
-      "cover-11": "#22423F",
-      "art-line": "rgba(239, 233, 221, 0.85)",
-      "art-sun": "#FF6A3D",
-      "art-ink": "#EFE9DD",
-      "lane-1": "#FF8A65",
-      "lane-2": "#6FB8FF",
-      "lane-3": "#D7F25C",
-      "lane-4": "#F28DC0",
-      "lane-5": "#B9A3FF",
-      "lane-6": "#7FD6B4",
-      "lane-7": "#F2C14E",
-      "lane-8": "#EFE9DD"
+      "cover-1": "oklch(0.27 0 0)",
+      "cover-2": "oklch(0.3 0.025 250)",
+      "cover-3": "oklch(0.31 0.022 200)",
+      "cover-4": "oklch(0.3 0.025 150)",
+      "cover-5": "oklch(0.32 0.025 90)",
+      "cover-6": "oklch(0.3 0.025 30)",
+      "cover-7": "oklch(0.29 0.028 330)",
+      "cover-8": "oklch(0.29 0.03 285)",
+      "cover-9": "oklch(0.34 0.012 60)",
+      "cover-10": "oklch(0.23 0.01 260)",
+      "cover-11": "oklch(0.36 0 0)",
+      "art-line": "{palette.neutral-0}/0.78",
+      "art-mark": "{palette.neutral-0}/0.92",
+      "art-ink": "{palette.neutral-50}",
+      "lane-1": "{palette.sky-400}",
+      "lane-2": "{palette.lime-400}",
+      "lane-3": "{palette.violet-400}",
+      "lane-4": "{palette.pink-400}",
+      "lane-5": "{palette.amber-400}",
+      "lane-6": "{palette.teal-400}",
+      "lane-7": "{palette.orange-400}",
+      "lane-8": "{palette.neutral-300}"
     }
   },
   "sizes": {
@@ -162,12 +310,12 @@
     "fs-0": "11px",
     "fs-1": "12.5px",
     "fs-2": "14px",
-    "fs-3": "15.5px",
+    "fs-3": "15px",
     "fs-4": "18px",
     "fs-5": "24px",
-    "fs-display-s": "32px",
-    "fs-display-m": "clamp(36px, 5vw, 52px)",
-    "fs-display-l": "clamp(44px, 7vw, 84px)",
+    "fs-display-s": "28px",
+    "fs-display-m": "clamp(30px, 4vw, 44px)",
+    "fs-display-l": "clamp(36px, 5.5vw, 64px)",
     "sidebar-w": "248px",
     "player-h": "76px",
     "dock-h": "64px",
@@ -217,6 +365,10 @@
     "ease-in-out": "motion-ease-in-out",
     "t-fast": "motion-duration-fast",
     "t-med": "motion-duration-normal",
-    "t-slow": "motion-duration-slow"
+    "t-slow": "motion-duration-slow",
+    "color-border": "color-outline",
+    "color-text": "color-on-surface",
+    "color-text-secondary": "color-on-surface-2",
+    "color-text-muted": "color-on-surface-3"
   }
 }

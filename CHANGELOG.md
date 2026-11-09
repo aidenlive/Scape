@@ -8,6 +8,7 @@ First release.
 
 ### Library and listening
 - Projects, nested folders, collections and playlists, with manual order, sorting, pinning, trash with restore and a ⌘K search that works offline.
+- Cover art embedded in MP3, FLAC, M4A/ALAC, AIFF and WAV files becomes the track's artwork when it has none, including for files uploaded before this was added.
 - Upload files or whole folders; filenames that match an existing track become new versions. Uploads are resumable and play from the device before they finish.
 - Lossless storage of WAV, AIFF, FLAC, ALAC, WavPack and APE as well as lossy formats; a FLAC playback copy for formats a device can't decode and an optional 256 kbps Opus stream.
 - Player with independent pitch, tempo and varispeed, A–B loops, gapless queueing, resume position, Media Session controls and stem mixing.
@@ -30,6 +31,10 @@ First release.
 ### Security and data
 - Per-file AES-256-GCM encryption at rest in seekable chunks; offline audio encrypted on the device with a non-extractable key.
 - ZIP export of a project or the whole library with originals, notes and a `scape.json` manifest.
+
+### Design
+- Neutral OKLCH palette on the 52 colour standard, lime as the one brand family, Geist and Geist Mono type, a monochrome mark and app icons, and low-chroma generated covers (ADR 0012).
+- Project and collection actions stay on one row on phones.
 
 ### Station 1.2.1
 - Manifest, project folder, decisions, guides, generated OpenAPI contract, Neue 2.0.0 design tokens with contrast checks, static public surface with `llm.txt`, and `make validate`.
