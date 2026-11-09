@@ -1,0 +1,11 @@
+**/node_modules
+**/dist
+**/.DS_Store
+**/*.log
+.git
+.github
+data
+apps/server/data
+apps/native
+docs
+coverage

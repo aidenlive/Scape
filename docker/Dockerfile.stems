@@ -1,0 +1,22 @@
+# syntax=docker/dockerfile:1.7
+# Scape with on-device AI stem separation (Demucs, CPU).
+#   docker build -f docker/Dockerfile -t scape .
+#   docker build -f docker/Dockerfile.stems -t scape:stems .
+# Model weights (~80–300 MB per model) download on first use into /data/.cache.
+ARG BASE=scape:latest
+FROM ${BASE}
+USER root
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends python3 python3-pip python3-venv \
+ && rm -rf /var/lib/apt/lists/* \
+ && python3 -m venv /opt/demucs \
+ && /opt/demucs/bin/pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch torchaudio \
+ && /opt/demucs/bin/pip install --no-cache-dir demucs soundfile \
+ && /opt/demucs/bin/python -c "import demucs, torch; print('demucs', demucs.__version__, 'torch', torch.__version__)"
+ENV SCAPE_STEMS=auto \
+    SCAPE_STEMS_PYTHON=/opt/demucs/bin/python \
+    SCAPE_STEMS_DEVICE=cpu \
+    SCAPE_STEMS_CONCURRENCY=1 \
+    TORCH_HOME=/data/.cache/torch \
+    XDG_CACHE_HOME=/data/.cache
+USER scape

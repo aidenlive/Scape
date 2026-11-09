@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+/data/
+apps/server/data/
+apps/native/ios/App/App/public/
+apps/native/android/app/src/main/assets/public/
+apps/native/src-tauri/target/
+.env
+coverage/

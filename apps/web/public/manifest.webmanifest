@@ -1,0 +1,48 @@
+{
+  "id": "/",
+  "name": "Scape",
+  "short_name": "Scape",
+  "description": "The home for music in progress.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#0D0C0A",
+  "theme_color": "#0D0C0A",
+  "categories": ["music", "productivity"],
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "share_target": {
+    "action": "/share-target",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "files": [
+        {
+          "name": "audio",
+          "accept": ["audio/*", ".wav", ".aif", ".aiff", ".flac", ".mp3", ".m4a", ".ogg", ".opus"]
+        }
+      ]
+    }
+  },
+  "file_handlers": [
+    {
+      "action": "/import",
+      "accept": {
+        "audio/wav": [".wav", ".wave"],
+        "audio/aiff": [".aif", ".aiff", ".aifc"],
+        "audio/flac": [".flac"],
+        "audio/mpeg": [".mp3"],
+        "audio/mp4": [".m4a", ".alac"],
+        "audio/ogg": [".ogg", ".oga", ".opus"]
+      }
+    }
+  ]
+}

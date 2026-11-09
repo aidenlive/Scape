@@ -1,0 +1,41 @@
+# Scape — docker compose up -d   (from the repository root: docker compose -f docker/docker-compose.yml up -d)
+# With stem separation:          docker compose -f docker/docker-compose.yml --profile stems up -d scape-stems
+services:
+  scape:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: scape:latest
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - scape-data:/data
+    environment:
+      # open | invite | closed — the first account is always allowed and becomes admin.
+      SCAPE_REGISTRATION: open
+      SCAPE_MAX_UPLOAD_MB: "4096"
+      # Set when running behind Caddy/nginx/Traefik so client IPs are correct.
+      SCAPE_TRUST_PROXY: "false"
+      # 64 hex chars. If unset, a key is generated into /data/secret.key — back it up!
+      # SCAPE_SECRET: ""
+
+  scape-stems:
+    profiles: ["stems"]
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.stems
+      args:
+        BASE: scape:latest
+    image: scape:stems
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - scape-data:/data
+    environment:
+      SCAPE_REGISTRATION: open
+      SCAPE_STEMS: auto
+
+volumes:
+  scape-data:
