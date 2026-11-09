@@ -164,7 +164,9 @@ export function applyAppearance(s: Settings) {
   root.dataset.contrast = a.contrast;
   root.dataset.density = a.density;
   root.dataset.motion = a.reduceMotion === 'system' ? (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduce' : 'full') : a.reduceMotion === 'on' ? 'reduce' : 'full';
-  root.style.setProperty('--accent', `var(--color-product-accent-${a.accent in ACCENTS ? a.accent : 'ember'})`);
+  const accent = a.accent in ACCENTS ? a.accent : 'lime';
+  root.style.setProperty('--accent', `var(--color-product-accent-${accent})`);
+  root.style.setProperty('--text-inverse', `var(--color-product-on-accent-${accent})`);
   root.style.setProperty('--text-scale', String(Math.max(0.875, Math.min(1.5, a.textScale))));
   const meta = document.querySelector('meta[name="theme-color"]:not([media])') ?? (() => { const m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); return m; })();
   meta.setAttribute('content', getComputedStyle(root).getPropertyValue('--color-background').trim());

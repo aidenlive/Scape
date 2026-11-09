@@ -2,7 +2,7 @@
 export interface Settings {
   appearance: {
     theme: 'system' | 'dark' | 'light';
-    accent: 'ember' | 'signal' | 'tide' | 'bloom' | 'bone';
+    accent: 'lime' | 'sky' | 'violet' | 'pink' | 'mono';
     contrast: 'standard' | 'high';
     reduceMotion: 'system' | 'on' | 'off';
     textScale: number; // 0.875 .. 1.5
@@ -93,7 +93,7 @@ export const DEFAULT_SHORTCUTS: Record<string, string> = {
 export const DEFAULT_SETTINGS: Settings = {
   appearance: {
     theme: 'system',
-    accent: 'ember',
+    accent: 'lime',
     contrast: 'standard',
     reduceMotion: 'system',
     textScale: 1,
@@ -166,14 +166,17 @@ export function mergeSettings(stored: DeepPartial<Settings> | null | undefined):
       }
     }
   }
+  // Accents retired in 1.0's neutral redesign fall back to the default.
+  const ap = out.appearance as { accent: string };
+  if (!(ap.accent in ACCENTS)) ap.accent = DEFAULT_SETTINGS.appearance.accent;
   return out as unknown as Settings;
 }
 
 /** Selectable accents. Values are design tokens: `--color-product-accent-<key>`. */
 export const ACCENTS: Record<Settings['appearance']['accent'], { name: string }> = {
-  ember: { name: 'Ember' },
-  signal: { name: 'Signal' },
-  tide: { name: 'Tide' },
-  bloom: { name: 'Bloom' },
-  bone: { name: 'Bone' },
+  lime: { name: 'Lime' },
+  sky: { name: 'Sky' },
+  violet: { name: 'Violet' },
+  pink: { name: 'Pink' },
+  mono: { name: 'Mono' },
 };

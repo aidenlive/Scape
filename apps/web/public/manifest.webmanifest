@@ -8,8 +8,8 @@
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone"],
   "orientation": "any",
-  "background_color": "#0D0C0A",
-  "theme_color": "#0D0C0A",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "categories": ["music", "productivity"],
   "icons": [
     { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },

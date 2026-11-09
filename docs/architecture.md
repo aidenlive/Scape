@@ -128,7 +128,7 @@ Email + password (scrypt, N=2¹⁵) issuing random bearer tokens stored hashed i
 
 ## Design tokens
 
-The interface follows **Neue 2.0.0**, pinned as a kept copy in `design/systems/neue/2.0.0/` with a `SHA256SUMS`. Scape's brand (fonts, the ember primary, warm surfaces, product roles such as the waveform and cover colours) is recorded in `public/design/overrides.json`. `tools/design/build.mjs` resolves the two into `public/design/tokens.{json,css}`, `public/design/DESIGN.md` and the app's `apps/web/src/styles/tokens.css`, and fails when a text pair drops below 4.5:1 or a control boundary below 3:1 in either theme. Code never holds a raw colour: cover, lane and accent colours are stored by token name and resolved with `apps/web/src/lib/tokens.ts`; the lint step enforces it.
+The interface follows **Neue 2.0.0**, pinned as a kept copy in `design/systems/neue/2.0.0/` with a `SHA256SUMS`. Scape's brand is recorded in `public/design/overrides.json`: an OKLCH palette on the 52 colour standard (neutral foundation, lime as the one brand family), Geist type, and product roles such as the waveform and cover colours. Every colour token must be OKLCH ([0012](decisions/0012-neutral-oklch-palette.md)). `tools/design/build.mjs` resolves the two into `public/design/tokens.{json,css}`, `public/design/DESIGN.md` and the app's `apps/web/src/styles/tokens.css`, and fails when a text pair drops below 4.5:1 or a control boundary below 3:1 in either theme. Code never holds a raw colour: cover, lane and accent colours are stored by token name and resolved with `apps/web/src/lib/tokens.ts`; the lint step enforces it.
 
 ## Public surface
 

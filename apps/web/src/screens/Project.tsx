@@ -85,13 +85,13 @@ export function ProjectScreen() {
             {totalDuration > 0 && <span>{formatDuration(totalDuration)}</span>}
             {project.releaseDate && <span><Icon name="flag" size={13} style={{ display: 'inline', verticalAlign: -2 }} /> {formatDate(project.releaseDate)}</span>}
           </div>
-          <div className="hero-actions">
+          <div className="hero-actions collapse">
             <button className="play-btn accent xl" disabled={!tracks.length} aria-label={playing ? 'Pause' : `Play ${project.title}`} onClick={() => (playing ? engine.pause() : tracks.length && void playTracks(tracks.map((t) => t.id), tracks[0].id, ctx))}>
               <Icon name={playing ? 'pause' : 'play'} size={28} />
             </button>
             <button className="icon-btn lg" aria-label="Shuffle" disabled={!tracks.length} onClick={() => { engine.setShuffle(true); void playTracks(tracks.map((t) => t.id), tracks[Math.floor(Math.random() * tracks.length)].id, ctx); }}><Icon name="shuffle" /></button>
-            {can(role, 'upload') && <button className="btn" onClick={() => document.getElementById('global-upload')?.click()}><Icon name="upload" size={18} />Add audio</button>}
-            {can(role, 'share') && <button className="btn" onClick={() => window.dispatchEvent(new CustomEvent('scape:share', { detail: { targetType: 'project', targetId: project.id } }))}><Icon name="share" size={18} />Share</button>}
+            {can(role, 'upload') && <button className="btn" onClick={() => document.getElementById('global-upload')?.click()}><Icon name="plus" size={18} /><span className="btn-label">Add audio</span></button>}
+            {can(role, 'share') && <button className="btn" onClick={() => window.dispatchEvent(new CustomEvent('scape:share', { detail: { targetType: 'project', targetId: project.id } }))}><Icon name="share" size={18} /><span className="btn-label">Share</span></button>}
             <MembersStack projectId={project.id} onClick={() => setMembersOpen(true)} />
             <MenuButton label="More project actions" className="icon-btn lg" items={[
               { label: 'New empty track', icon: 'plus', disabled: !can(role, 'upload'), onSelect: async () => { const t = await createTrack(project.id, 'Untitled'); navigate(`/track/${t.id}?rename=1`); } },

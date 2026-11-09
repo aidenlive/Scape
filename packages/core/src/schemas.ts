@@ -69,7 +69,7 @@ export const SCHEMAS: Record<string, S> = {
   UploadSession: obj({ uploadId: str, blobId: str, chunkSize: int, received: int }, ['uploadId', 'blobId', 'received']),
   UploadProgress: obj({ received: int }),
   CompleteUploadRequest: obj({ audio: ref('AudioInfo'), peaks: arr(num) }, []),
-  UploadResponse: obj({ blobId: str, size: int, sha256: str, mime: str, audio: { oneOf: [ref('AudioInfo'), { type: 'null' }] }, peaks: { type: ['array', 'null'], items: num } }),
+  UploadResponse: obj({ blobId: str, size: int, sha256: str, mime: str, audio: { oneOf: [ref('AudioInfo'), { type: 'null' }] }, peaks: { type: ['array', 'null'], items: num }, artworkBlobId: { type: ['string', 'null'] } }),
   StreamUrlRequest: obj({ blobId: str, versionId: str, quality: { enum: ['lossless', 'high', 'original'] } }, []),
   StreamUrlResponse: obj({ url: str, expiresAt: int, rendition: { enum: ['original', 'playback', 'high'] } }),
   DownloadUrlRequest: obj({ versionId: str, stemId: str, listenerKey: str }, []),

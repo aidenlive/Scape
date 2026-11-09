@@ -9,19 +9,19 @@ const config: CapacitorConfig = {
   appId: 'stream.scape.app',
   appName: 'Scape',
   webDir: process.env.SCAPE_CAP_WEB_DIR ?? '../web/dist',
-  backgroundColor: '#0D0C0A',
+  backgroundColor: '#000000',
   loggingBehavior: 'debug',
   server: {
     androidScheme: 'https',
   },
   ios: {
     contentInset: 'never',
-    backgroundColor: '#0D0C0A',
+    backgroundColor: '#000000',
     allowsLinkPreview: false,
     limitsNavigationsToAppBoundDomains: false,
   },
   android: {
-    backgroundColor: '#0D0C0A',
+    backgroundColor: '#000000',
     allowMixedContent: false,
     captureInput: true,
   },

@@ -218,3 +218,43 @@ test('every registered API route is in the contract, and every contract route is
   assert.deepEqual(missing, [], 'routes missing from packages/core/src/routes.ts');
   assert.deepEqual(extra, [], 'contract routes the server does not register');
 });
+
+test('an MP3 with embedded cover art gives an artless track its cover', async (t) => {
+  if (!hasFfmpeg) { t.skip('ffmpeg missing'); return; }
+  const carol = await register('carol@example.com', 'Carol');
+  // A 64×64 PNG cover, embedded as an ID3v2 APIC frame.
+  const cover = join(dir, 'cover.png');
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=0x336699:s=64x64', '-frames:v', '1', cover]);
+  const mp3Path = join(dir, 'art.mp3');
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'sine=frequency=330:duration=2', '-i', cover,
+    '-map', '0:a', '-map', '1:v', '-c:a', 'libmp3lame', '-b:a', '128k', '-c:v', 'png', '-disposition:v', 'attached_pic',
+    '-id3v2_version', '3', '-metadata:s:v', 'title=Album cover', '-metadata:s:v', 'comment=Cover (front)', mp3Path]);
+  const up = await upload(carol.token, readFileSync(mp3Path), 'With Cover.mp3');
+  assert.equal(up.audio?.codec, 'mp3');
+  const art = (up as { artworkBlobId?: string | null }).artworkBlobId;
+  assert.ok(art, 'upload response names the embedded cover');
+
+  // A plain MP3 has none.
+  const plain = await upload(carol.token, makeAudio('plain.mp3', ['-c:a', 'libmp3lame']), 'Plain.mp3');
+  assert.equal((plain as { artworkBlobId?: string | null }).artworkBlobId, null);
+
+  const projectId = randomUUID(), trackId = randomUUID(), plainTrack = randomUUID();
+  const now = Date.now();
+  const push = await json('POST', '/api/sync/push', carol.token, { ops: [
+    { opId: randomUUID(), table: 'projects', at: now, record: { id: projectId, title: 'Covers' } },
+    { opId: randomUUID(), table: 'tracks', at: now, record: { id: trackId, projectId, title: 'With Cover' } },
+    { opId: randomUUID(), table: 'versions', at: now, record: { id: randomUUID(), trackId, label: 'v1', blobId: up.blobId } },
+    { opId: randomUUID(), table: 'tracks', at: now, record: { id: plainTrack, projectId, title: 'Plain' } },
+    { opId: randomUUID(), table: 'versions', at: now, record: { id: randomUUID(), trackId: plainTrack, label: 'v1', blobId: plain.blobId } },
+  ] });
+  assert.deepEqual(push.body.rejected, []);
+  const tracks = (await json('GET', '/api/sync/pull?since=0', carol.token)).body.changes.tracks as { id: string; artworkBlobId: string | null }[];
+  assert.equal(tracks.find((x) => x.id === trackId)?.artworkBlobId, art);
+  assert.equal(tracks.find((x) => x.id === plainTrack)?.artworkBlobId, null);
+
+  // The cover is a readable JPEG.
+  const img = await app.inject({ method: 'GET', url: `/api/blobs/${art}`, headers: H(carol.token) });
+  assert.equal(img.statusCode, 200);
+  assert.equal(img.rawPayload[0], 0xff);
+  assert.equal(img.rawPayload[1], 0xd8);
+});

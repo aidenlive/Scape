@@ -25,6 +25,8 @@ export interface BlobRow {
   audio: string | null;
   peaks: string | null;
   status: string;
+  artwork_blob_id?: string | null;
+  art_checked?: number;
   created_at: number;
 }
 

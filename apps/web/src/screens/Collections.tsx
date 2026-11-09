@@ -63,10 +63,10 @@ export function CollectionScreen() {
             onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); (e.target as HTMLElement).blur(); } }}
             onBlur={(e) => { const t = e.currentTarget.textContent?.trim(); if (t && t !== c.title) void updateCollection(c.id, { title: t }); else e.currentTarget.textContent = c.title; }}>{c.title}</h1>
           <textarea className="input-bare muted" rows={2} defaultValue={c.description} placeholder="Add a description" aria-label="Description" onBlur={(e) => e.target.value !== c.description && void updateCollection(c.id, { description: e.target.value })} style={{ resize: 'none' }} />
-          <div className="hero-actions">
-            <button className="play-btn accent xl" disabled={!tracks.length} aria-label="Play" onClick={() => void playTracks(tracks.map((t) => t.id), tracks[0].id, ctx, itemFor(tracks[0].id)?.versionId ?? undefined)}><Icon name="play" size={28} /></button>
+          <div className="hero-actions collapse">
+            <button className="play-btn accent xl" disabled={!tracks.length} aria-label="Play" onClick={() => void playTracks(tracks.map((t) => t.id), tracks[0].id, ctx, itemFor(tracks[0].id)?.versionId ?? undefined)}><Icon name="play" size={24} /></button>
             <button className="icon-btn lg" aria-label="Shuffle" disabled={!tracks.length} onClick={() => { engine.setShuffle(true); void playTracks(tracks.map((t) => t.id), tracks[0].id, ctx); }}><Icon name="shuffle" /></button>
-            <button className="btn" onClick={() => window.dispatchEvent(new CustomEvent('scape:share', { detail: { targetType: 'collection', targetId: c.id } }))}><Icon name="share" size={18} />Share</button>
+            <button className="btn" onClick={() => window.dispatchEvent(new CustomEvent('scape:share', { detail: { targetType: 'collection', targetId: c.id } }))}><Icon name="share" size={18} /><span className="btn-label">Share</span></button>
             <MenuButton label="More" className="icon-btn lg" items={[
               { label: c.kind === 'playlist' ? 'Convert to collection' : 'Convert to playlist', icon: 'stack', onSelect: () => void updateCollection(c.id, { kind: c.kind === 'playlist' ? 'collection' : 'playlist' }) },
               { label: 'Delete', icon: 'trash', danger: true, onSelect: async () => { if (await confirm({ title: `Delete “${c.title}”?`, body: 'The tracks themselves are not affected.', confirm: 'Delete', danger: true })) { await trash('collections', c.id); navigate(c.kind === 'playlist' ? '/playlists' : '/collections'); } } },

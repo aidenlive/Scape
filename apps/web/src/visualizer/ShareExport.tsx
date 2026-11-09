@@ -114,7 +114,7 @@ export function ShareExportDialog({ open, onClose, trackId, versionId }: { open:
   useEffect(() => {
     if (!open || phase !== 'idle') return;
     let alive = true;
-    void document.fonts.load('400 64px "Instrument Serif"').catch(() => {}).then(() => document.fonts.load('600 32px "Inter Variable"').catch(() => {})).then(() => { if (alive) drawStill(); });
+    void document.fonts.load('600 64px "Geist Variable"').catch(() => {}).then(() => document.fonts.load('500 26px "Geist Mono Variable"').catch(() => {})).then(() => { if (alive) drawStill(); });
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, format, mode, start, len, phase, track?.title, project?.artist]);
@@ -310,12 +310,14 @@ function compose(g: CanvasRenderingContext2D, format: Format, s: Scene, st: VizS
   g.textAlign = align;
   g.textBaseline = 'top';
   g.fillStyle = pal.ink;
-  g.font = `400 ${titleSize}px "Instrument Serif", Georgia, serif`;
+  g.font = `600 ${Math.round(titleSize * 0.82)}px "Geist Variable", Geist, system-ui, sans-serif`;
+  if ('letterSpacing' in g) (g as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${-Math.round(titleSize * 0.035)}px`;
   const lines = wrap(g, s.title, textW, 2);
   lines.forEach((l, i) => g.fillText(l, textX, textY + i * titleSize * 1.02));
   const after = textY + lines.length * titleSize * 1.02 + 18;
-  g.globalAlpha = 0.7;
-  g.font = `500 ${Math.round(titleSize * 0.36)}px "Inter Variable", Inter, system-ui, sans-serif`;
+  if ('letterSpacing' in g) (g as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = '0px';
+  g.globalAlpha = 0.62;
+  g.font = `500 ${Math.round(titleSize * 0.34)}px "Geist Variable", Geist, system-ui, sans-serif`;
   g.fillText(fit(g, [s.artist, s.label].filter(Boolean).join('  ·  '), textW), textX, after);
   g.globalAlpha = 1;
 
@@ -333,7 +335,7 @@ function compose(g: CanvasRenderingContext2D, format: Format, s: Scene, st: VizS
   g.globalAlpha = 1;
   g.fillStyle = pal.accent;
   g.fillRect(barX, barY, barW * p, 4);
-  g.font = `500 26px "JetBrains Mono Variable", ui-monospace, monospace`;
+  g.font = `500 26px "Geist Mono Variable", ui-monospace, monospace`;
   g.fillStyle = pal.ink;
   g.globalAlpha = 0.65;
   g.textAlign = 'left';
@@ -350,27 +352,28 @@ function compose(g: CanvasRenderingContext2D, format: Format, s: Scene, st: VizS
   g.textAlign = 'left';
   g.textBaseline = 'middle';
   g.fillStyle = pal.ink;
-  g.font = `italic 400 46px "Instrument Serif", Georgia, serif`;
+  g.font = `650 38px "Geist Variable", Geist, system-ui, sans-serif`;
   g.fillText('Scape', mx + markSize + 14, my + markSize / 2 + 2);
   g.restore();
 }
 
 function drawMark(g: CanvasRenderingContext2D, x: number, y: number, s: number, pal: Palette) {
   g.save();
-  g.fillStyle = pal.accent;
+  g.fillStyle = pal.ink;
   roundRect(g, x, y, s, s, s * 0.28);
   g.fill();
   const k = s / 32;
   g.strokeStyle = pal.bg;
-  g.lineWidth = 2.2 * k;
+  g.lineWidth = 2.1 * k;
   g.lineCap = 'round';
   g.lineJoin = 'round';
   g.beginPath();
-  g.moveTo(x + 5 * k, y + 20.5 * k);
-  g.lineTo(x + 10.2 * k, y + 20.5 * k);
-  g.bezierCurveTo(x + 12.4 * k, y + 20.5 * k, x + 12.9 * k, y + 11.5 * k, x + 16 * k, y + 11.5 * k);
-  g.bezierCurveTo(x + 19.1 * k, y + 11.5 * k, x + 19.6 * k, y + 20.5 * k, x + 21.8 * k, y + 20.5 * k);
-  g.lineTo(x + 27 * k, y + 20.5 * k);
+  g.moveTo(x + 5.5 * k, y + 16 * k);
+  g.lineTo(x + 8.5 * k, y + 16 * k);
+  g.bezierCurveTo(x + 11.1 * k, y + 16 * k, x + 11.5 * k, y + 10 * k, x + 14 * k, y + 10 * k);
+  g.bezierCurveTo(x + 16.5 * k, y + 10 * k, x + 16.9 * k, y + 22 * k, x + 19.5 * k, y + 22 * k);
+  g.bezierCurveTo(x + 22.1 * k, y + 22 * k, x + 22.5 * k, y + 16 * k, x + 25 * k, y + 16 * k);
+  g.lineTo(x + 26.5 * k, y + 16 * k);
   g.stroke();
   g.restore();
 }

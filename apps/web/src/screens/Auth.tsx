@@ -54,7 +54,7 @@ export function AuthScreen() {
           <circle cx="420" cy="250" r="70" fill="var(--accent)" />
         </svg>
         <div className="auth-quote">
-          <span className="display display-l italic">Music in progress</span>
+          <span className="display display-l">Music in progress</span>
           <span className="faint">Every demo, take and version — private, lossless, yours.</span>
         </div>
       </div>

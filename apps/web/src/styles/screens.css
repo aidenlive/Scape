@@ -1,4 +1,6 @@
 @media (max-width: 860px) { .hide-narrow { display: none !important; } }
+/* Shown only where the sidebar (and its Upload button) is hidden. */
+@media (min-width: 861px) { .only-narrow { display: none !important; } }
 
 /* ------------------------------------------------------------------ auth */
 .auth { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(360px, 520px); min-height: 100dvh; }

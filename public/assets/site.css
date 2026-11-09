@@ -2,10 +2,8 @@
    Media queries cannot read custom properties, so their widths repeat the
    token named beside each one. */
 
-@font-face { font-family: 'Inter Variable'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('fonts/inter-latin-wght-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Instrument Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/instrument-serif-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url('fonts/instrument-serif-latin-400-italic.woff2') format('woff2'); }
-@font-face { font-family: 'JetBrains Mono Variable'; font-style: normal; font-weight: 100 800; font-display: swap; src: url('fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Geist Variable'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('fonts/geist-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Geist Mono Variable'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('fonts/geist-mono-latin-wght-normal.woff2') format('woff2'); }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -239,6 +237,12 @@ hr { border: 0; border-top: var(--spacing-hairline) solid var(--color-outline); 
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--spacing-gallery-swatch), 1fr)); gap: var(--spacing-s-5); list-style: none; margin: 0; padding: 0; }
 .tile { height: var(--spacing-s-12); background: var(--color-surface); border: var(--spacing-hairline) solid var(--color-outline); display: grid; place-items: end start; padding: var(--spacing-s-3); font-size: var(--type-body-xs-size); }
 .contrast-table td:nth-child(3), .contrast-table td:nth-child(4) { font-family: var(--type-mono-xs-family); }
+
+.ramp { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--spacing-s-1); }
+.ramp li { display: grid; gap: var(--spacing-s-1); min-width: 0; }
+.ramp i { display: block; height: var(--spacing-s-8); border-radius: var(--rounded-xs); border: var(--spacing-hairline) solid var(--color-outline); }
+.ramp code { background: none; padding: 0; color: var(--color-on-surface-3); font-size: var(--type-mono-xs-size); }
+.sr-only { position: absolute; width: var(--spacing-hairline); height: var(--spacing-hairline); overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ------------------------------------------------------------------ system graph */
 .graph { margin-top: var(--spacing-s-7); overflow-x: auto; }

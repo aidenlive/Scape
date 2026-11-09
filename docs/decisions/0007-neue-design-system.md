@@ -1,6 +1,6 @@
 # 0007. Neue 2.0.0 with Scape's brand as overrides
 
-Status: Accepted · 2026-11-09
+Status: Accepted · 2026-11-09 · Brand values superseded by [0012](0012-neutral-oklch-palette.md)
 
 ## Context
 

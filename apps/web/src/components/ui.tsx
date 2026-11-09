@@ -295,24 +295,32 @@ function rand(seed: string) {
 
 function GeneratedArt({ seed, color }: { seed: string; color: string }) {
   const r = rand(seed);
-  const lines = 7 + Math.floor(r() * 5);
-  const sun = { x: 20 + r() * 60, y: 22 + r() * 22, r: 8 + r() * 10 };
+  const lines = 9 + Math.floor(r() * 6);
+  const ring = { x: 24 + r() * 52, y: 20 + r() * 16, r: 5 + r() * 6 };
   const paths: string[] = [];
   for (let i = 0; i < lines; i++) {
-    const y = 46 + i * (50 / lines);
-    const amp = (1 - i / lines) * (6 + r() * 10);
-    const f = 1 + r() * 2.2;
+    const y = 44 + i * (54 / lines);
+    const amp = (1 - i / lines) * (5 + r() * 11);
+    const f = 0.8 + r() * 2.4;
     const ph = r() * Math.PI * 2;
     let d = `M0 ${y.toFixed(2)}`;
-    for (let x = 0; x <= 100; x += 4) d += ` L${x} ${(y - Math.abs(Math.sin((x / 100) * Math.PI * f + ph)) * amp).toFixed(2)}`;
+    for (let x = 0; x <= 100; x += 2.5) d += ` L${x} ${(y - Math.abs(Math.sin((x / 100) * Math.PI * f + ph)) * amp).toFixed(2)}`;
     paths.push(d);
   }
+  const id = `g${seed.replace(/[^a-z0-9]/gi, '').slice(0, 12)}`;
   return (
     <svg className="art-gen" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="var(--color-product-art-line)" stopOpacity="0.1" />
+          <stop offset="0.7" stopColor="var(--color-product-art-line)" stopOpacity="0" />
+        </linearGradient>
+      </defs>
       <rect width="100" height="100" fill={color} />
-      <circle cx={sun.x} cy={sun.y} r={sun.r} fill="var(--color-product-art-sun)" opacity="0.9" />
+      <rect width="100" height="100" fill={`url(#${id})`} />
+      <circle cx={ring.x} cy={ring.y} r={ring.r} fill="none" stroke="var(--color-product-art-mark)" strokeWidth="0.7" opacity="0.75" />
       {paths.map((d, i) => (
-        <path key={i} d={d} fill="none" stroke="var(--color-product-art-line)" strokeWidth={0.55 + (i / lines) * 0.5} opacity={0.35 + (i / lines) * 0.6} />
+        <path key={i} d={d} fill="none" stroke="var(--color-product-art-line)" strokeWidth={0.35 + (i / lines) * 0.4} opacity={0.18 + (i / lines) * 0.62} />
       ))}
     </svg>
   );

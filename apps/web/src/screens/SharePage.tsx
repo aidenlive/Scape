@@ -124,7 +124,7 @@ export function SharePage() {
           <div className="row wrap muted" style={{ gap: 14 }}>{view.artist && <span style={{ color: 'var(--text)' }}>{view.artist}</span>}<span>{view.tracks.length} track{view.tracks.length === 1 ? '' : 's'}</span><span>{formatTime(totalDur)}</span>{view.link.expiresAt && <span>Available until {new Date(view.link.expiresAt).toLocaleDateString()}</span>}</div>
           {view.description && <p className="muted" style={{ maxWidth: 560, whiteSpace: 'pre-wrap' }}>{view.description}</p>}
           <div className="hero-actions">
-            <button className="play-btn accent xl" aria-label={player.playing ? 'Pause' : 'Play'} onClick={() => (player.current ? engine.toggle() : play(0))}><Icon name={player.playing ? 'pause' : 'play'} size={28} /></button>
+            <button className="play-btn accent xl" aria-label={player.playing ? 'Pause' : 'Play'} onClick={() => (player.current ? engine.toggle() : play(0))}><Icon name={player.playing ? 'pause' : 'play'} size={24} /></button>
             <button className={`btn${practice ? ' btn-contrast' : ''}`} aria-pressed={practice} onClick={() => setPractice(!practice)}><Icon name="sliders" size={18} />Practice tools</button>
           </div>
         </div>

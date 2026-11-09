@@ -107,12 +107,12 @@ export function Icon({ name, size = 20, style, className, label }: { name: IconN
   );
 }
 
-/** The Scape mark: a horizon with a single swell. */
+/** The Scape mark: a line that swells and dips, in ink on the inverse surface. */
 export function Mark({ size = 28 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="9" fill="var(--accent)" />
-      <path d="M5 20.5h5.2c2.2 0 2.7-9 5.8-9s3.6 9 5.8 9H27" fill="none" stroke="var(--text-inverse)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <rect width="32" height="32" rx="8" fill="var(--color-inverse-surface)" />
+      <path d="M5.5 16h3c2.6 0 3-6 5.5-6s2.9 12 5.5 12 3-6 5.5-6h1.5" fill="none" stroke="var(--color-on-inverse-surface)" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

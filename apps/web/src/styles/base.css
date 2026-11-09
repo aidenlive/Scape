@@ -15,8 +15,8 @@
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; height: 100%; }
 body {
   margin: 0; min-height: 100%; background: var(--bg); color: var(--text);
-  font-family: var(--font-ui); font-size: var(--fs-3); line-height: 1.45; letter-spacing: -0.006em;
-  font-feature-settings: 'cv11', 'ss01', 'ss03'; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  font-family: var(--font-ui); font-size: var(--fs-3); line-height: 1.5; letter-spacing: -0.011em;
+  font-feature-settings: 'ss01', 'tnum' 0; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
   overscroll-behavior: none; -webkit-tap-highlight-color: transparent;
 }
 #root { min-height: 100dvh; }
@@ -37,14 +37,14 @@ input::placeholder, textarea::placeholder { color: var(--text-3); }
 .skip-link { position: fixed; left: 12px; top: -48px; z-index: 1000; background: var(--accent); color: var(--text-inverse); padding: 8px 14px; border-radius: var(--r-2); font-weight: 600; transition: top var(--t-fast); }
 .skip-link:focus { top: calc(12px + var(--safe-top)); }
 
-.display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.012em; line-height: 0.98; }
+.display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.045em; line-height: 0.98; }
 .display-l { font-size: var(--fs-display-l); }
 .display-m { font-size: var(--fs-display-m); }
-.display-s { font-size: var(--fs-display-s); line-height: 1.05; }
-.italic { font-style: italic; }
-.mono { font-family: var(--font-mono); font-size: 0.86em; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.display-s { font-size: var(--fs-display-s); line-height: 1.05; letter-spacing: -0.035em; }
+.soft { color: var(--text-3); }
+.mono { font-family: var(--font-mono); font-size: 0.88em; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
 .tnum { font-variant-numeric: tabular-nums; }
-.eyebrow { font-family: var(--font-mono); font-size: var(--fs-0); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
+.eyebrow { font-family: var(--font-ui); font-size: var(--fs-1); font-weight: 500; letter-spacing: -0.005em; color: var(--text-3); }
 .muted { color: var(--text-2); }
 .faint { color: var(--text-3); }
 .ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
