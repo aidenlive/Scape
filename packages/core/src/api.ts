@@ -50,7 +50,7 @@ export interface StreamUrlResponse {
   url: string;
   expiresAt: number;
   /** Which rendition the URL serves. */
-  rendition: 'original' | 'playback' | 'high';
+  rendition: 'original' | 'playback' | 'high' | 'aac';
 }
 
 export interface ShareCreateRequest {

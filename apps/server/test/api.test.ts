@@ -252,6 +252,14 @@ test('an MP3 with embedded cover art gives an artless track its cover', async (t
   assert.equal(tracks.find((x) => x.id === trackId)?.artworkBlobId, art);
   assert.equal(tracks.find((x) => x.id === plainTrack)?.artworkBlobId, null);
 
+  // The iOS app asks for AAC: an MPEG-4 rendition Apple's decoders read natively.
+  const aac = await json('POST', '/api/stream-url', carol.token, { blobId: plain.blobId, quality: 'aac' });
+  assert.equal(aac.status, 200);
+  assert.equal(aac.body.rendition, 'aac');
+  const m4a = await app.inject({ method: 'GET', url: aac.body.url });
+  assert.equal(m4a.statusCode, 200);
+  assert.equal(m4a.rawPayload.subarray(4, 8).toString('latin1'), 'ftyp');
+
   // The cover is a readable JPEG.
   const img = await app.inject({ method: 'GET', url: `/api/blobs/${art}`, headers: H(carol.token) });
   assert.equal(img.statusCode, 200);

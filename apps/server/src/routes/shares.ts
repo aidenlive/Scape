@@ -6,7 +6,7 @@ import {
 import type { Ctx } from '../context.ts';
 import { hashPassword, randomToken, readToken, signToken, verifyPassword } from '../crypto.ts';
 import { HttpError, bad, forbidden, notFound, rateLimit, requireUser, str } from '../http.ts';
-import { serve, streamUrl } from './blobs.ts';
+import { quality, serve, streamUrl } from './blobs.ts';
 import { recordPlay } from './analytics.ts';
 
 export function shareRoutes(app: FastifyInstance, ctx: Ctx) {
@@ -222,7 +222,7 @@ export function shareRoutes(app: FastifyInstance, ctx: Ctx) {
     const { version } = findVersion(l, str(b.versionId, 'versionId'));
     const row = storage.get(version.blobId!);
     if (!row) throw notFound();
-    return streamUrl(ctx, row, b.quality === 'high' ? 'high' : 'lossless', `l:${l.id}`);
+    return streamUrl(ctx, row, quality(b.quality) === 'original' ? 'lossless' : quality(b.quality), `l:${l.id}`);
   });
 
   app.post('/api/s/:token/download', async (req) => {

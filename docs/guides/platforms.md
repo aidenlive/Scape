@@ -4,8 +4,8 @@ Scape ships one client — the React app in `apps/web` — on five platforms. Th
 
 | | Web / PWA | iOS & iPadOS | Android | macOS |
 | --- | --- | --- | --- | --- |
-| Shell | browser | Capacitor 8 (WKWebView) | Capacitor 8 (Android WebView) | Tauri 2 (WKWebView) |
-| Project | served by the server | `apps/native/ios` | `apps/native/android` | `apps/native/src-tauri` |
+| Shell | browser | native SwiftUI (no web view) | Capacitor 8 (Android WebView) | Tauri 2 (WKWebView) |
+| Project | served by the server | `apps/ios` | `apps/native/android` | `apps/native/src-tauri` |
 | Receive files | drag & drop, Share Target (Android Chrome / installed PWA), File Handling (desktop PWA) | "Open in Scape" / Files / AirDrop (document types) | Share sheet, "Open with" (`SEND`, `SEND_MULTIPLE`, `VIEW` intents) | Finder "Open With", Dock drop, CLI args |
 | Background audio | browser-dependent | `UIBackgroundModes: audio` | `MediaPlaybackService` foreground service (`ScapeMedia` plugin) | native |
 | Lock screen / media keys | Media Session API | Media Session (WKWebView) | Media Session + `MediaSession` in the service | Media Session |
@@ -23,16 +23,7 @@ The service worker (`apps/web/public/sw.js`) caches the app shell for offline la
 
 ## iOS & iPadOS
 
-Requires macOS with Xcode 16+.
-
-```sh
-pnpm i
-pnpm --filter @aidenlive/scape-native ios          # builds web, cap sync, opens Xcode
-```
-
-Then select a team under *Signing & Capabilities* and run. The project uses Swift Package Manager (no CocoaPods). If you ever need to regenerate it: `cd apps/native && npx cap add ios --packagemanager SPM` and re-apply the `Info.plist` keys listed below.
-
-Configured in `ios/App/App/Info.plist`: `UIBackgroundModes` → `audio`; `NSMicrophoneUsageDescription`; `CFBundleDocumentTypes` for `public.audio`, MP3, WAV, AIFF/AIFC, FLAC, M4A/MPEG-4 audio (rank *Alternate*); `UIFileSharingEnabled`; `LSSupportsOpeningDocumentsInPlace = false` (opened files are copied in).
+A native SwiftUI app, not the web client in a shell. Build, test and architecture: [the iOS guide](ios.md). The Capacitor iOS project it replaced is in `.archives/removal-safe/capacitor-ios/`.
 
 ## Android
 
@@ -76,9 +67,10 @@ Icons are generated from `apps/native/resources/icon-1024.png` with `pnpm --filt
 
 ## Known limitations
 
-- **Native builds are not verified in CI.** The Android project, the `ScapeMedia` Java sources and the iOS project were generated and configured on Linux without the Android SDK or Xcode; they have not been compiled or run on devices. The Tauri crate passes `cargo check` on Linux; the macOS-only `RunEvent::Opened` path was not compiled.
-- **iOS background audio with DSP.** Playback uses a plain `<audio>` element by default, which keeps playing in the background. Features that need Web Audio (pitch shift, varispeed, stems, the visualizer) route audio through an `AudioContext`, which iOS may suspend when the app is backgrounded or the screen locks.
+- **Native builds are not verified in CI.** The Android project and the `ScapeMedia` Java sources were generated and configured on Linux without the Android SDK or Xcode; they have not been compiled or run on devices. The Tauri crate passes `cargo check` on Linux; the macOS-only `RunEvent::Opened` path was not compiled.
+- **iOS:** see [the iOS guide](ios.md) for what has and hasn't been verified.
+- **Background audio with DSP (Android).** Playback uses a plain `<audio>` element by default, which keeps playing in the background. Features that need Web Audio (pitch shift, varispeed, stems, the visualizer) route audio through an `AudioContext`, which iOS may suspend when the app is backgrounded or the screen locks.
 - **Android audio with the screen off** depends on the app calling the `ScapeMedia` plugin; without it some devices pause the WebView after a few minutes.
 - **Formats.** Codec support follows each platform's webview; anything not universally decodable is streamed from the server's FLAC playback rendition, which requires ffmpeg on the server. Locally imported files that the device can't decode play only after upload.
-- **Token storage.** Native shells keep the session token in the webview's app-private storage, not the iOS Keychain / Android Keystore.
+- **Token storage.** The Android shell keeps the session token in the webview's app-private storage, not the Android Keystore. The iOS app uses the Keychain.
 - **Push notifications** are in-app (Server-Sent Events) only; there is no APNs/FCM integration, by design (no proprietary dependencies).

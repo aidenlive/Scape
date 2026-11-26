@@ -48,3 +48,15 @@ jobs:
         env:
           TAURI_CONFIG: '{"build":{"frontendDist":"../resources/ci-web"}}'
         run: cargo check
+
+  ios:
+    # Native iOS app: ScapeKit tests and a simulator build.
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode 27
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_27*.app | sort -V | tail -1)"
+      - name: ScapeKit tests
+        run: swift test --package-path apps/ios/ScapeKit
+      - name: Build for the simulator
+        run: xcodebuild build -project apps/ios/Scape.xcodeproj -scheme Scape -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO -quiet

@@ -2,6 +2,20 @@
 
 All notable changes, by version. Dates are UTC.
 
+## [Unreleased]
+
+### iOS and iPadOS
+- A native SwiftUI app (`apps/ios`) replaces the Capacitor web view. It has:
+  - tabs on iPhone and a sidebar on iPad, Liquid Glass controls, the mini player as the tab bar accessory, and Now Playing opening with a zoom;
+  - an offline library with a sync engine, and the session token in the Keychain;
+  - AVAudioEngine playback with independent pitch and tempo, varispeed, gapless A–B loops, stems with mute and solo, the Lock Screen, Control Center, AirPlay and background audio;
+  - local-first imports from Files, "Open in Scape" and drag and drop, with resumable uploads;
+  - quick recording, a multitrack Studio with click, count-in and an offline mixdown, an edit suite, and video export for social posts;
+  - share links, people, listening stats with Swift Charts, notifications, search, settings and administration.
+- Design tokens for Swift are generated from the same `tokens.json` as the web, including the high-contrast values.
+- The server streams an `aac` rendition (MPEG-4 AAC 256 kbps) that Apple's decoders read natively.
+- ADR 0013. The build has not yet been compiled with Xcode; see `.station/STATUS.md`.
+
 ## [1.0.0] - 2026-11-09
 
 First release.

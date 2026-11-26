@@ -6,7 +6,7 @@ export interface Media {
   available: boolean;
   probe(file: string): Promise<AudioInfo | null>;
   peaks(file: string): Promise<number[] | null>;
-  transcode(input: string, output: string, target: 'flac' | 'opus' | 'wav'): Promise<void>;
+  transcode(input: string, output: string, target: 'flac' | 'opus' | 'aac' | 'wav'): Promise<void>;
   /** Extract embedded cover art (ID3 APIC, FLAC PICTURE, MP4 covr, …) as a JPEG. False when there is none. */
   artwork(input: string, output: string): Promise<boolean>;
 }
@@ -92,6 +92,7 @@ export async function createMedia(ffmpeg: string, ffprobe: string): Promise<Medi
       const codecArgs =
         target === 'flac' ? ['-c:a', 'flac', '-compression_level', '5'] :
         target === 'opus' ? ['-c:a', 'libopus', '-b:a', '256k', '-vbr', 'on', '-f', 'webm'] :
+        target === 'aac' ? ['-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-f', 'ipod'] :
         ['-c:a', 'pcm_s24le'];
       const r = await run(ffmpeg, ['-v', 'error', '-y', '-i', input, '-map', '0:a:0', '-map_metadata', '-1', ...codecArgs, output]);
       if (r.code !== 0) {

@@ -10,3 +10,8 @@ apps/native/src-tauri/target/
 .env
 coverage/
 .run/
+apps/ios/build/
+apps/ios/**/xcuserdata/
+apps/ios/ScapeKit/.build/
+apps/ios/ScapeKit/.swiftpm/
+*.xcresult
