@@ -98,8 +98,8 @@ final class StudioEngine {
             }
             self.sink = sink
             recordURL = url
-            // Device input latency plus the person's adjustment.
-            recordStart = time - (session.inputLatency + session.outputLatency) - latencyMs / 1000
+            // Device round-trip latency plus the person's adjustment.
+            recordStart = time - AudioSessionControl.roundTripLatency(of: engine) - latencyMs / 1000
             isRecording = true
         }
         startOffset = time
