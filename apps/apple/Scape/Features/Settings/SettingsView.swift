@@ -184,6 +184,7 @@ struct AccountSettings: View {
     @State private var sessions: [SessionInfo] = []
     @State private var usage: Usage?
     @State private var photo: PhotosPickerItem?
+    @State private var choosingPhoto = false
     @State private var deleting = false
     @State private var deletePassword = ""
 
@@ -192,12 +193,16 @@ struct AccountSettings: View {
             Section {
                 HStack {
                     Spacer()
-                    PhotosPicker(selection: $photo, matching: .images) {
+                    // A button plus the picker modifier: PhotosPicker's label
+                    // closure is Sendable, so it can't build a main-actor view.
+                    Button { choosingPhoto = true } label: {
                         AvatarView(name: app.library.me?.name ?? "", blobID: app.library.me?.avatarBlobId, size: 88)
                             .overlay(alignment: .bottomTrailing) {
                                 Image(systemName: "pencil.circle.fill").font(.title2).symbolRenderingMode(.multicolor)
                             }
                     }
+                    .buttonStyle(.plain)
+                    .photosPicker(isPresented: $choosingPhoto, selection: $photo, matching: .images)
                     .accessibilityLabel("Change photo")
                     Spacer()
                 }

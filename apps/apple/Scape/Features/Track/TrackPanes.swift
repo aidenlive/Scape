@@ -308,8 +308,9 @@ struct DetailsPane: View {
             }
             if canEdit {
                 HStack {
+                    let pickTitle = track.artworkBlobId == nil ? "Track Artwork" : "Replace Track Artwork"
                     PhotosPicker(selection: $photo, matching: .images) {
-                        Label(track.artworkBlobId == nil ? "Track Artwork" : "Replace Track Artwork", systemImage: "photo")
+                        Label(pickTitle, systemImage: "photo")
                     }
                     if track.artworkBlobId != nil {
                         Button("Use Project Artwork", role: .destructive) { app.updateTrack(track.id, ["artworkBlobId": nil]) }

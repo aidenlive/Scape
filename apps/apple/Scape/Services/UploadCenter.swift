@@ -181,14 +181,19 @@ final class UploadCenter {
         let api = app.api
         let file = directory.appending(path: job.file)
         let endBackground = PlatformServices.beginBackgroundWork("Upload \(job.filename)")
+        // Built here rather than inside the task, so each callback holds its
+        // own weak reference instead of reading the task's captured one.
+        let versionID = job.versionID
+        let onSession: @Sendable (String) async -> Void = { [weak self] id in await self?.remember(uploadID: id, for: versionID) }
+        let onProgress: @Sendable (Int64, Int64) async -> Void = { [weak self] sent, total in await self?.report(versionID, Double(sent) / Double(max(1, total))) }
         running[job.versionID] = Task { [weak self] in
             defer { endBackground() }
             do {
                 let r = try await api.upload(
                     file: file, filename: job.filename, mime: job.mime, kind: "audio",
                     hints: (job.audio, job.peaks), resumeID: job.uploadID,
-                    onSession: { [weak self] id in await self?.remember(uploadID: id, for: job.versionID) },
-                    onProgress: { [weak self] sent, total in await self?.report(job.versionID, Double(sent) / Double(max(1, total))) }
+                    onSession: onSession,
+                    onProgress: onProgress
                 )
                 self?.completed(job, response: r)
             } catch is CancellationError {

@@ -77,7 +77,8 @@ struct VisualExportView: View {
         Task {
             do {
                 let audio = try await app.audio.file(for: version)
-                let art = await blob.asyncMap { await app.images.image(for: $0) } ?? nil
+                var art: DecodedImage?
+                if let blob { art = await app.images.image(for: blob) }
                 let spec = VideoRenderer.Spec(size: size, title: title, subtitle: subtitle, artwork: art, background: cover, peaks: version.peaks, duration: version.duration, excerpt: excerpt)
                 let url = try await VideoRenderer.render(spec, audio: audio) { p in
                     Task { @MainActor in progress = p }
@@ -94,13 +95,6 @@ struct VisualExportView: View {
 
 extension String {
     var nonEmpty: String? { isEmpty ? nil : self }
-}
-
-extension Optional {
-    func asyncMap<T>(_ f: (Wrapped) async -> T) async -> T? {
-        guard let self else { return nil }
-        return await f(self)
-    }
 }
 
 enum VideoRenderer {
