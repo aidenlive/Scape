@@ -187,8 +187,8 @@ final class UploadCenter {
                 let r = try await api.upload(
                     file: file, filename: job.filename, mime: job.mime, kind: "audio",
                     hints: (job.audio, job.peaks), resumeID: job.uploadID,
-                    onSession: { id in await self?.remember(uploadID: id, for: job.versionID) },
-                    onProgress: { sent, total in await self?.report(job.versionID, Double(sent) / Double(max(1, total))) }
+                    onSession: { [weak self] id in await self?.remember(uploadID: id, for: job.versionID) },
+                    onProgress: { [weak self] sent, total in await self?.report(job.versionID, Double(sent) / Double(max(1, total))) }
                 )
                 self?.completed(job, response: r)
             } catch is CancellationError {

@@ -91,7 +91,7 @@ extension ToolbarItemPlacement {
     /// Leading edge of the navigation bar; the navigation area of a Mac toolbar.
     static var barLeading: ToolbarItemPlacement {
         #if os(iOS)
-        .barLeading
+        .topBarLeading
         #else
         .navigation
         #endif
@@ -100,7 +100,7 @@ extension ToolbarItemPlacement {
     /// Trailing edge of the navigation bar; the primary actions of a Mac toolbar.
     static var barTrailing: ToolbarItemPlacement {
         #if os(iOS)
-        .barTrailing
+        .topBarTrailing
         #else
         .primaryAction
         #endif
@@ -205,7 +205,7 @@ enum PlatformServices {
 
     static func copy(_ string: String) {
         #if os(iOS)
-        PlatformServices.copy(string)
+        UIPasteboard.general.string = string
         #else
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(string, forType: .string)
@@ -214,7 +214,7 @@ enum PlatformServices {
 
     static func copy(_ url: URL) {
         #if os(iOS)
-        PlatformServices.copy(url)
+        UIPasteboard.general.url = url
         #else
         NSPasteboard.general.clearContents()
         NSPasteboard.general.writeObjects([url as NSURL])
@@ -277,6 +277,18 @@ enum AudioSessionControl {
         try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetoothA2DP])
         if lowLatency { try session.setPreferredIOBufferDuration(0.005) }
         try session.setActive(true)
+        #endif
+    }
+
+    /// Seconds between a sound reaching the microphone and the engine seeing it,
+    /// plus the output's delay, so a take can be shifted onto the beat.
+    @MainActor
+    static func roundTripLatency(of engine: AVAudioEngine) -> TimeInterval {
+        #if os(iOS)
+        let session = AVAudioSession.sharedInstance()
+        return session.inputLatency + session.outputLatency
+        #else
+        return engine.inputNode.presentationLatency + engine.outputNode.presentationLatency
         #endif
     }
 
