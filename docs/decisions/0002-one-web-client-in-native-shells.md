@@ -1,6 +1,6 @@
 # 0002. One web client inside native shells
 
-Status: Accepted · 2026-11-09
+Status: Accepted · 2026-11-09 · iOS and iPadOS superseded by [0013](0013-native-ios-app.md), macOS by [0014](0014-native-macos-app.md)
 
 ## Context
 

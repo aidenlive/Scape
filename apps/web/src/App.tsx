@@ -97,7 +97,6 @@ function Shell() {
   return (
     <div className="app">
       <a className="skip-link" href="#main" onClick={(e) => { e.preventDefault(); main.current?.focus(); }}>Skip to content</a>
-      <div className="titlebar-drag" data-tauri-drag-region aria-hidden="true" />
       {navOpen && <div className="sidebar-scrim" onClick={() => setNavOpen(false)} aria-hidden="true" />}
       <Sidebar open={navOpen} onClose={() => setNavOpen(false)} onSearch={() => setPaletteOpen(true)} />
       <main id="main" ref={main} className="main scroll" tabIndex={-1}>

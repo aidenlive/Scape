@@ -3,8 +3,9 @@
 Scape is three layers sharing one domain model (`packages/core`):
 
 - **Server** (`apps/server`) — Fastify on Node 22, `node:sqlite`, an encrypted chunked blob store, ffmpeg for media, and an in-process Demucs worker.
-- **Client** (`apps/web`) — a React app that is the UI on every platform. It keeps the whole library in IndexedDB and talks to the server only to sync and to stream audio.
-- **Shells** (`apps/native`) — Capacitor (iOS, iPadOS, Android) and Tauri (macOS) wrap the same build and add OS integration.
+- **Web client** (`apps/web`) — a React app: the UI in browsers and, in a Capacitor shell, on Android. It keeps the whole library in IndexedDB and talks to the server only to sync and to stream audio.
+- **Apple client** (`apps/apple`) — one native SwiftUI app for iOS, iPadOS and macOS on the same HTTP contract, with no web view: ScapeKit (models, client, offline store, sync) and AVAudioEngine playback. See [the Apple guide](guides/apple.md), [0013](decisions/0013-native-ios-app.md) and [0014](decisions/0014-native-macos-app.md).
+- **Android shell** (`apps/native`) — Capacitor wraps the web build and adds OS integration.
 - **Agent surfaces** (`apps/cli`) — the `scape` command line and an MCP server over stdio, both clients of the same HTTP API.
 - **Public surface** (`public/`) — a static site with no server: landing page, design kit, system graph, documentation built from `docs/`, and `llm.txt`.
 

@@ -29,8 +29,11 @@ Paths below are relative to the repository root; on the site, public/ is the roo
 - public/docs/decisions/0010-cli-and-mcp.html — 0010. A command line and an MCP server as agent surfaces
 - public/docs/decisions/0011-package-scope.html — 0011. Package and image names follow the owning GitHub organization
 - public/docs/decisions/0012-neutral-oklch-palette.html — 0012. A neutral OKLCH palette and Geist, replacing the warm editorial look
+- public/docs/decisions/0013-native-ios-app.html — 0013. A native SwiftUI app for iOS and iPadOS
+- public/docs/decisions/0014-native-macos-app.html — 0014. macOS joins the native SwiftUI app
 - public/docs/decisions/index.html — Decisions
 - public/docs/guides/agents.html — Command line and MCP server
+- public/docs/guides/apple.html — iOS, iPadOS and macOS
 - public/docs/guides/dev-logins.html — Development logins and defaults
 - public/docs/guides/local-development.html — Local development
 - public/docs/guides/platforms.html — Platforms

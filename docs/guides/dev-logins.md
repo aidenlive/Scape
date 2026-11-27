@@ -53,7 +53,7 @@ All read in `apps/server/src/config.ts`; `.env.example` lists them with their de
 | `SCAPE_STEMS_DEVICE` | `cpu` | `cuda` with a GPU |
 | `SCAPE_STEMS_CONCURRENCY` | `1` | Raise only with spare cores or GPUs |
 | `SCAPE_WEB_DIR` | The built web app if found next to the server (`../web/dist`, `apps/web/dist` or `./web`); `/app/web` in the container | Leave as built |
-| `SCAPE_CORS_ORIGINS` | `capacitor://localhost,http://localhost,https://localhost,tauri://localhost,http://tauri.localhost,https://tauri.localhost` (the native app shells) | Add any other origin that hosts the web app |
+| `SCAPE_CORS_ORIGINS` | `capacitor://localhost,http://localhost,https://localhost` (the Android shell) | Add any other origin that hosts the web app |
 | `SCAPE_SESSION_DAYS` | `90` | Shorter for shared machines |
 | `SCAPE_TRUST_PROXY` | `false` | `true` behind a reverse proxy, so rate limits see client IPs |
 | `SCAPE_LOG_LEVEL` | `info` | `info` or `warn` |

@@ -135,7 +135,7 @@ export function blobRoutes(app: FastifyInstance, ctx: Ctx) {
     if (!ctx.access.canReadBlob(user.id, blobId)) throw forbidden();
     const row = storage.get(blobId);
     if (!row || row.status !== 'ready') throw notFound();
-    return streamUrl(ctx, row, b.quality === 'high' ? 'high' : b.quality === 'original' ? 'original' : 'lossless', `u:${user.id}`);
+    return streamUrl(ctx, row, quality(b.quality), `u:${user.id}`);
   });
 
   app.get('/api/stream/:id', async (req, reply) => {
@@ -191,10 +191,32 @@ export function blobRoutes(app: FastifyInstance, ctx: Ctx) {
   });
 }
 
+/** Normalises a requested stream quality. */
+export function quality(q: unknown): 'lossless' | 'high' | 'aac' | 'original' {
+  return q === 'high' || q === 'aac' || q === 'original' ? q : 'lossless';
+}
+
 /** Choose which stored file to serve for a requested quality. */
 export async function rendition(ctx: Ctx, row: BlobRow, quality: string): Promise<BlobRow> {
 const { db, storage, media } = ctx;
   if (quality === 'original') return row;
+  // AAC in an MPEG-4 container: what Apple's media stack decodes natively, for the iOS app.
+  if (quality === 'aac' && media.available) {
+    const existing = db.get<BlobRow>("SELECT * FROM blobs WHERE parent_id=? AND rendition='aac' AND status='ready'", row.id);
+    if (existing) return existing;
+    const src = db.get<BlobRow>("SELECT * FROM blobs WHERE parent_id=? AND rendition='playback' AND status='ready'", row.id) ?? row;
+    const tmp = await storage.toTempFile(src, '.' + (extOf(src.filename) || 'bin'));
+    const out = join(ctx.cfg.tmpDir, `${row.id}-aac.m4a`);
+    try {
+      await media.transcode(tmp, out, 'aac');
+      return await storage.putFile({ id: uuid(), ownerId: row.owner_id, kind: 'rendition', parentId: row.id, rendition: 'aac', filename: row.filename.replace(/\.[^.]+$/, '') + '.m4a', mime: 'audio/mp4' }, out);
+    } catch {
+      return src;
+    } finally {
+      await rm(tmp, { force: true });
+      await rm(out, { force: true });
+    }
+  }
   if (quality === 'high' && media.available) {
     const existing = db.get<BlobRow>("SELECT * FROM blobs WHERE parent_id=? AND rendition='high' AND status='ready'", row.id);
     if (existing) return existing;
@@ -219,7 +241,7 @@ export async function streamUrl(ctx: Ctx, row: BlobRow, quality: string, scope: 
 const r = await rendition(ctx, row, quality);
   const expiresAt = Date.now() + 6 * 3600_000;
   const t = signToken({ b: r.id, exp: expiresAt, s: scope });
-  return { url: `/api/stream/${r.id}?t=${t}`, expiresAt, rendition: r.id === row.id ? 'original' : (r.rendition as 'playback' | 'high') };
+  return { url: `/api/stream/${r.id}?t=${t}`, expiresAt, rendition: r.id === row.id ? 'original' : (r.rendition as 'playback' | 'high' | 'aac') };
 }
 
 

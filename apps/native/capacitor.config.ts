@@ -2,8 +2,9 @@ import type { CapacitorConfig } from '@capacitor/cli';
 declare const process: { env: Record<string, string | undefined> };
 
 /**
- * Capacitor shell for iOS, iPadOS and Android. It hosts the same web build as
- * the browser app (../web/dist); the user chooses their Scape server at sign-in.
+ * Capacitor shell for Android. It hosts the same web build as the browser app
+ * (../web/dist); the user chooses their Scape server at sign-in. iOS and iPadOS
+ * are a native SwiftUI app (apps/apple), as is macOS; the old iOS shell is archived.
  */
 const config: CapacitorConfig = {
   appId: 'stream.scape.app',
@@ -13,12 +14,6 @@ const config: CapacitorConfig = {
   loggingBehavior: 'debug',
   server: {
     androidScheme: 'https',
-  },
-  ios: {
-    contentInset: 'never',
-    backgroundColor: '#000000',
-    allowsLinkPreview: false,
-    limitsNavigationsToAppBoundDomains: false,
   },
   android: {
     backgroundColor: '#000000',

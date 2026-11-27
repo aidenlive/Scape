@@ -61,7 +61,7 @@ export async function buildServer(cfg: Config, opts: { logger?: boolean; backgro
     for (const m of [r.method].flat()) if (m !== 'HEAD' && m !== 'OPTIONS') routes.push({ method: m.toLowerCase(), url: r.url });
   });
 
-  // CORS for native shells (Capacitor / Tauri origins) and configured web origins.
+  // CORS for the Android shell (Capacitor origins) and configured web origins.
   app.addHook('onRequest', async (req, reply) => {
     const origin = req.headers.origin;
     const h = corsHeaders(origin, cfg.corsOrigins);
