@@ -1,5 +1,5 @@
-// swift-tools-version: 6.0
-// ScapeKit: the iOS app's model, HTTP client, offline store and sync engine.
+// swift-tools-version: 6.2
+// ScapeKit: the Apple app's model, HTTP client, offline store and sync engine.
 // No UI and no third-party dependencies, so it is testable with `swift test`.
 import PackageDescription
 
