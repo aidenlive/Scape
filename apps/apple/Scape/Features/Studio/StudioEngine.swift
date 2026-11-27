@@ -84,7 +84,7 @@ final class StudioEngine {
         }
         // The click starts rendering now; playback starts 80 ms (plus the count-in) later.
         click.start(atTimelineSeconds: time - lead - 0.08, leadSeconds: lead + 0.08, hostStart: startHost, sampleRate: rate)
-        if let lane {
+        if lane != nil {
             let url = folder.appending(path: "take-\(UUID().uuidString.prefix(8)).wav")
             let input = engine.inputNode
             let inFormat = input.outputFormat(forBus: 0)

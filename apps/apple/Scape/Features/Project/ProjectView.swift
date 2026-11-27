@@ -215,8 +215,9 @@ struct ProjectEditor: View {
                         Spacer()
                     }
                     .listRowBackground(Color.clear)
+                    let pickTitle = project.artworkBlobId == nil ? "Choose Artwork" : "Replace Artwork"
                     PhotosPicker(selection: $photo, matching: .images) {
-                        Label(project.artworkBlobId == nil ? "Choose Artwork" : "Replace Artwork", systemImage: "photo")
+                        Label(pickTitle, systemImage: "photo")
                     }
                     if project.artworkBlobId != nil {
                         Button("Remove Artwork", systemImage: "xmark.circle", role: .destructive) {
