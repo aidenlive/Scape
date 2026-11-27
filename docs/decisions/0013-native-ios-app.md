@@ -1,6 +1,6 @@
 # 0013. A native SwiftUI app for iOS and iPadOS
 
-Status: Accepted · 2026-11-26 · Replaces the iOS part of [0002](0002-one-web-client-in-native-shells.md)
+Status: Accepted · 2026-11-26 · Replaces the iOS part of [0002](0002-one-web-client-in-native-shells.md) · Extended to macOS by [0014](0014-native-macos-app.md), which also moved the app from `apps/ios` to `apps/apple`
 
 ## Context
 

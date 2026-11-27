@@ -1,17 +1,17 @@
 # Platforms
 
-Scape ships one client — the React app in `apps/web` — on five platforms. The interface, audio engine, offline database and sync are shared; each shell adds what only the OS can do.
+Scape has two clients on one HTTP contract: the React app in `apps/web` (the browser, and Android in a Capacitor shell) and a native SwiftUI app in `apps/apple` (iOS, iPadOS and macOS, no web view).
 
 | | Web / PWA | iOS & iPadOS | Android | macOS |
 | --- | --- | --- | --- | --- |
-| Shell | browser | native SwiftUI (no web view) | Capacitor 8 (Android WebView) | Tauri 2 (WKWebView) |
-| Project | served by the server | `apps/ios` | `apps/native/android` | `apps/native/src-tauri` |
-| Receive files | drag & drop, Share Target (Android Chrome / installed PWA), File Handling (desktop PWA) | "Open in Scape" / Files / AirDrop (document types) | Share sheet, "Open with" (`SEND`, `SEND_MULTIPLE`, `VIEW` intents) | Finder "Open With", Dock drop, CLI args |
-| Background audio | browser-dependent | `UIBackgroundModes: audio` | `MediaPlaybackService` foreground service (`ScapeMedia` plugin) | native |
-| Lock screen / media keys | Media Session API | Media Session (WKWebView) | Media Session + `MediaSession` in the service | Media Session |
-| Microphone | `getUserMedia` | `NSMicrophoneUsageDescription` | `RECORD_AUDIO` | entitlement + usage description |
+| Client | browser | native SwiftUI (no web view) | Capacitor 8 (Android WebView) | native SwiftUI (no web view) |
+| Project | served by the server | `apps/apple` | `apps/native/android` | `apps/apple` (same target) |
+| Receive files | drag & drop, Share Target (Android Chrome / installed PWA), File Handling (desktop PWA) | "Open in Scape" / Files / AirDrop (document types) | Share sheet, "Open with" (`SEND`, `SEND_MULTIPLE`, `VIEW` intents) | Finder "Open With", Open panel (⌘O), drag and drop |
+| Background audio | browser-dependent | `UIBackgroundModes: audio` | `MediaPlaybackService` foreground service (`ScapeMedia` plugin) | native (AVAudioEngine) |
+| Lock screen / media keys | Media Session API | MediaPlayer (Now Playing, remote commands) | Media Session + `MediaSession` in the service | MediaPlayer (Now Playing, media keys) |
+| Microphone | `getUserMedia` | `NSMicrophoneUsageDescription` | `RECORD_AUDIO` | sandbox audio-input entitlement + usage description |
 
-Native apps start at a sign-in screen where the user enters their Scape server address. The server must allow the shell's origin — the default `SCAPE_CORS_ORIGINS` already includes `capacitor://localhost`, `https://localhost` and the Tauri origins.
+Native apps start at a sign-in screen where the user enters their Scape server address. The Android shell's origin must be allowed by the server — the default `SCAPE_CORS_ORIGINS` includes `capacitor://localhost` and `https://localhost`. The SwiftUI app makes plain HTTP requests, so CORS doesn't apply to it.
 
 ## Web
 
@@ -21,9 +21,9 @@ pnpm build && pnpm start
 
 The service worker (`apps/web/public/sw.js`) caches the app shell for offline launches; it never caches `/api/*`. Audio offline is handled by the app's encrypted IndexedDB store, not the service worker. The service worker registers only in production builds and never inside native shells.
 
-## iOS & iPadOS
+## iOS, iPadOS and macOS
 
-A native SwiftUI app, not the web client in a shell. Build, test and architecture: [the iOS guide](ios.md). The Capacitor iOS project it replaced is in `.archives/removal-safe/capacitor-ios/`.
+One native SwiftUI app, not the web client in a shell. Build, test and architecture: [the Apple guide](apple.md). The shells it replaced are archived: Capacitor iOS in `.archives/removal-safe/capacitor-ios/`, Tauri macOS in `.archives/removal-safe/tauri-macos/`.
 
 ## Android
 
@@ -48,29 +48,12 @@ await media?.stop();                                           // when playback 
 media?.addListener('action', ({ action }) => { /* play | pause | next | previous | stop */ });
 ```
 
-## macOS
-
-Requires macOS 12+, Rust (stable) and Xcode command-line tools.
-
-```sh
-pnpm --filter @aidenlive/scape-native mac:dev      # dev window against Vite on :5173
-pnpm --filter @aidenlive/scape-native mac:build    # universal .app + .dmg in src-tauri/target
-```
-
-For a universal build first run `rustup target add aarch64-apple-darwin x86_64-apple-darwin`. Signing and notarisation use the standard Tauri variables (`APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD`, `APPLE_TEAM_ID`).
-
-The window uses an overlay title bar (`titleBarStyle: Overlay`, hidden title). Elements that should drag the window need the `data-tauri-drag-region` attribute (Tauri does not honour `-webkit-app-region`). The app is sandboxed (`Entitlements.plist`: app sandbox, network client, audio input, user-selected files, Downloads). File associations cover WAV, AIFF, FLAC, MP3, M4A, Ogg and Opus.
-
-Opened files reach the web app through two commands defined in `src-tauri/src/lib.rs`: `pending_open_files` (files received before the UI loaded) and `read_file`, which only serves paths the user explicitly opened with Scape; new opens are announced with the `scape://open-files` event. `apps/web/src/lib/inbox.ts` (`installNativeFileOpen`) consumes both.
-
-Icons are generated from `apps/native/resources/icon-1024.png` with `pnpm --filter @aidenlive/scape-native icons`.
-
 ## Known limitations
 
-- **Native builds are not verified in CI.** The Android project and the `ScapeMedia` Java sources were generated and configured on Linux without the Android SDK or Xcode; they have not been compiled or run on devices. The Tauri crate passes `cargo check` on Linux; the macOS-only `RunEvent::Opened` path was not compiled.
-- **iOS:** see [the iOS guide](ios.md) for what has and hasn't been verified.
+- **Android is not verified in CI.** The Android project and the `ScapeMedia` Java sources were generated and configured on Linux without the Android SDK; they have not been compiled or run on devices.
+- **iOS, iPadOS and macOS:** see [the Apple guide](apple.md) for what has and hasn't been verified.
 - **Background audio with DSP (Android).** Playback uses a plain `<audio>` element by default, which keeps playing in the background. Features that need Web Audio (pitch shift, varispeed, stems, the visualizer) route audio through an `AudioContext`, which iOS may suspend when the app is backgrounded or the screen locks.
 - **Android audio with the screen off** depends on the app calling the `ScapeMedia` plugin; without it some devices pause the WebView after a few minutes.
 - **Formats.** Codec support follows each platform's webview; anything not universally decodable is streamed from the server's FLAC playback rendition, which requires ffmpeg on the server. Locally imported files that the device can't decode play only after upload.
-- **Token storage.** The Android shell keeps the session token in the webview's app-private storage, not the Android Keystore. The iOS app uses the Keychain.
+- **Token storage.** The Android shell keeps the session token in the webview's app-private storage, not the Android Keystore. The Apple app uses the Keychain.
 - **Push notifications** are in-app (Server-Sent Events) only; there is no APNs/FCM integration, by design (no proprietary dependencies).

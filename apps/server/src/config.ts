@@ -77,7 +77,7 @@ export function loadConfig(overrides: Partial<Config> = {}): Config {
     stemsDevice: env('SCAPE_STEMS_DEVICE', 'cpu')!,
     stemsConcurrency: Number(env('SCAPE_STEMS_CONCURRENCY', '1')),
     webDir: env('SCAPE_WEB_DIR') ?? defaultWebDir(),
-    corsOrigins: (env('SCAPE_CORS_ORIGINS', 'capacitor://localhost,http://localhost,https://localhost,tauri://localhost,http://tauri.localhost,https://tauri.localhost')!)
+    corsOrigins: (env('SCAPE_CORS_ORIGINS', 'capacitor://localhost,http://localhost,https://localhost')!)
       .split(',').map((s) => s.trim()).filter(Boolean),
     sessionDays: Number(env('SCAPE_SESSION_DAYS', '90')),
     trustProxy: env('SCAPE_TRUST_PROXY', 'false') === 'true',

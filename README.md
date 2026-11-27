@@ -37,8 +37,8 @@ Scape/
 │   ├── server/       Fastify API, encrypted blob store, sync, sharing, analytics, stems, export, seed
 │   ├── web/          the React client used on every platform
 │   ├── cli/          the scape command line and MCP server
-│   ├── ios/          native SwiftUI app for iPhone and iPad (ScapeKit + Xcode project)
-│   └── native/       Capacitor (Android) and Tauri (macOS) shells
+│   ├── apple/        native SwiftUI app for iPhone, iPad and Mac (ScapeKit + Xcode project)
+│   └── native/       Capacitor shell for Android
 ├── packages/
 │   └── core/         the schema package: models, route table, JSON schemas, audio utilities
 ├── design/           the pinned design system, Neue 2.0.0, kept as received

@@ -4,7 +4,7 @@ declare const process: { env: Record<string, string | undefined> };
 /**
  * Capacitor shell for Android. It hosts the same web build as the browser app
  * (../web/dist); the user chooses their Scape server at sign-in. iOS and iPadOS
- * are a native SwiftUI app (apps/ios); the old iOS shell is archived.
+ * are a native SwiftUI app (apps/apple), as is macOS; the old iOS shell is archived.
  */
 const config: CapacitorConfig = {
   appId: 'stream.scape.app',

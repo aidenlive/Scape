@@ -24,9 +24,9 @@
 <label for="nav-toggle" class="nav-fold">Contents</label>
 <nav class="docs-nav" aria-label="Documentation">
 <h2>Start</h2><ul><li><a href="../index.html">Scape documentation</a></li><li><a href="../guides/local-development.html">Local development</a></li><li><a href="../guides/dev-logins.html">Development logins and defaults</a></li></ul>
-<h2>Guides</h2><ul><li><a href="../guides/self-hosting.html">Self-hosting Scape</a></li><li><a href="../guides/platforms.html">Platforms</a></li><li><a href="../guides/ios.html">iOS and iPadOS</a></li><li><a href="../guides/agents.html">Command line and MCP server</a></li><li><a href="../guides/qa.html">Quality checks</a></li></ul>
+<h2>Guides</h2><ul><li><a href="../guides/self-hosting.html">Self-hosting Scape</a></li><li><a href="../guides/platforms.html">Platforms</a></li><li><a href="../guides/apple.html">iOS, iPadOS and macOS</a></li><li><a href="../guides/agents.html">Command line and MCP server</a></li><li><a href="../guides/qa.html">Quality checks</a></li></ul>
 <h2>Reference</h2><ul><li><a href="../architecture.html">Scape architecture</a></li><li><a href="../api.html">HTTP API</a></li><li><a href="agents.html">AGENTS.md</a></li></ul>
-<h2>Decisions</h2><ul><li><a href="../decisions/index.html">Decisions</a></li><li><a href="../decisions/0001-agpl-license.html">0001. License Scape under AGPL-3.0-or-later</a></li><li><a href="../decisions/0002-one-web-client-in-native-shells.html">0002. One web client inside native shells</a></li><li><a href="../decisions/0003-node-sqlite-documents.html">0003. SQLite through node:sqlite, records as JSON documents</a></li><li><a href="../decisions/0004-chunked-encryption-at-rest.html">0004. Chunked AES-256-GCM encryption at rest</a></li><li><a href="../decisions/0005-offline-first-sync.html">0005. Offline-first sync with an outbox and revisions</a></li><li><a href="../decisions/0006-demucs-for-stems.html">0006. Demucs for AI stem separation</a></li><li><a href="../decisions/0007-neue-design-system.html">0007. Neue 2.0.0 with Scape's brand as overrides</a></li><li><a href="../decisions/0008-build-time-tool-dependencies.html">0008. Build-time dependencies for the site, contract and browser checks</a></li><li><a href="../decisions/0009-dependency-free-checks.html">0009. Dependency-free lint and repository checks</a></li><li><a href="../decisions/0010-cli-and-mcp.html">0010. A command line and an MCP server as agent surfaces</a></li><li><a href="../decisions/0011-package-scope.html">0011. Package and image names follow the owning GitHub organization</a></li><li><a href="../decisions/0012-neutral-oklch-palette.html">0012. A neutral OKLCH palette and Geist, replacing the warm editorial look</a></li><li><a href="../decisions/0013-native-ios-app.html">0013. A native SwiftUI app for iOS and iPadOS</a></li></ul>
+<h2>Decisions</h2><ul><li><a href="../decisions/index.html">Decisions</a></li><li><a href="../decisions/0001-agpl-license.html">0001. License Scape under AGPL-3.0-or-later</a></li><li><a href="../decisions/0002-one-web-client-in-native-shells.html">0002. One web client inside native shells</a></li><li><a href="../decisions/0003-node-sqlite-documents.html">0003. SQLite through node:sqlite, records as JSON documents</a></li><li><a href="../decisions/0004-chunked-encryption-at-rest.html">0004. Chunked AES-256-GCM encryption at rest</a></li><li><a href="../decisions/0005-offline-first-sync.html">0005. Offline-first sync with an outbox and revisions</a></li><li><a href="../decisions/0006-demucs-for-stems.html">0006. Demucs for AI stem separation</a></li><li><a href="../decisions/0007-neue-design-system.html">0007. Neue 2.0.0 with Scape's brand as overrides</a></li><li><a href="../decisions/0008-build-time-tool-dependencies.html">0008. Build-time dependencies for the site, contract and browser checks</a></li><li><a href="../decisions/0009-dependency-free-checks.html">0009. Dependency-free lint and repository checks</a></li><li><a href="../decisions/0010-cli-and-mcp.html">0010. A command line and an MCP server as agent surfaces</a></li><li><a href="../decisions/0011-package-scope.html">0011. Package and image names follow the owning GitHub organization</a></li><li><a href="../decisions/0012-neutral-oklch-palette.html">0012. A neutral OKLCH palette and Geist, replacing the warm editorial look</a></li><li><a href="../decisions/0013-native-ios-app.html">0013. A native SwiftUI app for iOS and iPadOS</a></li><li><a href="../decisions/0014-native-macos-app.html">0014. macOS joins the native SwiftUI app</a></li></ul>
 <h2>Project</h2><ul><li><a href="roadmap.html">Roadmap</a></li><li><a href="changelog.html" aria-current="page">Changelog</a></li><li><a href="security.html">Security</a></li><li><a href="contributors.html">Contributors</a></li></ul>
 </nav>
 </div>
@@ -34,9 +34,22 @@
 <h1 id="changelog">Changelog</h1>
 <p>All notable changes, by version. Dates are UTC.</p>
 <h2 id="unreleased">[Unreleased]</h2>
+<h3 id="macos">macOS</h3>
+<ul>
+<li>The native SwiftUI app now builds for macOS and replaces the Tauri web view, which caused layout shift. It isn&#39;t Catalyst or the iPad app on Mac. It has:<ul>
+<li>a source-list sidebar and a Liquid Glass player bar with transport, a seekable waveform, loop, output and queue;</li>
+<li>Now Playing in its own window, and a Settings window;</li>
+<li>File, Playback and Go menus with keyboard shortcuts;</li>
+<li>Space to play and pause, which steps aside while typing;</li>
+<li>window-sized sheets, the App Sandbox and a Mac app icon.</li>
+</ul>
+</li>
+<li>The project moved from <code>apps/ios</code> to <code>apps/apple</code>. <code>make apple</code> and <code>make mac</code> build it, and CI builds both destinations.</li>
+<li>Tauri is removed: the shell is archived, and its CI job, dependency, CORS default origins and web code paths are gone. The version check reads the Xcode project instead. ADR 0014.</li>
+</ul>
 <h3 id="ios-and-ipados">iOS and iPadOS</h3>
 <ul>
-<li>A native SwiftUI app (<code>apps/ios</code>) replaces the Capacitor web view. It has:<ul>
+<li>A native SwiftUI app (<code>apps/apple</code>) replaces the Capacitor web view. It has:<ul>
 <li>tabs on iPhone and a sidebar on iPad, Liquid Glass controls, the mini player as the tab bar accessory, and Now Playing opening with a zoom;</li>
 <li>an offline library with a sync engine, and the session token in the Keychain;</li>
 <li>AVAudioEngine playback with independent pitch and tempo, varispeed, gapless A–B loops, stems with mute and solo, the Lock Screen, Control Center, AirPlay and background audio;</li>
@@ -47,7 +60,7 @@
 </li>
 <li>Design tokens for Swift are generated from the same <code>tokens.json</code> as the web, including the high-contrast values.</li>
 <li>The server streams an <code>aac</code> rendition (MPEG-4 AAC 256 kbps) that Apple&#39;s decoders read natively.</li>
-<li>ADR 0013. The build has not yet been compiled with Xcode; see <code>.station/STATUS.md</code>.</li>
+<li>ADR 0013. Neither the iOS nor the macOS build has been compiled with Xcode yet; see <code>.station/STATUS.md</code>.</li>
 </ul>
 <h2 id="100---2026-11-09">[1.0.0] - 2026-11-09</h2>
 <p>First release.</p>

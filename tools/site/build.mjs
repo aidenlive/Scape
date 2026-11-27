@@ -52,7 +52,7 @@ const GROUPS = [
   ['Guides', [
     ['docs/guides/self-hosting.md', 'guides/self-hosting.html'],
     ['docs/guides/platforms.md', 'guides/platforms.html'],
-    ['docs/guides/ios.md', 'guides/ios.html'],
+    ['docs/guides/apple.md', 'guides/apple.html'],
     ['docs/guides/agents.md', 'guides/agents.html'],
     ['docs/guides/qa.md', 'guides/qa.html'],
   ]],

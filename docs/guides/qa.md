@@ -9,7 +9,7 @@
 | Lockfile platforms | `node tools/lockfile/check.js` | Cross-platform native binaries (esbuild, rollup) are missing from `pnpm-lock.yaml`, or the lockfile was regenerated wholesale |
 | Design tokens | `node tools/design/build.mjs --check` | The pinned Neue copy no longer matches its checksum, a contrast pair falls below its minimum, or a generated token file is stale |
 | Site | `node --experimental-strip-types tools/openapi/build.mjs --check` and `node --experimental-strip-types tools/site/build.mjs --check` | `api/openapi.yaml`, anything under `public/`, or `index.html` differs from what the generators would write |
-| Versions | `node tools/version/check.js` | `station.json`, `CHANGELOG.md`, any `package.json`, the OpenAPI document, the Tauri config or the server disagree on the version |
+| Versions | `node tools/version/check.js` | `station.json`, `CHANGELOG.md`, any `package.json`, the OpenAPI document, the Apple app's `MARKETING_VERSION` or the server disagree on the version |
 | Dev logins | `node tools/logins/check.js` | A default in `.env.example`, the server config or the seed script is missing from [Development logins and defaults](dev-logins.md) |
 | Typecheck | `pnpm -r typecheck` | TypeScript errors in any package |
 | Lint | `node tools/lint/check.js` | `debugger`, stray `console.log`, `TODO`, focused tests, trailing whitespace, or a raw colour in the app instead of a token |

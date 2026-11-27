@@ -4,8 +4,18 @@ All notable changes, by version. Dates are UTC.
 
 ## [Unreleased]
 
+### macOS
+- The native SwiftUI app now builds for macOS and replaces the Tauri web view, which caused layout shift. It isn't Catalyst or the iPad app on Mac. It has:
+  - a source-list sidebar and a Liquid Glass player bar with transport, a seekable waveform, loop, output and queue;
+  - Now Playing in its own window, and a Settings window;
+  - File, Playback and Go menus with keyboard shortcuts;
+  - Space to play and pause, which steps aside while typing;
+  - window-sized sheets, the App Sandbox and a Mac app icon.
+- The project moved from `apps/ios` to `apps/apple`. `make apple` and `make mac` build it, and CI builds both destinations.
+- Tauri is removed: the shell is archived, and its CI job, dependency, CORS default origins and web code paths are gone. The version check reads the Xcode project instead. ADR 0014.
+
 ### iOS and iPadOS
-- A native SwiftUI app (`apps/ios`) replaces the Capacitor web view. It has:
+- A native SwiftUI app (`apps/apple`) replaces the Capacitor web view. It has:
   - tabs on iPhone and a sidebar on iPad, Liquid Glass controls, the mini player as the tab bar accessory, and Now Playing opening with a zoom;
   - an offline library with a sync engine, and the session token in the Keychain;
   - AVAudioEngine playback with independent pitch and tempo, varispeed, gapless A–B loops, stems with mute and solo, the Lock Screen, Control Center, AirPlay and background audio;
@@ -14,7 +24,7 @@ All notable changes, by version. Dates are UTC.
   - share links, people, listening stats with Swift Charts, notifications, search, settings and administration.
 - Design tokens for Swift are generated from the same `tokens.json` as the web, including the high-contrast values.
 - The server streams an `aac` rendition (MPEG-4 AAC 256 kbps) that Apple's decoders read natively.
-- ADR 0013. The build has not yet been compiled with Xcode; see `.station/STATUS.md`.
+- ADR 0013. Neither the iOS nor the macOS build has been compiled with Xcode yet; see `.station/STATUS.md`.
 
 ## [1.0.0] - 2026-11-09
 

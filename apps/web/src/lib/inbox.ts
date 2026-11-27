@@ -5,8 +5,7 @@ import { platform } from './platform';
  *  - Web Share Target (Android / desktop PWA): the service worker stores shared
  *    files in the `scape-inbox` IndexedDB and redirects to /import?shared=1.
  *  - File Handling API (installed desktop PWA): `window.launchQueue`.
- *  - Capacitor (iOS / Android): "Open in Scape" / share intents via appUrlOpen.
- *  - Tauri (macOS): Finder "Open With" → `scape://open-files` event.
+ *  - Capacitor (Android): "Open in Scape" / share intents via appUrlOpen.
  */
 
 // --------------------------------------------------------- service worker
@@ -101,28 +100,9 @@ interface CapacitorGlobal {
   convertFileSrc?: (url: string) => string;
   Plugins?: { App?: { addListener?: (ev: string, cb: (e: { url: string }) => void) => Promise<CapListenerHandle> | CapListenerHandle } };
 }
-interface TauriGlobal {
-  event?: { listen?: <T>(ev: string, cb: (e: { payload: T }) => void) => Promise<() => void> };
-  core?: { invoke?: <T>(cmd: string, args?: Record<string, unknown>) => Promise<T> };
-}
-
 function basename(p: string): string {
   const clean = decodeURIComponent(p.split('?')[0]);
   return clean.split(/[\\/]/).pop() || 'Audio';
-}
-
-type Bytes = ArrayBuffer | Uint8Array | number[] | string;
-
-function decodeBytes(data: Bytes): Uint8Array {
-  if (data instanceof ArrayBuffer) return new Uint8Array(data);
-  if (data instanceof Uint8Array) return data;
-  if (typeof data === 'string') {
-    const bin = atob(data);
-    const out = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-    return out;
-  }
-  return Uint8Array.from(data);
 }
 
 /**
@@ -130,7 +110,7 @@ function decodeBytes(data: Bytes): Uint8Array {
  * No-ops on the plain web build.
  */
 export function installNativeFileOpen(onFiles: (files: File[]) => void): () => void {
-  const w = window as unknown as { Capacitor?: CapacitorGlobal; __TAURI__?: TauriGlobal };
+  const w = window as unknown as { Capacitor?: CapacitorGlobal };
   const disposers: (() => void)[] = [];
 
   const cap = w.Capacitor;
@@ -147,33 +127,6 @@ export function installNativeFileOpen(onFiles: (files: File[]) => void): () => v
       }
     });
     disposers.push(() => { void Promise.resolve(handle).then((h) => h?.remove?.()); });
-  }
-
-  const tauri = w.__TAURI__;
-  if (tauri?.event?.listen && tauri.core?.invoke) {
-    const invoke = tauri.core.invoke;
-    const unlisten = tauri.event.listen<string[]>('scape://open-files', async ({ payload }) => {
-      const files: File[] = [];
-      for (const path of payload ?? []) {
-        try {
-          const bytes = decodeBytes(await invoke<Bytes>('read_file', { path }));
-          files.push(new File([bytes as BlobPart], basename(path)));
-        } catch (e) {
-          console.warn('[inbox] could not read', path, e);
-        }
-      }
-      if (files.length) onFiles(files);
-    });
-    disposers.push(() => { void unlisten.then((u) => u()); });
-    // Files passed on first launch were queued before the webview loaded.
-    void invoke<string[]>('pending_open_files').then(async (paths) => {
-      if (!paths?.length) return;
-      const files: File[] = [];
-      for (const path of paths) {
-        try { files.push(new File([decodeBytes(await invoke<Bytes>('read_file', { path })) as BlobPart], basename(path))); } catch { /* skip */ }
-      }
-      if (files.length) onFiles(files);
-    }).catch(() => {});
   }
 
   return () => { for (const d of disposers) d(); };

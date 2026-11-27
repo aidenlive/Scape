@@ -6,12 +6,11 @@ dist/
 apps/server/data/
 apps/native/ios/App/App/public/
 apps/native/android/app/src/main/assets/public/
-apps/native/src-tauri/target/
 .env
 coverage/
 .run/
-apps/ios/build/
-apps/ios/**/xcuserdata/
-apps/ios/ScapeKit/.build/
-apps/ios/ScapeKit/.swiftpm/
+apps/apple/build/
+apps/apple/**/xcuserdata/
+apps/apple/ScapeKit/.build/
+apps/apple/ScapeKit/.swiftpm/
 *.xcresult

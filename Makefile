@@ -11,7 +11,7 @@ PORT    ?= 8080
 SITE_PORT ?= 4173
 
 .PHONY: help setup dev build test validate up down seed site site-check site-serve dist e2e shots \
-        check-lockfile check-design check-site check-version check-logins typecheck lint ios ios-test ios-shots
+        check-lockfile check-design check-site check-version check-logins typecheck lint apple ios mac ios-test ios-shots
 
 help: ## List targets
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -96,15 +96,20 @@ dist: ## dist/scape-<version>.zip and .sha256 from tracked files
 	cd dist && sha256sum $(NAME)-$(VERSION).zip > $(NAME)-$(VERSION).zip.sha256
 	@cat dist/$(NAME)-$(VERSION).zip.sha256
 
-# ------------------------------------------------------------------ iOS and iPadOS (macOS with Xcode 27)
+# ------------------------------------------------------------------ iOS, iPadOS and macOS (needs Xcode 27)
 IOS_DEST ?= platform=iOS Simulator,name=iPhone 17 Pro
 
-ios: ## Build the native iOS app for the simulator
-	xcodebuild build -project apps/ios/Scape.xcodeproj -scheme Scape -destination 'generic/platform=iOS Simulator' -quiet
+apple: ios mac ## Build the native app for the iOS Simulator and for macOS
+
+ios: ## Build the native app for the iOS Simulator
+	xcodebuild build -project apps/apple/Scape.xcodeproj -scheme Scape -destination 'generic/platform=iOS Simulator' -quiet
+
+mac: ## Build the native app for macOS
+	xcodebuild build -project apps/apple/Scape.xcodeproj -scheme Scape -destination 'generic/platform=macOS' -quiet
 
 ios-test: ## ScapeKit unit tests, then the UI journey (needs `make up` with seeded accounts)
-	swift test --package-path apps/ios/ScapeKit
-	TEST_RUNNER_SCAPE_TEST_SERVER=$${SCAPE_TEST_SERVER:-http://localhost:8080} xcodebuild test -project apps/ios/Scape.xcodeproj -scheme Scape -destination '$(IOS_DEST)'
+	swift test --package-path apps/apple/ScapeKit
+	TEST_RUNNER_SCAPE_TEST_SERVER=$${SCAPE_TEST_SERVER:-http://localhost:8080} xcodebuild test -project apps/apple/Scape.xcodeproj -scheme Scape -destination '$(IOS_DEST)'
 
 ios-shots: ## Screenshots on several iPhone and iPad simulators into docs/screenshots/ios/
-	apps/ios/scripts/screenshots.sh
+	apps/apple/scripts/screenshots.sh

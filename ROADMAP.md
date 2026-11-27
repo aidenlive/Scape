@@ -2,8 +2,8 @@
 
 ## 1.1.0 — native builds
 
-- Build the iOS, iPadOS and Android apps in CI (macOS runner with Xcode; Android SDK) and publish signed artefacts.
-- Build and notarise the macOS app; cross-check the Tauri file-open path on macOS.
+- Build the Android app in CI (Android SDK) and publish signed artefacts for every platform.
+- Sign and notarise the macOS app; add a macOS UI test target alongside the iPhone and iPad journey.
 - Wire the Android `ScapeMedia` service through a device test with the screen off.
 - Move status in `station.json` from `draft` to `stable` once the native apps pass on devices.
 

@@ -1,29 +1,28 @@
 /**
- * Platform detection. The same web build runs in browsers, in Capacitor
- * (iOS, iPadOS, Android) and in Tauri (macOS). UI adapts conventions —
- * modifier keys, safe areas, titlebar drag regions — from this.
+ * Platform detection. The same web build runs in browsers and in Capacitor
+ * on Android (iOS, iPadOS and macOS have a native SwiftUI app in apps/apple).
+ * UI adapts conventions — modifier keys, safe areas — from this.
  */
-type W = Window & { Capacitor?: { isNativePlatform?: () => boolean; getPlatform?: () => string }; __TAURI_INTERNALS__?: unknown };
+type W = Window & { Capacitor?: { isNativePlatform?: () => boolean; getPlatform?: () => string } };
 
 const w = (typeof window !== 'undefined' ? window : {}) as W;
 const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
 
 const capacitor = !!w.Capacitor?.isNativePlatform?.();
 const capPlatform = w.Capacitor?.getPlatform?.() ?? 'web';
-const tauri = !!w.__TAURI_INTERNALS__;
 
 const isIOS = capPlatform === 'ios' || /iPad|iPhone|iPod/.test(ua) || (ua.includes('Macintosh') && typeof navigator !== 'undefined' && navigator.maxTouchPoints > 1);
 const isAndroid = capPlatform === 'android' || /Android/.test(ua);
 const isMac = !isIOS && /Macintosh|Mac OS X/.test(ua);
 
 export const platform = {
-  isNative: capacitor || tauri,
-  shell: (capacitor ? 'capacitor' : tauri ? 'tauri' : 'web') as 'capacitor' | 'tauri' | 'web',
+  isNative: capacitor,
+  shell: (capacitor ? 'capacitor' : 'web') as 'capacitor' | 'web',
   os: (isIOS ? 'ios' : isAndroid ? 'android' : isMac ? 'macos' : /Windows/.test(ua) ? 'windows' : 'linux') as 'ios' | 'android' | 'macos' | 'windows' | 'linux',
   isApple: isIOS || isMac,
   isTouch: typeof window !== 'undefined' && matchMedia?.('(pointer: coarse)').matches,
   get clientName() {
-    return `scape-${capacitor ? capPlatform : tauri ? 'macos' : 'web'}/1.0`;
+    return `scape-${capacitor ? capPlatform : 'web'}/1.0`;
   },
   modKey: isIOS || isMac ? '⌘' : 'Ctrl',
 };

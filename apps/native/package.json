@@ -4,16 +4,13 @@
   "private": true,
   "type": "module",
   "license": "AGPL-3.0-or-later",
-  "description": "Native shells for Scape's web client: Capacitor (Android) and Tauri (macOS). iOS and iPadOS are a native SwiftUI app in apps/ios.",
+  "description": "Capacitor shell for Scape's web client on Android. iOS, iPadOS and macOS are a native SwiftUI app in apps/apple.",
   "scripts": {
     "build:web": "pnpm --filter @aidenlive/scape-web build",
     "sync": "pnpm build:web && cap sync",
     "android": "pnpm sync && cap open android",
     "android:run": "pnpm sync && cap run android",
     "android:build": "pnpm sync && cd android && ./gradlew assembleDebug",
-    "mac:dev": "tauri dev",
-    "mac:build": "pnpm build:web && tauri build --target universal-apple-darwin",
-    "icons": "tauri icon resources/icon-1024.png -o src-tauri/icons",
     "typecheck": "echo 'native: config only'",
     "test": "echo 'native: no tests'"
   },
@@ -24,7 +21,6 @@
     "@capacitor/core": "^8.6.0",
     "@capacitor/haptics": "^8.0.2",
     "@capacitor/ios": "^8.6.0",
-    "@tauri-apps/cli": "^2.12.4",
     "typescript": "^5.9.3"
   }
 }

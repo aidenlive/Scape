@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Version check (STATION checklist §2): one version everywhere.
 // CHANGELOG top entry = station.json = every workspace package.json and its
-// internal pins = OpenAPI info.version = Tauri config = Cargo.toml = server.
+// internal pins = OpenAPI info.version = the Apple app's MARKETING_VERSION = server.
 // With --tag, the latest git tag must be v<version>.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -62,14 +62,12 @@ if (openapi) {
   else failures.push('api/openapi.yaml no info.version');
 }
 
-// Tauri and Cargo.
-const tauri = read(join(root, 'apps/native/src-tauri/tauri.conf.json'), 'the macOS shell config');
-if (tauri) found.push(['apps/native/src-tauri/tauri.conf.json', JSON.parse(tauri).version]);
-const cargo = read(join(root, 'apps/native/src-tauri/Cargo.toml'), 'the macOS shell crate');
-if (cargo) {
-  const m = /^\[package\][\s\S]*?^version\s*=\s*"([^"]+)"/m.exec(cargo);
-  if (m) found.push(['apps/native/src-tauri/Cargo.toml', m[1]]);
-  else failures.push('apps/native/src-tauri/Cargo.toml no [package] version');
+// The native Apple app (iOS, iPadOS, macOS): every MARKETING_VERSION in the Xcode project.
+const xcode = read(join(root, 'apps/apple/Scape.xcodeproj/project.pbxproj'), 'the Apple app project');
+if (xcode) {
+  const versions = [...xcode.matchAll(/MARKETING_VERSION = ([^;]+);/g)].map((m) => m[1].trim());
+  if (versions.length === 0) failures.push('apps/apple/Scape.xcodeproj no MARKETING_VERSION');
+  for (const v of new Set(versions)) found.push(['apps/apple/Scape.xcodeproj MARKETING_VERSION', v]);
 }
 
 // Server-reported version.

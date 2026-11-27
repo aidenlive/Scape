@@ -2,7 +2,7 @@
 // Writes the iOS app's colour, spacing and radius tokens from
 // public/design/tokens.json, so the native app and the web app cannot drift.
 //
-//   apps/ios/Scape/Design/Tokens.generated.swift
+//   apps/apple/Scape/Design/Tokens.generated.swift
 //
 // OKLCH values are converted to extended sRGB components (clipped to the sRGB
 // gamut, as the contrast checks assume). Each colour is dynamic: light, dark,
@@ -12,7 +12,7 @@
 import { ROOT, CHECK, emit, done, readJson } from '../lib/gen.mjs';
 
 const TOOL = 'tools/design/swift.mjs';
-const OUT = 'apps/ios/Scape/Design/Tokens.generated.swift';
+const OUT = 'apps/apple/Scape/Design/Tokens.generated.swift';
 const T = readJson('public/design/tokens.json');
 void ROOT; void CHECK;
 
